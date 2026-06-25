@@ -219,8 +219,8 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 
 **你的名字**
 
-- 📧 Email: your.email@example.com
-- 🔗 GitHub: [@你的用户名](https://github.com/你的用户名)
+- 📧 Email: 2905007716@qq.com
+- 🔗 GitHub: [yusheng129](https://github.com/yusheng129))
 
 ---
 
