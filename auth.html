@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CULTUREFLOW | 登录 / AUTH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdad5",
+                        "tertiary-container": "#ffdad5",
+                        "surface-container": "#201f1f",
+                        "inverse-primary": "#6a5f00",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "secondary": "#d6baff",
+                        "outline-variant": "#4b4732",
+                        "on-secondary": "#42008a",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-container": "#d2b5ff",
+                        "on-primary-fixed-variant": "#504700",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "background": "#131313",
+                        "primary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-container": "#c2241d",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-container": "#6b00d7",
+                        "secondary-fixed": "#ecdcff",
+                        "on-primary-container": "#716500",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "surface": "#131313",
+                        "primary-container": "#fde400",
+                        "on-primary": "#373100",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed": "#fde400",
+                        "outline": "#979177",
+                        "on-tertiary-fixed-variant": "#930006",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#dec800",
+                        "on-tertiary-fixed": "#410001",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#cdc7ab",
+                        "surface-tint": "#dec800",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#d6baff",
+                        "on-tertiary": "#690003",
+                        "on-secondary-fixed-variant": "#5f00c0",
+                        "on-secondary-fixed": "#270057",
+                        "on-primary-fixed": "#201c00",
+                        "on-error-container": "#ffdad6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-bg {
+            background-image: linear-gradient(45deg, #131313 25%, #1a1a1a 25%, #1a1a1a 50%, #131313 50%, #131313 75%, #1a1a1a 75%, #1a1a1a 100%);
+            background-size: 56.57px 56.57px;
+            opacity: 0.1;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- Landing Page Canvas -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 kinetic-bg z-0"></div>
+        <!-- Hero Content -->
+        <div class="z-10 text-left max-w-4xl px-8 md:px-12 w-full">
+            <h1 class="font-headline font-black text-6xl md:text-9xl tracking-[-0.05em] uppercase leading-none mb-6">
+                CULTURE<br/><span class="text-primary-fixed italic">FLOW</span>
+            </h1>
+            <p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-xl mb-12 border-l-4 border-primary-fixed pl-6">
+                The Kinetic Archive. Urban momentum captured in high-contrast precision. Dive into the flow.
+            </p>
+            <button class="bg-primary-fixed text-on-primary-fixed font-headline font-bold text-lg px-12 py-5 uppercase transition-all active:scale-95 hover:bg-secondary-container hover:text-white" onclick="document.getElementById('auth-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';">
+                ENTER ARCHIVE
+            </button>
+        </div>
+        <!-- Decorative Element -->
+        <div class="absolute bottom-20 right-[-5%] rotate-12 opacity-20 pointer-events-none hidden lg:block">
+            <h2 class="font-headline font-black text-[15rem] leading-none text-outline-variant">ARCHIVE</h2>
+        </div>
+    </main>
+
+    <!-- FULL SCREEN AUTH MODAL -->
+    <div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl hidden" id="auth-modal">
+        <!-- Close Action -->
+        <button class="absolute top-8 right-8 text-on-surface hover:text-primary-fixed transition-colors" onclick="document.getElementById('auth-modal').classList.add('hidden'); document.body.style.overflow = 'auto';">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+
+        <div class="w-full max-w-[500px] bg-surface-container-low shadow-2xl relative overflow-hidden">
+            <!-- Modal Header / Logo -->
+            <div class="pt-12 pb-8 flex flex-col items-center">
+                <div class="text-3xl font-headline font-black text-primary-fixed tracking-tighter italic uppercase mb-8">
+                    CULTUREFLOW
+                </div>
+                <!-- Tabs -->
+                <div class="flex w-full border-b border-outline-variant/30">
+                    <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-primary-fixed border-b-4 border-primary-fixed" id="tab-login" onclick="toggleAuthTab('login')">
+                        登录 / LOGIN
+                    </button>
+                    <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-white opacity-40 hover:opacity-100 transition-opacity" id="tab-register" onclick="toggleAuthTab('register')">
+                        注册 / REGISTER
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="px-10 pb-12 space-y-6" id="form-login">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="login-email"/>
+                </div>
+                <div class="space-y-1 relative">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                    <input class="w-full bg-[#0e0e0e] border-b-2 focus:border-[#fde400] focus:outline-none text-[#f5f5f5] font-body py-4 px-0 placeholder:text-[#4b4732]" style="border-color:#979177;" placeholder="••••••••" type="password" id="login-password"/>
+                    <button class="absolute right-0 bottom-4 text-[#4b4732] hover:text-[#fde400] transition-colors" onclick="togglePasswordVisibility('login-password', this)">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
+                </div>
+                <div class="flex justify-end">
+                    <a class="font-label text-[10px] text-outline-variant hover:text-primary-fixed uppercase tracking-wider transition-colors" href="#">忘记密码? / FORGOT PASSWORD?</a>
+                </div>
+                <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" id="btn-login">
+                    登录 / LOGIN
+                </button>
+                <div class="relative flex py-4 items-center">
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                    <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或使用 / OR CONTINUE WITH</span>
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                        <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgfplvcM_McanZAEuTJv8MPIabDRwuZSg8QeI1PIEU73Y3w7AuMar5_Ka-JFCkGRZu4pFqhLhD_DDtSdxpIZRI3CeBDlctnceP0BIQSCuY72Mt5EwwxlIAY_ueAH3exf6Rzg2ouqgrn-F6ELd5A-xtdeGAoPUNZWe_930KVOv5ldUygs4TbC-knWx7F9_fAYbbj5Ml39x1CUKAgM7SCsV5b-xZ1XtV_Un9yt9LBB7qiQD77Hdb3p5F2cmq-PxNNj8WnPybhRBcJYLD"/>
+                    </button>
+                    <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                        <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Register Form (Hidden Initially) -->
+            <div class="px-10 pb-12 space-y-6 hidden" id="form-register">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">昵称 / NICKNAME</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="URBAN_FLOW" type="text" id="register-nickname"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="register-email"/>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-1">
+                        <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                        <input class="w-full bg-[#0e0e0e] border-b-2 focus:border-[#fde400] focus:outline-none text-[#f5f5f5] font-body py-4 px-0 placeholder:text-[#4b4732]" style="border-color:#979177;" placeholder="••••••••" type="password" id="register-password"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">确认密码 / CONFIRM</label>
+                        <input class="w-full bg-[#0e0e0e] border-b-2 focus:border-[#fde400] focus:outline-none text-[#f5f5f5] font-body py-4 px-0 placeholder:text-[#4b4732]" style="border-color:#979177;" placeholder="••••••••" type="password" id="register-confirm"/>
+                    </div>
+                </div>
+                <div class="py-2">
+                    <p class="font-body text-[10px] text-outline-variant leading-relaxed">创建账户即表示您同意 Kinetic Archive 服务条款和隐私协议。</p>
+                </div>
+                <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" id="btn-register">
+                    创建账户 / CREATE ACCOUNT
+                </button>
+                <div class="relative flex py-4 items-center">
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                    <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或注册使用 / OR REGISTER WITH</span>
+                    <div class="flex-grow border-t border-outline-variant/30"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                        <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYJv8sdejKOie5NqbOL6fecA3U9XK8zekEa5T1vaCLtA6SVk_H_u2NSoMZLuDKrNKRNzk62MzJEDnuYZpeWS2DO8ZZQkQCgo8jAcm45IxnoJ9vqDwgY-xVOiiNP9qRq3V99EvF6G-UnFq6QHTu2OtWArqKbkyXUtqBwwFwKoFM4krKcYBMYX8M-deMJxONGjb6AaVQNn9aM7kHBtfO3kRblQvmAOaJLB9x2xj-6RHOchgkveQCtQHRCPRjyPctlgjcyugc7ROG1bsi"/>
+                    </button>
+                    <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                        <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tonal Accent -->
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed"></div>
+        </div>
+    </div>
+
+    <!--
+    ============================================================
+    Supabase 云端数据库配置（扩展功能，暂未启用）
+    ============================================================
+    
+    //  Supabase 配置（云端数据库，用于未来扩展）
+    // const supabaseUrl = 'https://lbrlgptmanfobzhrhakh.supabase.co';
+    // const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+    // const sb = supabase.createClient(supabaseUrl, supabaseKey);
+    
+    ============================================================
+    -->
+    
+    <script>
+      // 后端 API 地址
+      const API_BASE = 'http://localhost:5000';
+
+      // 密码可见性切换
+      function togglePasswordVisibility(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      }
+
+      // 切换登录/注册 Tab
+      function toggleAuthTab(tab) {
+        const loginForm = document.getElementById('form-login');
+        const registerForm = document.getElementById('form-register');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (tab === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            loginTab.classList.remove('opacity-40');
+            registerTab.classList.add('opacity-40');
+            registerTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            registerTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            registerTab.classList.remove('opacity-40');
+            loginTab.classList.add('opacity-40');
+            loginTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        }
+      }
+
+      // 登录按钮点击事件
+      document.getElementById('btn-login').addEventListener('click', async function() {
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        
+        if (!email || !password) { 
+          alert('请输入邮箱和密码'); 
+          return; 
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/user/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          
+          const data = await response.json();
+          
+          if (data.success) {
+            localStorage.setItem('cultureflow_user', JSON.stringify({
+              user_id: data.data.user_id,
+              email: data.data.email,
+              nickname: data.data.nickname
+            }));
+            localStorage.setItem('cultureflow_token', data.data.token);
+            alert('登录成功！欢迎来到 CultureFlow');
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            var redirect = new URLSearchParams(window.location.search).get('redirect');
+            if (redirect) {
+              window.location.href = redirect;
+            } else {
+              window.location.href = 'index.html';
+            }
+          } else {
+            alert('登录失败：' + (data.error || '未知错误'));
+          }
+        } catch (error) {
+          console.error('Login error:', error);
+          alert('连接服务器失败，请确保后端服务已启动（python app.py）');
+        }
+      });
+
+      // 注册按钮点击事件
+      document.getElementById('btn-register').addEventListener('click', async function() {
+        const nickname = document.getElementById('register-nickname').value.trim();
+        const email = document.getElementById('register-email').value.trim();
+        const password = document.getElementById('register-password').value;
+        const confirm = document.getElementById('register-confirm').value;
+        
+        if (!nickname || !email || !password || !confirm) { 
+          alert('请填写所有字段'); 
+          return; 
+        }
+        
+        if (password !== confirm) { 
+          alert('两次密码不一致'); 
+          return; 
+        }
+
+        try {
+          const response = await fetch(`${API_BASE}/api/user/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, nickname })
+          });
+          
+          const data = await response.json();
+          
+          if (data.success) {
+            localStorage.setItem('cultureflow_user', JSON.stringify({
+              user_id: data.data.user_id,
+              email: data.data.email,
+              nickname: data.data.nickname
+            }));
+            localStorage.setItem('cultureflow_token', data.data.token);
+            alert('注册成功！欢迎加入 CultureFlow');
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            var redirect = new URLSearchParams(window.location.search).get('redirect');
+            if (redirect) {
+              window.location.href = redirect;
+            } else {
+              window.location.href = 'index.html';
+            }
+          } else {
+            alert('注册失败：' + (data.error || '未知错误'));
+          }
+        } catch (error) {
+          console.error('Register error:', error);
+          alert('连接服务器失败，请确保后端服务已启动（python app.py）');
+        }
+      });
+    </script>
+</body>
+</html>

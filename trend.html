@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CULTUREFLOW | 趋势动态</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Be+Vietnam+Pro:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "outline": "#979177",
+        "primary-fixed-dim": "#dec800",
+        "on-primary": "#373100",
+        "on-tertiary": "#690003",
+        "surface-container-high": "#2a2a2a",
+        "on-error": "#690005",
+        "inverse-surface": "#e5e2e1",
+        "surface-container-highest": "#353534",
+        "tertiary": "#ffffff",
+        "on-background": "#e5e2e1",
+        "surface-container-lowest": "#0e0e0e",
+        "inverse-on-surface": "#313030",
+        "on-secondary-fixed": "#270057",
+        "on-primary-fixed-variant": "#504700",
+        "secondary-container": "#6b00d7",
+        "on-surface-variant": "#cdc7ab",
+        "error-container": "#93000a",
+        "on-secondary": "#42008a",
+        "secondary": "#d6baff",
+        "secondary-fixed-dim": "#d6baff",
+        "primary-container": "#ffe600",
+        "on-primary-container": "#716500",
+        "on-surface": "#e5e2e1",
+        "on-primary-fixed": "#201c00",
+        "surface-dim": "#131313",
+        "primary": "#ffffff",
+        "primary-fixed": "#ffe600",
+        "on-error-container": "#ffdad6",
+        "surface-container": "#201f1f",
+        "on-secondary-fixed-variant": "#5f00c0",
+        "inverse-primary": "#6a5f00",
+        "background": "#131313",
+        "outline-variant": "#4b4732",
+        "on-tertiary-fixed-variant": "#930006",
+        "surface-tint": "#dec800",
+        "surface-bright": "#3a3939",
+        "surface-variant": "#353534",
+        "surface-container-low": "#1c1b1b",
+        "tertiary-container": "#ffdad5",
+        "surface": "#131313",
+        "on-secondary-container": "#d2b5ff",
+        "error": "#ffb4ab",
+        "secondary-fixed": "#ecdcff",
+        "tertiary-fixed-dim": "#ffb4aa",
+        "on-tertiary-fixed": "#410001",
+        "on-tertiary-container": "#c2241d",
+        "tertiary-fixed": "#ffdad5"
+      },
+      fontFamily: {
+        "headline": ["Space Grotesk"],
+        "body": ["Be Vietnam Pro"],
+        "label": ["Space Grotesk"],
+        "display": "Space Grotesk"
+      },
+      borderRadius: {
+        "DEFAULT": "0px",
+        "lg": "0px",
+        "xl": "0px",
+        "full": "0px"
+      }
+    }
+  }
+};
+</script>
+<style>
+ .material-symbols-outlined {
+ font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+ }
+ body {
+ background-color: #131313;
+ color: #e5e2e1;
+ font-family: 'Be Vietnam Pro', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ overflow-x: hidden;
+ }
+ .font-space { font-family: 'Space Grotesk', sans-serif; }
+ .hide-scrollbar::-webkit-scrollbar { display: none; }
+ .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl border-b-4 border-[#FFE600] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex justify-between items-center px-8 py-4">
+<div class="text-2xl font-black italic tracking-tighter text-[#FFE600] font-['Space_Grotesk']">
+  CULTUREFLOW
+</div>
+<div class="hidden md:flex gap-1 font-['Space_Grotesk']">
+<a href="index.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">首页 / HOME</a>
+<a href="index.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">&nbsp;</a>
+<a href="trend.html" class="px-4 py-1 text-xs font-bold tracking-widest text-[#FFE600] border-b-2 border-[#FFE600] uppercase transition-all">趋势 / TRENDS</a>
+<a href="map.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">地图 / MAP</a>
+<a href="timeline.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">时间轴 / TIMELINE</a>
+<a href="community.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">社区 / COMMUNITY</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-white/70 hover:text-[#FFE600] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-white/70 hover:text-[#FFE600] cursor-pointer" onclick="openAuthModal()">person</span>
+</div>
+</nav>
+<!-- Main Content -->
+<main>
+<!-- 上面一行：热度榜 + 数据面板并排 -->
+<div style="display:flex; padding-top:80px;">
+  <!-- 左：热度榜 -->
+  <section style="width:25%; min-width:200px; border-right:4px solid #353534; padding:0 20px 20px 20px;">
+    <div class="space-y-8">
+    <!-- City Hot List -->
+    <div>
+    <h3 class="font-headline font-black text-xl mb-4 flex items-center gap-2">
+    <span class="w-1 h-6 bg-primary-fixed"></span> 城市热度榜
+    </h3>
+    <div class="space-y-4" id="city-ranking-list">
+    <div class="loading-placeholder animate-pulse">
+    <div class="flex justify-between text-xs font-headline mb-1 uppercase tracking-tighter opacity-40">
+    <span>#1 加载中...</span><span class="text-primary-fixed">--</span>
+    </div>
+    <div class="h-2 bg-surface-container-highest"><div class="h-full bg-primary-fixed w-[50%]"></div></div>
+    </div>
+    </div>
+    </div>
+    <!-- Artist Trending -->
+    <div>
+    <h3 class="font-headline font-black text-xl mb-4 flex items-center gap-2">
+    <span class="w-1 h-6 bg-secondary-container"></span> 艺人热度榜
+    </h3>
+    <div class="space-y-4" id="artist-ranking-list">
+    <div class="loading-placeholder animate-pulse flex items-center gap-3 p-3 bg-surface-container-low border-l-2 border-secondary-container">
+    <div class="w-10 h-10 bg-surface-container-highest"></div>
+    <div class="flex-1"><p class="font-headline font-bold text-sm opacity-40">加载中...</p><p class="text-[10px] opacity-40">-- 粉丝</p></div>
+    </div>
+    </div>
+    </div>
+    <!-- Topics -->
+    <div>
+    <h3 class="font-headline font-black text-xl mb-4 flex items-center gap-2">
+    <span class="w-1 h-6 bg-white"></span> 话题热度榜
+    </h3>
+    <div class="space-y-3" id="topic-ranking-list">
+    <div class="flex justify-between items-center py-2 border-b border-surface-container-highest opacity-40">
+    <span class="font-headline text-xs">加载中...</span><span class="text-[10px] opacity-50">--</span>
+    </div>
+    </div>
+    </div>
+    </div>
+  </section>
+  <!-- 右：雷达图 + 热力图 + 统计 + 热点事件 -->
+  <section style="flex:1; padding:0 20px 20px 20px;">
+    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;">
+      <!-- 雷达图 -->
+      <div style="flex:1; min-width:280px;">
+        <h3 class="font-headline font-black text-sm tracking-widest uppercase opacity-60 mb-3">城市文化雷达图</h3>
+        <div class="bg-surface-container-low p-2" id="radar-chart-container">
+          <svg id="radar-chart" class="w-full" viewBox="0 0 300 300"></svg>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-2" id="radar-legend"></div>
+      </div>
+      <!-- 热力图 -->
+      <div style="flex:1; min-width:280px;">
+        <h3 class="font-headline font-black text-sm tracking-widest uppercase opacity-60 mb-3">文化类型热力图</h3>
+        <div class="bg-surface-container-low p-2" id="heatmap-container">
+          <svg id="heatmap-chart" class="w-full" viewBox="0 0 300 200"></svg>
+        </div>
+      </div>
+      <!-- 统计 + 热点事件 -->
+      <div style="width:220px; flex-shrink:0;">
+        <!-- 统计 -->
+        <div class="bg-surface-container-highest p-4 mb-4">
+          <div class="border-b border-outline-variant pb-3 mb-3">
+            <p class="text-[10px] font-headline tracking-widest opacity-60 mb-1">实时活动总数</p>
+            <div class="flex items-end gap-2">
+              <h4 class="text-3xl font-headline font-black text-primary-fixed" data-stat="total_activities">--</h4>
+              <span class="text-xs text-primary-fixed font-headline mb-1">↑12.3%</span>
+            </div>
+          </div>
+          <div class="border-b border-outline-variant pb-3 mb-3">
+            <p class="text-[10px] font-headline tracking-widest opacity-60 mb-1">活跃艺人统计</p>
+            <div class="flex items-end gap-2">
+              <h4 class="text-3xl font-headline font-black text-white" data-stat="artists">--</h4>
+              <span class="text-xs text-primary-fixed font-headline mb-1">↑5.7%</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-[10px] font-headline tracking-widest opacity-60 mb-1">收录城市数量</p>
+            <div class="flex items-end gap-2">
+              <h4 class="text-2xl font-headline font-black text-white" data-stat="cities">--</h4>
+              <span class="text-[10px] text-primary-fixed font-headline mb-1">大事件 <span data-stat="timeline_events">--</span> 条</span>
+            </div>
+          </div>
+        </div>
+        <!-- 热点事件 -->
+        <div>
+          <h3 class="font-headline font-black text-sm mb-3 tracking-widest uppercase opacity-60">热点事件追踪</h3>
+          <div class="space-y-3 border-l-2 border-surface-container-high ml-2 pl-4" id="hot-events-list">
+            <div class="relative opacity-60">
+              <p class="text-[10px] font-headline">加载中…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- 下面：实时动态流 -->
+<section style="border-top:4px solid #353534; padding:40px 40px;" id="live-feed-container">
+  <h2 class="font-headline font-black text-3xl italic tracking-tighter mb-8 uppercase">实时动态流 // LIVE FEED</h2>
+  <div class="loading-indicator flex items-center justify-center py-20">
+    <span class="material-symbols-outlined text-4xl animate-spin text-primary-fixed">progress_activity</span>
+    <span class="ml-4 font-headline text-sm opacity-60">加载中...</span>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] border-t-4 border-[#1c1b1b] w-full py-12 px-8">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<span class="text-[#FFE600] font-black font-['Space_Grotesk'] text-xl tracking-tighter uppercase italic">CultureFlow</span>
+<p class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-white/40 mt-2">
+ ©2024 CULTUREFLOW_ARCHIVE. 永不言弃.
+</p>
+</div>
+<div class="flex gap-12 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase">
+<a class="text-white/40 hover:text-[#FFE600] transition-colors" href="#">法律条款</a>
+<a class="text-white/40 hover:text-[#FFE600] transition-colors" href="#">硬件设备</a>
+<a class="text-white/40 hover:text-[#FFE600] transition-colors" href="#">联系方式</a>
+</div>
+<div class="flex gap-4 mt-8 md:mt-0">
+<div class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#6B00D7] transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-sm opacity-80 group-hover:opacity-100">share</span>
+</div>
+<div class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#6B00D7] transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-sm opacity-80 group-hover:opacity-100">podcasts</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Load Trend Page JS Module -->
+<script src="js/trend.js"></script>
+<!-- D3.js for radar & heatmap -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+(function() {
+  const API_BASE = (window.location.protocol === 'file:') ? 'http://localhost:5000' : '';
+
+  // ===== 雷达图 =====
+  const W = 300, H = 300, R = 110, CX = 150, CY = 150;
+  const levels = 5;
+  const svg = d3.select('#radar-chart');
+
+  function drawRadar(axes, cities) {
+    svg.selectAll('*').remove();
+
+    // 背景网格
+    for (let i = 1; i <= levels; i++) {
+      const r = R * i / levels;
+      const pts = axes.map((_, j) => {
+        const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+        return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+      });
+      svg.append('polygon')
+        .attr('points', pts.map(p => p.join(',')).join(' '))
+        .attr('fill', 'none')
+        .attr('stroke', i === levels ? '#FFE600' : '#2a2a2a')
+        .attr('stroke-width', i === levels ? 1.5 : 0.5);
+    }
+
+    // 轴线
+    axes.forEach((_, j) => {
+      const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+      svg.append('line')
+        .attr('x1', CX).attr('y1', CY)
+        .attr('x2', CX + R * Math.cos(a)).attr('y2', CY - R * Math.sin(a))
+        .attr('stroke', '#353534').attr('stroke-width', 0.5);
+    });
+
+    // 轴标签
+    axes.forEach((label, j) => {
+      const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+      const lx = CX + (R + 22) * Math.cos(a);
+      const ly = CY - (R + 22) * Math.sin(a);
+      svg.append('text')
+        .attr('x', lx).attr('y', ly)
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'middle')
+        .attr('fill', '#979177')
+        .attr('font-size', '10')
+        .attr('font-family', 'Space Grotesk, sans-serif')
+        .text(label);
+    });
+
+    // 绘制多边形
+    cities.forEach(city => {
+      const pts = city.values.map((v, j) => {
+        const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+        const r = R * v / 100;
+        return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+      });
+      svg.append('polygon')
+        .attr('points', pts.map(p => p.join(',')).join(' '))
+        .attr('fill', city.color)
+        .attr('fill-opacity', 0.15)
+        .attr('stroke', city.color)
+        .attr('stroke-width', 1.5);
+
+      pts.forEach(p => {
+        svg.append('circle')
+          .attr('cx', p[0]).attr('cy', p[1])
+          .attr('r', 3).attr('fill', city.color);
+      });
+    });
+
+    // 图例
+    const legend = d3.select('#radar-legend');
+    legend.selectAll('*').remove();
+    cities.forEach(city => {
+      const item = legend.append('div').attr('class', 'flex items-center gap-1');
+      item.append('span')
+        .attr('class', 'inline-block w-3 h-3')
+        .style('background', city.color);
+      item.append('span')
+        .attr('class', 'text-[10px] font-headline text-white/70')
+        .text(city.name);
+    });
+  }
+
+  // ===== 热力图 =====
+  const heatSvg = d3.select('#heatmap-chart');
+  const cellW = 40, cellH = 25, marginL = 45, marginT = 25;
+  const colorScale = d3.scaleSequential(d3.interpolateYlOrBr).domain([0, 100]);
+
+  function drawHeatmap(cultures, regions, matrix) {
+    heatSvg.selectAll('*').remove();
+
+    cultures.forEach((c, i) => {
+      heatSvg.append('text')
+        .attr('x', marginL + i * cellW + cellW / 2)
+        .attr('y', 14)
+        .attr('text-anchor', 'middle')
+        .attr('fill', '#979177')
+        .attr('font-size', '9')
+        .attr('font-family', 'Space Grotesk, sans-serif')
+        .text(c);
+    });
+
+    regions.forEach((r, i) => {
+      heatSvg.append('text')
+        .attr('x', marginL - 6)
+        .attr('y', marginT + i * cellH + cellH / 2 + 3)
+        .attr('text-anchor', 'end')
+        .attr('fill', '#979177')
+        .attr('font-size', '9')
+        .attr('font-family', 'Space Grotesk, sans-serif')
+        .text(r);
+
+      matrix[i].forEach((v, j) => {
+        heatSvg.append('rect')
+          .attr('x', marginL + j * cellW)
+          .attr('y', marginT + i * cellH)
+          .attr('width', cellW - 2)
+          .attr('height', cellH - 2)
+          .attr('fill', colorScale(v))
+          .attr('rx', 2);
+
+        heatSvg.append('text')
+          .attr('x', marginL + j * cellW + cellW / 2)
+          .attr('y', marginT + i * cellH + cellH / 2 + 3)
+          .attr('text-anchor', 'middle')
+          .attr('fill', v > 60 ? '#131313' : '#e5e2e1')
+          .attr('font-size', '9')
+          .attr('font-family', 'Space Grotesk, sans-serif')
+          .text(v);
+      });
+    });
+  }
+
+  // ===== 拉取数据 =====
+  function formatNumber(n) {
+    if (n >= 10000) return (n / 1000).toFixed(1) + 'k';
+    return n.toLocaleString();
+  }
+
+  // 1. 雷达图
+  fetch(API_BASE + '/api/trend/radar?limit=3')
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.success && res.data) {
+        drawRadar(res.data.axes_zh, res.data.cities);
+      } else {
+        throw new Error('radar api fail');
+      }
+    })
+    .catch(err => {
+      console.warn('雷达图 API 失败，使用 fallback:', err);
+      drawRadar(['嘻哈','滑板','涂鸦','霹雳舞','时尚','街头'], [
+        { name: '纽约', color: '#FFE600', values: [95, 60, 85, 70, 80, 90] },
+        { name: '东京', color: '#6B00D7', values: [70, 85, 75, 90, 95, 65] },
+        { name: '柏林', color: '#FF6B35', values: [65, 55, 95, 60, 70, 80] }
+      ]);
+    });
+
+  // 2. 热力图
+  fetch(API_BASE + '/api/trend/heatmap')
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.success && res.data) {
+        drawHeatmap(res.data.cultures_zh, res.data.regions, res.data.matrix);
+      } else {
+        throw new Error('heatmap api fail');
+      }
+    })
+    .catch(err => {
+      console.warn('热力图 API 失败，使用 fallback:', err);
+      const fb = [[95,60,70,55,80,40],[65,55,90,50,75,35],[70,85,75,90,95,50],
+                  [55,70,60,65,50,30],[40,65,45,35,40,25],[30,25,40,35,45,20]];
+      drawHeatmap(['嘻哈','滑板','涂鸦','霹雳舞','时尚','街头'],
+                  ['北美','欧洲','东亚','南美','大洋洲','中东'], fb);
+    });
+
+  // 3. 实时统计
+  fetch(API_BASE + '/api/trend/stats')
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.success && res.data) {
+        Object.entries(res.data).forEach(([key, val]) => {
+          document.querySelectorAll('[data-stat="' + key + '"]').forEach(el => {
+            el.textContent = formatNumber(val);
+          });
+        });
+      }
+    })
+    .catch(err => console.warn('统计 API 失败:', err));
+
+  // 4. 热点事件
+  fetch(API_BASE + '/api/trend/events?limit=4')
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.success && res.data && res.data.length) {
+        const list = document.getElementById('hot-events-list');
+        if (!list) return;
+        list.innerHTML = res.data.map((ev, idx) => {
+          const timeTag = (ev.year || '') + (ev.month ? '.' + String(ev.month).padStart(2, '0') : '');
+          const active = idx === 0;
+          const dotColor = active ? 'bg-primary-fixed' : 'bg-surface-container-highest';
+          const opacity = active ? '' : 'opacity-60';
+          const textBold = active ? 'font-bold' : '';
+          const timeColor = active ? 'text-primary-fixed' : '';
+          return '<div class="relative ' + opacity + '">' +
+                 '<span class="absolute -left-[21px] top-1.5 w-2 h-2 ' + dotColor + '"></span>' +
+                 '<p class="text-[10px] font-headline ' + timeColor + '">' + timeTag + (ev.city_name ? ' · ' + ev.city_name : '') + '</p>' +
+                 '<p class="text-xs ' + textBold + '">' + ev.title + '</p>' +
+                 '</div>';
+        }).join('');
+      }
+    })
+    .catch(err => console.warn('事件 API 失败:', err));
+})();
+</script>
+
+</body></html>
+<!-- Auth Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl hidden" id="auth-modal">
+    <!-- Close Action -->
+    <button class="absolute top-8 right-8 text-on-surface hover:text-primary-fixed transition-colors" onclick="closeAuthModal()">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+
+    <div class="w-full max-w-[500px] bg-surface-container-low shadow-2xl relative overflow-hidden">
+        <!-- Modal Header / Logo -->
+        <div class="pt-12 pb-8 flex flex-col items-center">
+            <div class="text-3xl font-headline font-black text-primary-fixed tracking-tighter italic uppercase mb-8">
+                CULTUREFLOW
+            </div>
+            <!-- Tabs -->
+            <div class="flex w-full border-b border-outline-variant/30">
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-primary-fixed border-b-4 border-primary-fixed" id="tab-login" onclick="toggleAuthTab('login')">
+                    登录 / LOGIN
+                </button>
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-white opacity-40 hover:opacity-100 transition-opacity" id="tab-register" onclick="toggleAuthTab('register')">
+                    注册 / REGISTER
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="px-10 pb-12 space-y-6" id="form-login">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="login-email"/>
+            </div>
+            <div class="space-y-1 relative">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="login-password"/>
+                <button class="absolute right-0 bottom-4 text-outline-variant hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <div class="flex justify-end">
+                <a class="font-label text-[10px] text-outline-variant hover:text-primary-fixed uppercase tracking-wider transition-colors" href="#">忘记密码? / FORGOT PASSWORD?</a>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleLogin()">
+                登录 / LOGIN
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或使用 / OR CONTINUE WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgfplvcM_McanZAEuTJv8MPIabDRwuZSg8QeI1PIEU73Y3w7AuMar5_Ka-JFCkGRZu4pFqhLhD_DDtSdxpIZRI3CeBDlctnceP0BIQSCuY72Mt5EwwxlIAY_ueAH3exf6Rzg2ouqgrn-F6ELd5A-xtdeGAoPUNZWe_930KVOv5ldUygs4TbC-knWx7F9_fAYbbj5Ml39x1CUKAgM7SCsV5b-xZ1XtV_Un9yt9LBB7qiQD77Hdb3p5F2cmq-PxNNj8WnPybhRBcJYLD"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Register Form (Hidden Initially) -->
+        <div class="px-10 pb-12 space-y-6 hidden" id="form-register">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">昵称 / NICKNAME</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="URBAN_FLOW" type="text" id="register-nickname"/>
+            </div>
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="register-email"/>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-password"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">确认密码 / CONFIRM</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-confirm"/>
+                </div>
+            </div>
+            <div class="py-2">
+                <p class="font-body text-[10px] text-outline-variant leading-relaxed">创建账户即表示您同意 Kinetic Archive 服务条款和隐私协议。</p>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleRegister()">
+                创建账户 / CREATE ACCOUNT
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或注册使用 / OR REGISTER WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYJv8sdejKOie5NqbOL6fecA3U9XK8zekEa5T1vaCLtA6SVk_H_u2NSoMZLuDKrNKRNzk62MzJEDnuYZpeWS2DO8ZZQkQCgo8jAcm45IxnoJ9vqDwgY-xVOiiNP9qRq3V99EvF6G-UnFq6QHTu2OtWArqKbkyXUtqBwwFwKoFM4krKcYBMYX8M-deMJxONGjb6AaVQNn9aM7kHBtfO3kRblQvmAOaJLB9x2xj-6RHOchgkveQCtQHRCPRjyPctlgjcyugc7ROG1bsi"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tonal Accent -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed"></div>
+    </div>
+</div>
+
+<script>
+    function openAuthModal() {
+        document.getElementById('auth-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function toggleAuthTab(tab) {
+        const loginForm = document.getElementById('form-login');
+        const registerForm = document.getElementById('form-register');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (tab === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            loginTab.classList.remove('opacity-40');
+            registerTab.classList.add('opacity-40');
+            registerTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            registerTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            registerTab.classList.remove('opacity-40');
+            loginTab.classList.add('opacity-40');
+            loginTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        }
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+            alert('请输入邮箱和密码 / Please enter email and password');
+            return;
+        }
+
+        // Simulate login success
+        alert('登录成功！欢迎来到 CultureFlow / Login successful! Welcome to CultureFlow');
+        closeAuthModal();
+    }
+
+    function handleRegister() {
+        const nickname = document.getElementById('register-nickname').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        const confirm = document.getElementById('register-confirm').value;
+
+        if (!nickname || !email || !password || !confirm) {
+            alert('请填写所有字段 / Please fill in all fields');
+            return;
+        }
+
+        if (password !== confirm) {
+            alert('密码不匹配 / Passwords do not match');
+            return;
+        }
+
+        // Simulate registration success
+        alert('注册成功！欢迎加入 CultureFlow / Registration successful! Welcome to CultureFlow');
+        closeAuthModal();
+    }
+</script>

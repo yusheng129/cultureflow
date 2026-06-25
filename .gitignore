@@ -1,0 +1,83 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ===== 虚拟环境 =====
+venv/
+env/
+ENV/
+.venv/
+
+# ===== 数据库（不要上传到 GitHub） =====
+backend/cultureflow.db
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== 用户上传文件（包含用户隐私数据） =====
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# ===== 密钥和环境变量 =====
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ===== IDE 配置 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 测试覆盖率 =====
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# ===== Node（如果未来加前端构建工具） =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ===== 临时文件 =====
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# ===== 系统文件 =====
+.DS_Store
+$RECYCLE.BIN/

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CULTUREFLOW | 社区 COMMUNITY</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .font-label { font-family: 'Space Grotesk', sans-serif; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #FFE600; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .post-highlight { animation: highlight 2s ease-out; }
+        @keyframes highlight {
+            0% { background-color: #FFE60022; }
+            100% { background-color: transparent; }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, #1c1b1b 25%, #2a2a2a 50%, #1c1b1b 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .dropdown-menu { display: none; }
+        .dropdown-menu.active { display: block; }
+
+        .image-preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .image-preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-preview-item .remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            background: #E63946;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .comment-highlight { animation: commentHighlight 1s ease-out; }
+        @keyframes commentHighlight {
+            0% { background-color: #FFE60033; }
+            100% { background-color: transparent; }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#FFE600",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container": "#201f1f",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#141414",
+                        "outline": "#979177",
+                        "outline-variant": "#2a2a2a",
+                        "secondary": "#6B00D7",
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-white selection:bg-primary-fixed selection:text-black">
+
+<!-- TopAppBar -->
+<header class="bg-[#131313] text-[#FFE600] sticky top-0 z-[100] border-b-4 border-[#FFE600] px-6 h-20 flex flex-col justify-center">
+    <div class="flex justify-between items-center w-full">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-3xl cursor-pointer hover:bg-secondary hover:text-white p-2 transition-colors">menu</span>
+            <h1 class="text-3xl font-black italic tracking-tighter uppercase font-headline">CULTUREFLOW</h1>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex gap-1 font-['Space_Grotesk']">
+                <a href="index.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">首页 / HOME</a>
+                <a href="trend.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">趋势 / TRENDS</a>
+                <a href="map.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">地图 / MAP</a>
+                <a href="timeline.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">时间轴 / TIMELINE</a>
+                <a href="community.html" class="px-4 py-1 text-xs font-bold tracking-widest text-[#FFE600] border-b-2 border-[#FFE600] uppercase transition-all">社区 / COMMUNITY</a>
+            </div>
+            <div class="w-10 h-10 bg-surface-container-high border-2 border-primary-fixed flex items-center justify-center overflow-hidden" onclick="goProfile()" style="cursor: pointer;" id="user-avatar-header">
+                <img alt="User" class="w-full h-full object-cover" id="header-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-V9L-MpY00fWddg_9N2VttslRNsKWYeT544Vkkkb8Q9k_pYJnXyUFUdopiLHSXXqxvraUMGnlDYSxBc02nFMsfSpWhei-uRjHi-EnljPt4WQwNwpCeiAV1P92tT73hUCmY98AWKYJ9ZpWhAxp-SGq1Z0xZP-_2k0S6GtiZnPxi1xnhLoX3XtK5yeGRAHUgLp39HR5s_HuHKddcGfy88_J__DtHxDNZSdE7U9mqM8_l37iNMXUny9Xg20RwIQVzl0EblYM9EMujDw4"/>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Category Filter Bar -->
+<nav class="bg-surface-container-low border-b-4 border-secondary sticky top-20 z-[90] px-6 py-4 overflow-x-auto no-scrollbar">
+    <div class="flex gap-4 max-w-7xl mx-auto" id="filter-bar">
+        <button class="filter-btn bg-primary-fixed text-black px-6 py-1 font-headline font-black text-sm uppercase" data-filter-btn onclick="filterPosts('', this)">全部</button>
+        <button class="filter-btn text-white hover:bg-secondary px-6 py-1 font-headline font-bold text-sm uppercase transition-all" data-filter-btn onclick="filterPosts('DISCUSSION', this)">讨论</button>
+        <button class="filter-btn text-white hover:bg-secondary px-6 py-1 font-headline font-bold text-sm uppercase transition-all" data-filter-btn onclick="filterPosts('SKATE', this)">滑板</button>
+        <button class="filter-btn text-white hover:bg-secondary px-6 py-1 font-headline font-bold text-sm uppercase transition-all" data-filter-btn onclick="filterPosts('GRAFFITI', this)">涂鸦</button>
+        <button class="filter-btn text-white hover:bg-secondary px-6 py-1 font-headline font-bold text-sm uppercase transition-all" data-filter-btn onclick="filterPosts('HELP', this)">求助</button>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- Post Composer -->
+    <div class="lg:col-span-8" id="post-composer">
+        <div class="bg-surface-container-low p-6 border-l-4 border-[#FFE600]">
+            <div class="flex gap-4">
+                <img alt="Me" class="w-12 h-12 bg-black" id="composer-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-V9L-MpY00fWddg_9N2VttslRNsKWYeT544Vkkkb8Q9k_pYJnXyUFUdopiLHSXXqxvraUMGnlDYSxBc02nFMsfSpWhei-uRjHi-EnljPt4WQwNwpCeiAV1P92tT73hUCmY98AWKYJ9ZpWhAxp-SGq1Z0xZP-_2k0S6GtiZnPxi1xnhLoX3XtK5yeGRAHUgLp39HR5s_HuHKddcGfy88_J__DtHxDNZSdE7U9mqM8_l37iNMXUny9Xg20RwIQVzl0EblYM9EMujDw4"/>
+                <div class="flex-1">
+                    <input type="text" class="w-full bg-transparent border-0 text-white font-headline font-black text-lg uppercase p-2 placeholder:text-outline/50 focus:outline-none cursor-pointer" placeholder="有什么新鲜事？" onclick="openPublishModal()" readonly/>
+                    <div class="flex gap-4 mt-4">
+                        <button class="flex items-center gap-2 text-primary-fixed hover:bg-primary-fixed/10 px-3 py-2 transition-colors" onclick="openPublishModal()">
+                            <span class="material-symbols-outlined text-sm">image</span>
+                            <span class="text-xs font-bold uppercase">图片</span>
+                        </button>
+                        <button class="flex items-center gap-2 text-primary-fixed hover:bg-primary-fixed/10 px-3 py-2 transition-colors" onclick="openPublishModal()">
+                            <span class="material-symbols-outlined text-sm">videocam</span>
+                            <span class="text-xs font-bold uppercase">视频</span>
+                        </button>
+                        <button class="flex items-center gap-2 text-primary-fixed hover:bg-primary-fixed/10 px-3 py-2 transition-colors" onclick="openPublishModal()">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
+                            <span class="text-xs font-bold uppercase">位置</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post List -->
+    <section class="lg:col-span-8 flex flex-col gap-8" id="post-container">
+        <!-- Posts will be loaded dynamically -->
+        <div class="shimmer h-64 w-full border-l-4 border-primary-fixed" id="loading-posts">
+            <div class="p-6">
+                <div class="flex gap-3 mb-4">
+                    <div class="w-10 h-10 shimmer"></div>
+                    <div>
+                        <div class="h-4 w-32 shimmer mb-2"></div>
+                        <div class="h-3 w-48 shimmer"></div>
+                    </div>
+                </div>
+                <div class="h-6 w-3/4 shimmer mb-4"></div>
+                <div class="h-4 w-full shimmer mb-2"></div>
+                <div class="h-4 w-2/3 shimmer"></div>
+            </div>
+        </div>
+        
+        <!-- Infinite Scroll Trigger -->
+        <div id="infinite-scroll-trigger" class="w-full h-4"></div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-4 flex flex-col gap-8">
+        <!-- Follow Recommendations -->
+        <section class="bg-surface-container-low p-6">
+            <h2 class="font-headline font-black text-xl mb-6 flex items-center gap-2 uppercase text-primary-fixed">你可能感兴趣 / FOLLOW</h2>
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img alt="K-Dot" class="w-10 h-10 bg-black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD1CAtMqzD6CUtihpSHxSS9zFDOPb-iyP7XUvE-pR-FU2mnNrq-zkzfjx0yOPdn0oZIpuBYNFYgre12wIRqLbU3PZmwrxR143A83SPNl9z6CDAoarpJxmJRdA282sTzHkX64FSgTBkkV9bi3CtnaIVsva2vWzXiboB1Zu62e4loB4Gxw2btfe0fo749u-0HlKKXmreFTqHkUO0ObP5y8VB-G-cRflLIYGuiO5GEluGCR5yYgdVX8pnnMsKoOW_LJzwuf44Ht6IWFKg"/>
+                        <div><p class="text-sm font-bold">KENDRICK_LAMAR</p><p class="text-[10px] text-outline">PGLANG / 康普顿</p></div>
+                    </div>
+                    <button class="border border-primary-fixed text-primary-fixed px-3 py-1 text-[10px] font-black uppercase hover:bg-primary-fixed hover:text-black">关注</button>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img alt="Tony" class="w-10 h-10 bg-black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAM5MzGJECVsDFm4wC5a-eA1KR0YQ0C4dWcVS5p0lYjMeFxklJcXDzH2choCcY58h4Z0n_b9iY-PLUvcosZvAzEMte30xDt28N5C3k9qm17cW4xl3sPGntf-iVbI9or0k-kXUilahK2h0qcS4nVwU_aopZro4dd-pTOmstWUM-QJrspuv0H_jD9lZLfHWT3B929Vj6hj4iIdldQnuNIwk5Nv65aTpPyT5xw6NFgI-R2_pw-V5geNfGFLjTux1rtshpqa7Z1SJxh3te"/>
+                        <div><p class="text-sm font-bold">TONY_HAWK_官方</p><p class="text-[10px] text-outline">传奇 / 鸟人</p></div>
+                    </div>
+                    <button class="border border-primary-fixed text-primary-fixed px-3 py-1 text-[10px] font-black uppercase hover:bg-primary-fixed hover:text-black">关注</button>
+                </div>
+            </div>
+        </section>
+        <!-- Hot Topics -->
+        <section class="bg-surface-container-low p-6">
+            <h2 class="font-headline font-black text-xl mb-6 flex items-center gap-2 uppercase">
+                <span class="material-symbols-outlined text-primary-fixed">trending_up</span> 热门话题 / HOT_TOPICS
+            </h2>
+            <div class="flex flex-col gap-4">
+                <a class="group border-l-2 border-outline-variant hover:border-primary-fixed pl-4 transition-all" href="#">
+                    <p class="text-outline text-[10px] font-bold uppercase tracking-widest">#2026嘻哈大赏</p>
+                    <p class="font-headline font-bold text-sm text-white group-hover:text-primary-fixed transition-colors">终极文化偶像投票正式开启。</p>
+                    <p class="text-[10px] text-outline mt-1">15.4K 帖子</p>
+                </a>
+                <a class="group border-l-2 border-outline-variant hover:border-primary-fixed pl-4 transition-all" href="#">
+                    <p class="text-outline text-[10px] font-bold uppercase tracking-widest">#奥运滑板项目</p>
+                    <p class="font-headline font-bold text-sm text-white group-hover:text-primary-fixed transition-colors">街头风格 vs. 专业裁判评选标准。</p>
+                    <p class="text-[10px] text-outline mt-1">8.9K 帖子</p>
+                </a>
+            </div>
+        </section>
+        <!-- Ranking -->
+        <section class="bg-surface-container-low p-6">
+            <h2 class="font-headline font-black text-xl mb-6 flex items-center gap-2 uppercase">
+                <span class="material-symbols-outlined text-primary-fixed">leaderboard</span> 社区传奇 / COMMUNITY_LEGENDS
+            </h2>
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="font-headline font-black text-primary-fixed italic">01</span>
+                        <span class="text-sm font-bold">破坏之王_VANDAL</span>
+                    </div>
+                    <span class="text-[10px] font-bold bg-secondary px-2 py-0.5">8.2K 经验值</span>
+                </div>
+            </div>
+        </section>
+    </aside>
+</main>
+
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 bg-primary-fixed text-black p-4 shadow-[10px_10px_0_#6B00D780] flex items-center gap-3 hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[14px_14px_0_#6B00D7B3] transition-all z-50" onclick="openPublishModal()">
+    <span class="material-symbols-outlined font-bold">add_box</span>
+    <span class="font-headline font-black uppercase text-sm hidden md:block">发布帖子 / PUBLISH</span>
+</button>
+
+<!-- Publish Modal -->
+<div class="fixed inset-0 bg-black/95 z-[300] hidden items-center justify-center p-4" id="publish-modal">
+    <div class="bg-surface-container-low w-full max-w-[640px] shadow-[20px_20px_0_#FFE60022] max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center p-6 border-b border-outline-variant bg-surface-container sticky top-0">
+            <h2 class="font-headline font-black text-xl uppercase tracking-tighter">发布帖子 / PUBLISH</h2>
+            <button class="material-symbols-outlined hover:text-primary-fixed" onclick="closePublishModal()">close</button>
+        </div>
+        <form class="p-8 flex flex-col gap-6" id="publish-form" onsubmit="handlePublish(event)">
+            <div class="flex items-center gap-4">
+                <img alt="Me" class="w-12 h-12 bg-black" id="modal-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-V9L-MpY00fWddg_9N2VttslRNsKWYeT544Vkkkb8Q9k_pYJnXyUFUdopiLHSXXqxvraUMGnlDYSxBc02nFMsfSpWhei-uRjHi-EnljPt4WQwNwpCeiAV1P92tT73hUCmY98AWKYJ9ZpWhAxp-SGq1Z0xZP-_2k0S6GtiZnPxi1xnhLoX3XtK5yeGRAHUgLp39HR5s_HuHKddcGfy88_J__DtHxDNZSdE7U9mqM8_l37iNMXUny9Xg20RwIQVzl0EblYM9EMujDw4"/>
+                <span class="font-headline font-bold text-sm" id="modal-nickname">心流建筑师_ARCHITECT</span>
+            </div>
+            <input class="bg-[#131313] border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-headline font-black text-xl uppercase p-3 placeholder-outline/50" id="post-title" maxlength="40" placeholder="输入标题 (最多40字)" required type="text"/>
+            <textarea class="bg-[#131313] border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white text-sm p-4 placeholder-outline/50" id="post-body" placeholder="在这里向街头致意..." required rows="4"></textarea>
+            
+            <!-- Image Upload Area -->
+            <div class="border-2 border-dashed border-outline-variant p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary-fixed transition-colors" id="image-upload-area" onclick="document.getElementById('image-input').click()">
+                <input type="file" id="image-input" accept="image/*" multiple style="display: none;" onchange="handleImageSelect(event)"/>
+                <span class="material-symbols-outlined text-4xl text-outline">add_photo_alternate</span>
+                <p class="text-[10px] font-bold text-outline uppercase">点击上传图片 (最多 4 张)</p>
+            </div>
+            
+            <!-- Image Preview -->
+            <div class="image-preview-grid" id="image-preview"></div>
+            
+            <!-- Hidden field for image URLs -->
+            <input type="hidden" id="post-image-url" value=""/>
+            
+            <div class="flex flex-wrap gap-4">
+                <label class="flex items-center gap-2 cursor-pointer group">
+                    <input checked class="hidden peer" name="tag" type="radio" value="DISCUSSION"/>
+                    <span class="px-4 py-2 text-[10px] font-black bg-surface-container peer-checked:bg-primary-fixed peer-checked:text-black uppercase transition-all">讨论</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer group">
+                    <input class="hidden peer" name="tag" type="radio" value="SKATE"/>
+                    <span class="px-4 py-2 text-[10px] font-black bg-surface-container peer-checked:bg-[#00B4D8] peer-checked:text-white uppercase transition-all">滑板</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer group">
+                    <input class="hidden peer" name="tag" type="radio" value="GRAFFITI"/>
+                    <span class="px-4 py-2 text-[10px] font-black bg-surface-container peer-checked:bg-secondary peer-checked:text-white uppercase transition-all">涂鸦</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer group">
+                    <input class="hidden peer" name="tag" type="radio" value="HELP"/>
+                    <span class="px-4 py-2 text-[10px] font-black bg-surface-container peer-checked:bg-[#E63946] peer-checked:text-white uppercase transition-all">求助</span>
+                </label>
+            </div>
+            <div class="flex gap-4 mt-4">
+                <button class="flex-1 py-4 border border-outline-variant font-headline font-black uppercase text-sm hover:bg-white hover:text-black" onclick="closePublishModal()" type="button">取消</button>
+                <button class="flex-1 py-4 bg-primary-fixed text-black font-headline font-black uppercase text-sm hover:translate-y-[-2px] transition-transform" type="submit" id="publish-btn">发布</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Comment Modal -->
+<div class="fixed inset-0 bg-black/95 z-[300] hidden items-center justify-center p-4" id="comment-modal">
+    <div class="bg-surface-container-low w-full max-w-[640px] shadow-[20px_20px_0_#FFE60022] max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center p-6 border-b border-outline-variant bg-surface-container sticky top-0">
+            <h2 class="font-headline font-black text-xl uppercase tracking-tighter">评论 / COMMENTS</h2>
+            <button class="material-symbols-outlined hover:text-primary-fixed" onclick="closeCommentModal()">close</button>
+        </div>
+        <div class="p-6 flex flex-col gap-4" id="comment-list">
+            <!-- Comments will be loaded here -->
+        </div>
+        <div class="p-6 border-t border-outline-variant bg-surface-container sticky bottom-0">
+            <form class="flex gap-4" onsubmit="handleCommentSubmit(event)">
+                <input type="hidden" id="comment-post-id" value=""/>
+                <input type="text" id="comment-input" class="flex-1 bg-[#131313] border-0 border-b-2 border-outline-variant focus:border-primary-fixed p-3 text-white" placeholder="写下你的评论..." required/>
+                <button type="submit" class="bg-primary-fixed text-black px-6 py-2 font-headline font-black uppercase text-sm">发送</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="fixed inset-0 bg-black/95 z-[400] hidden items-center justify-center p-4 md:p-12 cursor-zoom-out" id="lightbox" onclick="closeLightbox()">
+    <img class="max-w-full max-h-full object-contain shadow-2xl" id="lightbox-img" src=""/>
+</div>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-[#1c1b1b] flex justify-around items-stretch z-[100] border-t-4 border-secondary">
+    <a class="flex flex-col items-center justify-center text-white px-6 h-full" href="index.html"><span class="material-symbols-outlined">grid_view</span><span class="text-[10px] font-bold">中心</span></a>
+    <a class="flex flex-col items-center justify-center text-white px-6 h-full" href="trend.html"><span class="material-symbols-outlined">trending_up</span><span class="text-[10px] font-bold">趋势</span></a>
+    <a class="flex flex-col items-center justify-center text-white px-6 h-full" href="map.html"><span class="material-symbols-outlined">map</span><span class="text-[10px] font-bold">地图</span></a>
+    <button class="flex flex-col items-center justify-center bg-primary-fixed text-black px-6 h-full" onclick="openPublishModal()"><span class="material-symbols-outlined">add_box</span><span class="text-[10px] font-bold">发布</span></button>
+</nav>
+
+<!-- Auth Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-3xl hidden" id="auth-modal">
+    <button class="absolute top-8 right-8 text-on-surface hover:text-primary-fixed transition-colors" onclick="closeAuthModal()">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+<div class="w-full max-w-[500px] bg-surface-container-low shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] relative overflow-hidden">
+        <div class="pt-12 pb-8 flex flex-col items-center">
+            <div class="text-3xl font-headline font-black text-primary-fixed tracking-tighter italic uppercase mb-8">CULTUREFLOW</div>
+            <div class="flex w-full border-b border-outline-variant/30">
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-primary-fixed border-b-4 border-primary-fixed" id="tab-login" onclick="toggleAuthTab('login')">登录 / LOGIN</button>
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-white opacity-40 hover:opacity-100 transition-opacity" id="tab-register" onclick="toggleAuthTab('register')">注册 / REGISTER</button>
+            </div>
+        </div>
+        <div class="px-10 pb-12 space-y-6" id="form-login">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="login-email"/>
+            </div>
+            <div class="space-y-1 relative">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="login-password"/>
+            </div>
+            <div class="flex justify-end">
+                <a class="font-label text-[10px] text-outline-variant hover:text-primary-fixed uppercase tracking-wider transition-colors" href="#">忘记密码? / FORGOT PASSWORD?</a>
+            </div>
+            <button class="w-full bg-primary-fixed text-black font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleLogin()">登录 / LOGIN</button>
+        </div>
+        <div class="px-10 pb-12 space-y-6 hidden" id="form-register">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">昵称 / NICKNAME</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="URBAN_FLOW" type="text" id="register-nickname"/>
+            </div>
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="register-email"/>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-password"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">确认密码 / CONFIRM</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-confirm"/>
+                </div>
+            </div>
+            <button class="w-full bg-primary-fixed text-black font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleRegister()">创建账户 / CREATE ACCOUNT</button>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed"></div>
+    </div>
+</div>
+
+<!-- JavaScript Functions -->
+<script>
+    // ==================== 图片 Fallback 工具 ====================
+    function generateAvatarSvg(name) {
+        const initial = (name || 'U')[0].toUpperCase();
+        const colors = ['#FFE600','#6B00D7','#FF6B35','#00D7FF','#D7FF00','#FF006B'];
+        const color = colors[initial.charCodeAt(0) % colors.length];
+        return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="${color}"/><text x="20" y="26" text-anchor="middle" fill="#131313" font-family="sans-serif" font-weight="bold" font-size="18">${initial}</text></svg>`)}`;
+    }
+
+    // 全局图片加载失败处理
+    document.addEventListener('error', function(e) {
+        const img = e.target;
+        if (img.tagName === 'IMG') {
+            if (img.classList.contains('avatar-img') || img.closest('.flex.gap-3') || (img.width <= 48 && img.height <= 48)) {
+                img.src = generateAvatarSvg(img.alt || 'U');
+            } else if (!img.dataset.retried) {
+                img.dataset.retried = '1';
+                img.style.display = 'none';
+            }
+        }
+    }, true);
+
+    // ==================== 配置 ====================
+    const API_BASE = 'http://localhost:5000/api';
+    
+    // ==================== 行为记录工具 ====================
+    function recordBehavior(actionType, targetId, targetType) {
+        const userStr = localStorage.getItem('cultureflow_user');
+        if (!userStr) return;
+        try {
+            const user = JSON.parse(userStr);
+            if (!user.user_id) return;
+            fetch(API_BASE + '/behaviors', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: user.user_id,
+                    action_type: actionType,
+                    target_id: String(targetId),
+                    target_type: targetType
+                })
+            }).catch(() => {});
+        } catch(e) {}
+    }
+
+    // 用户状态
+    let currentUser = JSON.parse(localStorage.getItem('cultureflow_user') || 'null');
+    let selectedImages = [];
+    let currentFilter = '';
+
+    // ==================== 初始化 ====================
+    document.addEventListener('DOMContentLoaded', () => {
+        updateUserUI();
+        loadPosts();
+        
+        // 无限滚动
+        const trigger = document.getElementById('infinite-scroll-trigger');
+        if (trigger) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    loadMorePosts();
+                }
+            }, { threshold: 0.1 });
+            observer.observe(trigger);
+        }
+    });
+
+    // ==================== 用户状态 ====================
+    function updateUserUI() {
+        if (currentUser) {
+            const avatar = currentUser.avatar || 'https://lh3.googleusercontent.com/aida-public/AB6AXuD-V9L-MpY00fWddg_9N2VttslRNsKWYeT544Vkkkb8Q9k_pYJnXyUFUdopiLHSXXqxvraUMGnlDYSxBc02nFMsfSpWhei-uRjHi-EnljPt4WQwNwpCeiAV1P92tT73hUCmY98AWKYJ9ZpWhAxp-SGq1Z0xZP-_2k0S6GtiZnPxi1xnhLoX3XtK5yeGRAHUgLp39HR5s_HuHKddcGfy88_J__DtHxDNZSdE7U9mqM8_l37iNMXUny9Xg20RwIQVzl0EblYM9EMujDw4';
+            const nickname = currentUser.nickname || '心流建筑师_ARCHITECT';
+            
+            document.getElementById('header-avatar-img').src = avatar;
+            document.getElementById('composer-avatar').src = avatar;
+            document.getElementById('modal-avatar').src = avatar;
+            document.getElementById('modal-nickname').textContent = nickname;
+        }
+    }
+
+    // ==================== API 请求 ====================
+    async function apiRequest(endpoint, options = {}) {
+        try {
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                }
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('API请求失败:', error);
+            return { success: false, error: '网络请求失败' };
+        }
+    }
+
+    // ==================== 加载帖子 ====================
+    async function loadPosts() {
+        const container = document.getElementById('post-container');
+        const loading = document.getElementById('loading-posts');
+        
+        try {
+            const result = await apiRequest(`/posts?category=${currentFilter}&limit=20`);
+            
+            if (loading) loading.remove();
+            
+            if (result.success && result.data.length > 0) {
+                result.data.forEach(post => {
+                    container.appendChild(createPostElement(post));
+                });
+            } else if (result.data.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-outline">
+                        <span class="material-symbols-outlined text-4xl mb-4">inbox</span>
+                        <p class="font-headline font-bold">还没有帖子</p>
+                        <p class="text-sm mt-2">成为第一个发布的人吧！</p>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('加载帖子失败:', error);
+        }
+    }
+
+    // 加载更多帖子
+    let postOffset = 20;
+    let isLoading = false;
+    let hasMore = true;
+
+    async function loadMorePosts() {
+        if (isLoading || !hasMore) return;
+        
+        isLoading = true;
+        const container = document.getElementById('post-container');
+        
+        try {
+            const result = await apiRequest(`/posts?category=${currentFilter}&limit=20&offset=${postOffset}`);
+            
+            if (result.success && result.data.length > 0) {
+                result.data.forEach(post => {
+                    container.appendChild(createPostElement(post));
+                });
+                postOffset += 20;
+                if (result.data.length < 20) {
+                    hasMore = false;
+                }
+            } else {
+                hasMore = false;
+            }
+        } catch (error) {
+            console.error('加载更多帖子失败:', error);
+            hasMore = false;
+        } finally {
+            isLoading = false;
+        }
+    }
+
+    // ==================== 创建帖子元素 ====================
+    function createPostElement(post) {
+        const article = document.createElement('article');
+        article.className = 'post-card bg-surface-container-low border-l-4 border-[#FFE600] transition-all duration-300';
+        article.setAttribute('data-tags', post.category);
+        article.setAttribute('data-post-id', post.id);
+        
+        const categoryColor = getCategoryColor(post.category);
+        article.style.borderLeftColor = categoryColor;
+        
+        const timeAgo = formatTimeAgo(post.created_at);
+        const imageHtml = post.image_url ? `
+            <div class="aspect-video w-full overflow-hidden bg-black mb-4 cursor-pointer" onclick="openLightbox('${post.image_url}')">
+                <img class="w-full h-full object-cover" src="${post.image_url}" alt="帖子图片"/>
+            </div>
+        ` : '';
+        
+        article.innerHTML = `
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex gap-3">
+                        <img class="w-10 h-10 bg-black avatar-img" alt="${post.author || '匿名用户'}" src="${generateAvatarSvg(post.author || '匿名用户')}"/>
+                        <div>
+                            <h4 class="font-headline font-bold text-primary-fixed text-sm uppercase">${post.author || '匿名用户'}</h4>
+                            <p class="text-[10px] text-outline uppercase font-label">${timeAgo}</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button class="material-symbols-outlined text-outline cursor-pointer hover:text-primary-fixed" onclick="toggleMenu(this)">more_horiz</button>
+                        <div class="dropdown-menu absolute right-0 top-8 bg-surface-container-high w-40 z-10 border border-outline-variant shadow-xl">
+                            <button class="w-full text-left px-4 py-2 text-xs hover:bg-primary-fixed hover:text-black font-bold uppercase">收藏帖子</button>
+                            <button class="w-full text-left px-4 py-2 text-xs hover:bg-primary-fixed hover:text-black font-bold uppercase">举报</button>
+                            <button class="w-full text-left px-4 py-2 text-xs hover:bg-primary-fixed hover:text-black font-bold uppercase">分享</button>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-headline font-black leading-tight mb-2 tracking-tighter uppercase">${post.title}</h3>
+                <p class="content-text text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-3">${post.content}</p>
+                ${imageHtml}
+                <div class="flex justify-between items-center pt-4 border-t border-outline-variant">
+                    <div class="flex gap-6">
+                        <button class="flex items-center gap-2 group" onclick="toggleLike(this)">
+                            <span class="material-symbols-outlined text-primary-fixed transition-transform duration-200">thumb_up</span>
+                            <span class="count font-label text-xs font-bold">${post.likes || 0}</span>
+                        </button>
+                        <button class="flex items-center gap-2" onclick="openCommentModal(${post.id}); recordBehavior('click', ${post.id}, 'post')">
+                            <span class="material-symbols-outlined">chat_bubble</span>
+                            <span class="font-label text-xs font-bold">${post.comment_count || 0}</span>
+                        </button>
+                        <button class="flex items-center gap-2">
+                            <span class="material-symbols-outlined">share</span>
+                            <span class="font-label text-xs font-bold">0</span>
+                        </button>
+                    </div>
+                    <span class="px-2 py-0.5 text-[10px] font-bold uppercase" style="background: ${categoryColor}33; color: ${categoryColor}">#${getCategoryLabel(post.category)}</span>
+                </div>
+            </div>
+        `;
+        
+        // 记录帖子浏览
+        recordBehavior('view', post.id, 'post');
+        // 增加帖子 views 计数
+        fetch(API_BASE + '/posts/view', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ post_id: post.id })
+        }).catch(() => {});
+
+        return article;
+    }
+
+    // ==================== 分类相关 ====================
+    function getCategoryColor(category) {
+        const colors = {
+            'DISCUSSION': '#FFE600',
+            'SKATE': '#00B4D8',
+            'GRAFFITI': '#6B00D7',
+            'HELP': '#E63946',
+            'EVENT': '#E63946',
+            'HIPHOP': '#FFE600'
+        };
+        return colors[category] || '#FFE600';
+    }
+
+    function getCategoryLabel(category) {
+        const labels = {
+            'DISCUSSION': '讨论',
+            'SKATE': '滑板',
+            'GRAFFITI': '涂鸦',
+            'HELP': '求助',
+            'EVENT': '赛事',
+            'HIPHOP': '嘻哈'
+        };
+        return labels[category] || '讨论';
+    }
+
+    function formatTimeAgo(dateString) {
+        if (!dateString) return '刚刚';
+        const date = new Date(dateString);
+        const now = new Date();
+        const diff = Math.floor((now - date) / 1000);
+        
+        if (diff < 60) return '刚刚';
+        if (diff < 3600) return `${Math.floor(diff / 60)}分钟前`;
+        if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`;
+        if (diff < 604800) return `${Math.floor(diff / 86400)}天前`;
+        return date.toLocaleDateString('zh-CN');
+    }
+
+    // ==================== 发布帖子 ====================
+    async function handlePublish(e) {
+        e.preventDefault();
+        
+        if (!currentUser) {
+            alert('请先登录再发布帖子');
+            openAuthModal();
+            return;
+        }
+        
+        const title = document.getElementById('post-title').value;
+        const body = document.getElementById('post-body').value;
+        const tag = document.querySelector('input[name="tag"]:checked').value;
+        const imageUrl = document.getElementById('post-image-url').value;
+        
+        const btn = document.getElementById('publish-btn');
+        btn.textContent = '发布中...';
+        btn.disabled = true;
+        
+        try {
+            const result = await apiRequest('/posts', {
+                method: 'POST',
+                body: JSON.stringify({
+                    user_id: currentUser.user_id,
+                    title: title,
+                    content: body,
+                    category: tag,
+                    image_url: imageUrl
+                })
+            });
+            
+            if (result.success) {
+                // 记录发布行为
+                recordBehavior('post', result.data?.id || post.title, 'post');
+
+                // 上传图片
+                for (const file of selectedImages) {
+                    await uploadImage(file);
+                }
+                
+                // 关闭弹窗并重置
+                closePublishModal();
+                document.getElementById('publish-form').reset();
+                selectedImages = [];
+                document.getElementById('image-preview').innerHTML = '';
+                document.getElementById('post-image-url').value = '';
+                
+                // 刷新帖子列表
+                const container = document.getElementById('post-container');
+                container.innerHTML = '';
+                loadPosts();
+                
+                alert('帖子发布成功！');
+            } else {
+                alert(result.error || '发布失败');
+            }
+        } catch (error) {
+            console.error('发布帖子失败:', error);
+            alert('发布失败，请重试');
+        } finally {
+            btn.textContent = '发布';
+            btn.disabled = false;
+        }
+    }
+
+    // ==================== 图片上传 ====================
+    function handleImageSelect(event) {
+        const files = event.target.files;
+        const maxImages = 4;
+        
+        if (selectedImages.length + files.length > maxImages) {
+            alert(`最多上传 ${maxImages} 张图片`);
+            return;
+        }
+        
+        for (const file of files) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('图片大小不能超过 5MB');
+                continue;
+            }
+            
+            selectedImages.push(file);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const preview = document.getElementById('image-preview');
+                const item = document.createElement('div');
+                item.className = 'image-preview-item';
+                item.innerHTML = `
+                    <img src="${e.target.result}" alt="预览"/>
+                    <div class="remove-btn" onclick="removeImage(${selectedImages.length - 1})">×</div>
+                `;
+                preview.appendChild(item);
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        event.target.value = '';
+    }
+
+    function removeImage(index) {
+        selectedImages.splice(index, 1);
+        renderImagePreviews();
+    }
+
+    function renderImagePreviews() {
+        const preview = document.getElementById('image-preview');
+        preview.innerHTML = '';
+        selectedImages.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const item = document.createElement('div');
+                item.className = 'image-preview-item';
+                item.innerHTML = `
+                    <img src="${e.target.result}" alt="预览"/>
+                    <div class="remove-btn" onclick="removeImage(${index})">×</div>
+                `;
+                preview.appendChild(item);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function uploadImage(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        try {
+            const response = await fetch(`${API_BASE}/upload/image`, {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                return result.data.url;
+            }
+        } catch (error) {
+            console.error('上传图片失败:', error);
+        }
+        return null;
+    }
+
+    // ==================== 评论功能 ====================
+    async function openCommentModal(postId) {
+        document.getElementById('comment-post-id').value = postId;
+        document.getElementById('comment-modal').classList.remove('hidden');
+        document.getElementById('comment-modal').classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        
+        await loadComments(postId);
+    }
+
+    function closeCommentModal() {
+        document.getElementById('comment-modal').classList.add('hidden');
+        document.getElementById('comment-modal').classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    async function loadComments(postId) {
+        const container = document.getElementById('comment-list');
+        container.innerHTML = '<div class="text-center p-4 text-outline">加载中...</div>';
+        
+        try {
+            const result = await apiRequest(`/comments?post_id=${postId}`);
+            
+            if (result.success && result.data.length > 0) {
+                container.innerHTML = '';
+                result.data.forEach(comment => {
+                    container.appendChild(createCommentElement(comment));
+                });
+            } else {
+                container.innerHTML = '<div class="text-center p-4 text-outline">还没有评论，快来抢沙发！</div>';
+            }
+        } catch (error) {
+            container.innerHTML = '<div class="text-center p-4 text-outline">加载失败</div>';
+        }
+    }
+
+    function createCommentElement(comment) {
+        const div = document.createElement('div');
+        div.className = 'flex gap-3 p-4 bg-surface-container-lowest border-l-2 border-primary-fixed';
+        div.innerHTML = `
+            <img class="w-8 h-8 bg-black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-V9L-MpY00fWddg_9N2VttslRNsKWYeT544Vkkkb8Q9k_pYJnXyUFUdopiLHSXXqxvraUMGnlDYSxBc02nFMsfSpWhei-uRjHi-EnljPt4WQwNwpCeiAV1P92tT73hUCmY98AWKYJ9ZpWhAxp-SGq1Z0xZP-_2k0S6GtiZnPxi1xnhLoX3XtK5yeGRAHUgLp39HR5s_HuHKddcGfy88_J__DtHxDNZSdE7U9mqM8_l37iNMXUny9Xg20RwIQVzl0EblYM9EMujDw4"/>
+            <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="font-headline font-bold text-sm text-primary-fixed">${comment.author || '匿名用户'}</span>
+                    <span class="text-[10px] text-outline">${formatTimeAgo(comment.created_at)}</span>
+                </div>
+                <p class="text-sm">${comment.content}</p>
+            </div>
+        `;
+        return div;
+    }
+
+    async function handleCommentSubmit(e) {
+        e.preventDefault();
+        
+        if (!currentUser) {
+            alert('请先登录再评论');
+            openAuthModal();
+            return;
+        }
+        
+        const postId = document.getElementById('comment-post-id').value;
+        const content = document.getElementById('comment-input').value;
+        
+        try {
+            const result = await apiRequest('/comments', {
+                method: 'POST',
+                body: JSON.stringify({
+                    post_id: parseInt(postId),
+                    user_id: currentUser.user_id,
+                    content: content
+                })
+            });
+            
+            if (result.success) {
+                document.getElementById('comment-input').value = '';
+                await loadComments(postId);
+            } else {
+                alert(result.error || '评论失败');
+            }
+        } catch (error) {
+            alert('评论失败，请重试');
+        }
+    }
+
+    // ==================== 筛选功能 ====================
+    function filterPosts(tag, btn) {
+        currentFilter = tag;
+        
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(b => {
+            b.classList.remove('bg-primary-fixed', 'text-black');
+            b.classList.add('text-white');
+        });
+        if (btn) {
+            btn.classList.add('bg-primary-fixed', 'text-black');
+            btn.classList.remove('text-white');
+        }
+        
+        const container = document.getElementById('post-container');
+        container.innerHTML = '<div class="shimmer h-64 w-full border-l-4 border-primary-fixed" id="loading-posts"></div>';
+        loadPosts();
+    }
+
+    // ==================== 点赞功能 ====================
+    function toggleLike(btn) {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const countSpan = btn.querySelector('.count');
+        let count = parseInt(countSpan.innerText) || 0;
+        
+        const isLiked = icon.style.fontVariationSettings && icon.style.fontVariationSettings.includes("'FILL' 1");
+
+        if (isLiked) {
+            icon.style.fontVariationSettings = "'FILL' 0";
+            count--;
+        } else {
+            icon.style.fontVariationSettings = "'FILL' 1";
+            count++;
+            icon.style.transform = 'scale(1.3)';
+            setTimeout(() => icon.style.transform = 'scale(1)', 200);
+        }
+        
+        countSpan.innerText = count;
+    }
+
+    // ==================== 菜单功能 ====================
+    function toggleMenu(btn) {
+        const menu = btn.nextElementSibling;
+        const allMenus = document.querySelectorAll('.dropdown-menu');
+        allMenus.forEach(m => { if(m !== menu) m.classList.remove('active'); });
+        menu.classList.toggle('active');
+        
+        document.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) menu.classList.remove('active');
+        }, { once: true });
+    }
+
+    // ==================== 弹窗功能 ====================
+    function openPublishModal() {
+        document.getElementById('publish-modal').classList.remove('hidden');
+        document.getElementById('publish-modal').classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePublishModal() {
+        document.getElementById('publish-modal').classList.add('hidden');
+        document.getElementById('publish-modal').classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    // ==================== 灯箱功能 ====================
+    function openLightbox(src) {
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.add('hidden');
+        document.getElementById('lightbox').classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    // ==================== 认证功能 ====================
+    function goProfile() {
+        const token = localStorage.getItem('cultureflow_token');
+        if (token) {
+            window.location.href = 'profile.html';
+        } else {
+            openAuthModal();
+        }
+    }
+
+    function openAuthModal() {
+        document.getElementById('auth-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function toggleAuthTab(tab) {
+        const loginForm = document.getElementById('form-login');
+        const registerForm = document.getElementById('form-register');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (tab === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            loginTab.classList.remove('opacity-40');
+            registerTab.classList.add('opacity-40');
+            registerTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            registerTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            registerTab.classList.remove('opacity-40');
+            loginTab.classList.add('opacity-40');
+            loginTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        }
+    }
+
+    async function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+            alert('请输入邮箱和密码');
+            return;
+        }
+
+        try {
+            const result = await apiRequest('/user/login', {
+                method: 'POST',
+                body: JSON.stringify({ email, password })
+            });
+            
+            if (result.success) {
+                currentUser = result.data;
+                localStorage.setItem('cultureflow_user', JSON.stringify(currentUser));
+                updateUserUI();
+                closeAuthModal();
+                alert('登录成功！欢迎来到 CultureFlow');
+            } else {
+                alert(result.error || '登录失败');
+            }
+        } catch (error) {
+            alert('登录失败，请检查网络连接');
+        }
+    }
+
+    async function handleRegister() {
+        const nickname = document.getElementById('register-nickname').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        const confirm = document.getElementById('register-confirm').value;
+
+        if (!nickname || !email || !password || !confirm) {
+            alert('请填写所有字段');
+            return;
+        }
+
+        if (password !== confirm) {
+            alert('密码不匹配');
+            return;
+        }
+
+        try {
+            const result = await apiRequest('/user/register', {
+                method: 'POST',
+                body: JSON.stringify({ email, password, nickname })
+            });
+            
+            if (result.success) {
+                currentUser = result.data;
+                localStorage.setItem('cultureflow_user', JSON.stringify(currentUser));
+                updateUserUI();
+                closeAuthModal();
+                alert('注册成功！欢迎加入 CultureFlow');
+            } else {
+                alert(result.error || '注册失败');
+            }
+        } catch (error) {
+            alert('注册失败，请检查网络连接');
+        }
+    }
+</script>
+
+</body>
+</html>

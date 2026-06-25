@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CultureFlow - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Be+Vietnam+Pro:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#fde400",
+                        "on-secondary-container": "#d2b5ff",
+                        "surface-tint": "#dec800",
+                        "on-secondary-fixed-variant": "#5f00c0",
+                        "secondary-fixed": "#ecdcff",
+                        "on-tertiary-fixed-variant": "#930006",
+                        "surface-container": "#201f1f",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#dec800",
+                        "on-secondary": "#42008a",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "surface-bright": "#3a3939",
+                        "background": "#131313",
+                        "tertiary-container": "#ffdad5",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#6b00d7",
+                        "outline": "#979177",
+                        "on-primary-fixed-variant": "#504700",
+                        "primary-fixed": "#fde400",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-tertiary-fixed": "#410001",
+                        "secondary": "#d6baff",
+                        "on-tertiary": "#690003",
+                        "on-primary-fixed": "#201c00",
+                        "secondary-fixed-dim": "#d6baff",
+                        "tertiary": "#ffffff",
+                        "on-primary": "#373100",
+                        "surface-variant": "#353534",
+                        "on-background": "#e5e2e1",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed": "#270057",
+                        "on-primary-container": "#716500",
+                        "inverse-primary": "#6a5f00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-container": "#c2241d",
+                        "on-surface-variant": "#cdc7ab",
+                        "outline-variant": "#4b4732"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-bottom: 2px solid #fde400 !important;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar -->
+<header class="bg-[#131313] dark:bg-[#131313] font-['Space_Grotesk'] font-bold uppercase tracking-tighter docked full-width top-0 border-b-4 border-[#fde400] flat no shadows flex justify-between items-center w-full px-6 py-4 sticky z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white active:scale-95 transition-transform cursor-pointer" onclick="window.location.href='index.html'">arrow_back</span>
+<h1 class="text-2xl font-black text-[#fde400] tracking-[-0.05em]">设置</h1>
+</div>
+<span class="material-symbols-outlined text-white active:scale-95 transition-transform cursor-pointer">more_vert</span>
+</header>
+<main class="pb-32">
+<!-- Tab Navigation -->
+<nav class="flex overflow-x-auto hide-scrollbar bg-surface-container-low sticky top-[72px] z-40">
+<button class="tab-btn flex-1 py-4 px-2 text-center font-label font-bold text-xs tracking-widest uppercase border-b-4 border-primary-fixed text-primary-fixed whitespace-nowrap" id="tab-account" onclick="switchTab('account')">
+                账号
+            </button>
+<button class="tab-btn flex-1 py-4 px-2 text-center font-label font-bold text-xs tracking-widest uppercase border-b-4 border-transparent text-white/50 whitespace-nowrap" id="tab-preferences" onclick="switchTab('preferences')">
+                偏好
+            </button>
+<button class="tab-btn flex-1 py-4 px-2 text-center font-label font-bold text-xs tracking-widest uppercase border-b-4 border-transparent text-white/50 whitespace-nowrap" id="tab-notifications" onclick="switchTab('notifications')">
+                通知
+            </button>
+<button class="tab-btn flex-1 py-4 px-2 text-center font-label font-bold text-xs tracking-widest uppercase border-b-4 border-transparent text-white/50 whitespace-nowrap" id="tab-about" onclick="switchTab('about')">
+                关于
+            </button>
+</nav>
+<div class="px-6 py-8 max-w-2xl mx-auto">
+<!-- Account Panel -->
+<section class="tab-content active space-y-10" id="content-account">
+<div class="flex flex-col items-start gap-6 bg-surface-container-low p-6">
+<div class="flex items-end gap-4">
+<div class="w-20 h-20 bg-surface-container-highest overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" id="avatar-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnkQ0yFaEgFL9PuMimm65oj2yb2t-NE9naA79jF8dDiGFnq5td5psNtKmKvHmTnZe9bn2RNOsd5ojttUH948TZ1r7auhArjMk2ULnUG6YqvGfd3xm5NezcFOPnq-Ikw44VKJKsYj9110-x6azHlYCXNUy__tfiBrZbyDQwX-whRxOwQHJclRXY90KfEzCL2Pnm98j4CyTTY3t0uPi9QoGyS5pycDzfvL00CGEsIcTzEs2_IhMnHfXZbDTQT2f9mb6fDmjpBP29E6nB"/>
+</div>
+<label class="font-label font-bold text-[10px] tracking-widest uppercase bg-surface-container-highest px-3 py-2 text-primary-fixed-dim hover:bg-secondary transition-colors duration-200 cursor-pointer">
+    更换头像
+    <input type="file" accept="image/*" class="hidden" id="avatar-input" onchange="handleAvatarChange(this)"/>
+</label>
+</div>
+<!-- 头像URL输入 -->
+<div class="w-full space-y-2">
+<label class="font-label font-bold text-[10px] tracking-[0.2em] text-white/40 uppercase">头像链接 / AVATAR URL</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant py-3 px-0 font-body text-sm text-white focus:ring-0 focus:border-primary-fixed" type="text" id="avatar-url" placeholder="输入头像图片URL"/>
+<button onclick="applyAvatarUrl()" class="font-label font-bold text-[10px] tracking-widest uppercase bg-surface-container-high px-3 py-2 text-primary-fixed hover:bg-primary-fixed hover:text-black transition-colors duration-200">
+    应用链接
+</button>
+</div>
+<div class="w-full space-y-8">
+<div class="space-y-1">
+<label class="font-label font-bold text-[10px] tracking-[0.2em] text-white/40 uppercase">用户昵称</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant py-3 px-0 font-body text-lg font-bold text-white focus:ring-0 focus:border-primary-fixed" type="text" id="nickname-input" value="NEON_DRIFTER_88"/>
+</div>
+<div class="space-y-1">
+<label class="font-label font-bold text-[10px] tracking-[0.2em] text-white/40 uppercase">电子邮箱</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-white/10 py-3 px-0 font-body text-lg text-white/30 cursor-not-allowed" readonly="" type="email" value="drifter@cultureflow.io"/>
+</div>
+<div class="inline-block bg-primary-fixed px-3 py-1">
+<span class="font-label font-black text-xs tracking-tighter text-on-primary-fixed italic" id="rank-display">KINETIC_LEGEND</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase">第三方账号绑定</h3>
+<div class="space-y-4">
+<!-- Google -->
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">account_circle</span>
+<span class="font-label font-bold text-sm tracking-widest">GOOGLE</span>
+</div>
+<button class="font-label font-bold text-[10px] tracking-widest text-primary-fixed border border-primary-fixed px-4 py-1.5 hover:bg-primary-fixed hover:text-black transition-all">绑定</button>
+</div>
+<!-- Discord -->
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<span class="font-label font-bold text-sm tracking-widest">DISCORD</span>
+</div>
+<span class="font-label font-bold text-[10px] tracking-widest text-white/30 px-4 py-1.5 uppercase">解除绑定</span>
+</div>
+<!-- Feishu -->
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">grid_view</span>
+<span class="font-label font-bold text-sm tracking-widest">FEISHU</span>
+</div>
+<button class="font-label font-bold text-[10px] tracking-widest text-primary-fixed border border-primary-fixed px-4 py-1.5 hover:bg-primary-fixed hover:text-black transition-all">绑定</button>
+</div>
+</div>
+</div>
+<button id="save-settings" class="w-full bg-primary-fixed py-5 font-headline font-black text-lg tracking-widest text-on-primary-fixed active:scale-95 transition-transform">
+                    保存修改
+                </button>
+</section>
+<!-- Preferences Panel -->
+<section class="tab-content space-y-10" id="content-preferences">
+<div class="space-y-8">
+<div class="space-y-4">
+<label class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase block">界面语言</label>
+<select class="w-full bg-surface-container-low border-0 border-b-2 border-outline-variant py-4 px-5 font-body text-white focus:ring-0 appearance-none">
+<option>English (Global)</option>
+<option>日本語 (Tokyo)</option>
+<option>Deutsch (Berlin)</option>
+<option>简体中文 (Shanghai)</option>
+</select>
+</div>
+<div class="space-y-4">
+<label class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase block">视觉主题</label>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex items-center justify-between bg-surface-container-low p-5 cursor-pointer group">
+<span class="font-label font-bold tracking-widest text-sm">深色模式</span>
+<input checked="" class="w-5 h-5 border-2 border-primary-fixed bg-transparent text-primary-fixed focus:ring-0" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between bg-surface-container-low p-5 cursor-pointer opacity-50">
+<span class="font-label font-bold tracking-widest text-sm text-white/60">亮色模式</span>
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between bg-surface-container-low p-5 cursor-pointer">
+<span class="font-label font-bold tracking-widest text-sm">跟随系统</span>
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" name="theme" type="radio"/>
+</label>
+</div>
+</div>
+<div class="space-y-4">
+<label class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase block">文化偏好</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-4 bg-surface-container-low p-4 cursor-pointer">
+<input checked="" class="w-5 h-5 border-2 border-primary-fixed bg-transparent text-primary-fixed focus:ring-0" type="checkbox"/>
+<span class="font-label font-bold text-[10px] tracking-widest uppercase">HIP-HOP</span>
+</label>
+<label class="flex items-center gap-4 bg-surface-container-low p-4 cursor-pointer">
+<input checked="" class="w-5 h-5 border-2 border-primary-fixed bg-transparent text-primary-fixed focus:ring-0" type="checkbox"/>
+<span class="font-label font-bold text-[10px] tracking-widest uppercase">SKATE</span>
+</label>
+<label class="flex items-center gap-4 bg-surface-container-low p-4 cursor-pointer">
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" type="checkbox"/>
+<span class="font-label font-bold text-[10px] tracking-widest uppercase">GRAFFITI</span>
+</label>
+<label class="flex items-center gap-4 bg-surface-container-low p-4 cursor-pointer">
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" type="checkbox"/>
+<span class="font-label font-bold text-[10px] tracking-widest uppercase">BREAKING</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Notifications Panel -->
+<section class="tab-content space-y-10" id="content-notifications">
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase">活动提醒</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="space-y-1">
+<p class="font-label font-bold text-sm tracking-widest uppercase">系统通知</p>
+<p class="font-body text-[10px] text-white/40 uppercase">关键更新与网络状态</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="space-y-1">
+<p class="font-label font-bold text-sm tracking-widest uppercase">互动通知</p>
+<p class="font-body text-[10px] text-white/40 uppercase">点赞、发布及社区动态</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-5">
+<div class="space-y-1">
+<p class="font-label font-bold text-sm tracking-widest uppercase">私信通知</p>
+<p class="font-body text-[10px] text-white/40 uppercase">加密的点对点消息</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-xl tracking-tighter border-l-4 border-primary-fixed pl-4 uppercase">推送频率</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-4 bg-surface-container-low p-5">
+<input checked="" class="w-5 h-5 border-2 border-primary-fixed bg-transparent text-primary-fixed focus:ring-0" name="freq" type="radio"/>
+<span class="font-label font-bold text-sm tracking-widest">实时</span>
+</label>
+<label class="flex items-center gap-4 bg-surface-container-low p-5">
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" name="freq" type="radio"/>
+<span class="font-label font-bold text-sm tracking-widest">按小时汇总</span>
+</label>
+<label class="flex items-center gap-4 bg-surface-container-low p-5">
+<input class="w-5 h-5 border-2 border-white/20 bg-transparent text-primary-fixed focus:ring-0" name="freq" type="radio"/>
+<span class="font-label font-bold text-sm tracking-widest">每日汇总</span>
+</label>
+</div>
+</div>
+</section>
+<!-- About Panel -->
+<section class="tab-content space-y-10" id="content-about">
+<div class="bg-surface-container-low p-8 text-center space-y-6">
+<div class="text-6xl font-headline font-black tracking-tighter text-primary-fixed mb-2">C_F</div>
+<div class="space-y-1">
+<h2 class="font-headline font-bold text-2xl tracking-tight uppercase">CultureFlow</h2>
+<p class="font-label font-bold text-xs tracking-[0.3em] text-white/40 uppercase">版本 1.0.0 "创世纪"</p>
+</div>
+<p class="font-body text-sm leading-relaxed text-white/60">
+                        专注于街头文化、都市运动和视觉张力的终极战术存档。专为以城市速度前行的人群打造。
+                    </p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<button class="flex items-center justify-between bg-transparent border-2 border-outline-variant p-5 font-label font-bold text-xs tracking-widest uppercase hover:border-primary-fixed transition-all group">
+<span>技术文档</span>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary-fixed">open_in_new</span>
+</button>
+<button class="flex items-center justify-between bg-transparent border-2 border-outline-variant p-5 font-label font-bold text-xs tracking-widest uppercase hover:border-primary-fixed transition-all group">
+<span>隐私政策</span>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary-fixed">security</span>
+</button>
+<button class="flex items-center justify-between bg-transparent border-2 border-outline-variant p-5 font-label font-bold text-xs tracking-widest uppercase hover:border-primary-fixed transition-all group">
+<span>问题反馈</span>
+<span class="material-symbols-outlined text-white/30 group-hover:text-primary-fixed">bolt</span>
+</button>
+</div>
+<div class="text-center pt-10">
+<p class="font-label text-[10px] tracking-[0.2em] text-white/20 uppercase">
+                        © 2024 CULTUREFLOW 实验室。保留所有权利。
+                    </p>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="bg-[#1c1b1b]/60 backdrop-blur-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-white hover:bg-[#6b00d7] active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-widest uppercase">探索</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-white hover:bg-[#6b00d7] active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-widest uppercase">趋势</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-white hover:bg-[#6b00d7] active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-widest uppercase">动态</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#fde400] bg-[#353534] rounded-none p-2 border-l-4 border-[#fde400] active:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] tracking-widest uppercase">设置</span>
+</a>
+</nav>
+<script>
+        function switchTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Reset all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-primary-fixed', 'border-primary-fixed');
+                btn.classList.add('text-white/50', 'border-transparent');
+            });
+
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.add('active');
+
+            // Style active button
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('text-white/50', 'border-transparent');
+            activeBtn.classList.add('text-primary-fixed', 'border-primary-fixed');
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+    <script>
+        function getSelectedTheme() {
+            const radios = document.querySelectorAll('input[name="theme"]');
+            for (const r of radios) {
+                if (r.checked) return r.parentElement.querySelector('span').textContent.includes('亮色模式') ? 'light' : r.parentElement.querySelector('span').textContent.includes('跟随系统') ? 'system' : 'dark';
+            }
+            return 'dark';
+        }
+
+        function getSelectedCulture() {
+            const boxes = document.querySelectorAll('#content-preferences input[type="checkbox"]');
+            return Array.from(boxes).filter(b => b.checked).map(b => b.nextElementSibling?.textContent.trim() || '').filter(Boolean);
+        }
+
+function handleAvatarChange(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatar-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function applyAvatarUrl() {
+            const url = document.getElementById('avatar-url').value.trim();
+            if (url) {
+                document.getElementById('avatar-preview').src = url;
+            }
+        }
+
+        function saveSettings() {
+            // 保存主题和语言设置到localStorage
+            const language = document.querySelector('#content-preferences select').value;
+            let theme = 'dark';
+            const checked = document.querySelector('#content-preferences input[name="theme"]:checked');
+            if (checked) {
+                const text = checked.parentElement.querySelector('span').textContent;
+                if (text.includes('亮色模式')) theme = 'light';
+                else if (text.includes('跟随系统')) theme = 'system';
+            }
+
+            const culture = getSelectedCulture();
+            const settings = { language, theme, culture };
+            localStorage.setItem('cultureflow_settings', JSON.stringify(settings));
+
+            // 保存头像和昵称到数据库
+            const userData = JSON.parse(localStorage.getItem('cultureflow_user') || '{}');
+            const userId = userData.user_id;
+            
+            if (!userId) {
+                alert('请先登录后再保存设置');
+                return;
+            }
+
+            const avatarUrl = document.getElementById('avatar-preview').src;
+            const nickname = document.getElementById('nickname-input').value.trim();
+
+            // 调用后端API保存到数据库
+            fetch('http://localhost:5000/api/user/profile?user_id=' + userId, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    nickname: nickname || 'ANONYMOUS',
+                    avatar: avatarUrl 
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // 更新localStorage
+                    userData.nickname = nickname || 'ANONYMOUS';
+                    userData.avatar = avatarUrl;
+                    localStorage.setItem('cultureflow_user', JSON.stringify(userData));
+                    alert('设置已保存到数据库！\n\n昵称：' + (nickname || 'ANONYMOUS'));
+                } else {
+                    alert('保存失败：' + (data.error || '未知错误'));
+                }
+            })
+            .catch(err => {
+                console.error('Save error:', err);
+                alert('连接服务器失败，请确保后端已启动');
+            });
+        }
+
+        function loadUserProfile() {
+            const userData = JSON.parse(localStorage.getItem('cultureflow_user') || '{}');
+            const userId = userData.user_id;
+
+            // 1. 首先从 localStorage 快速加载（保证页面不闪烁）
+            if (userData.avatar) {
+                document.getElementById('avatar-preview').src = userData.avatar;
+            }
+            if (userData.nickname) {
+                document.getElementById('nickname-input').value = userData.nickname;
+            }
+
+            // 2. 然后从数据库同步最新资料
+            if (userId) {
+                fetch('http://localhost:5000/api/user/profile?user_id=' + userId)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        // 更新昵称
+                        if (data.data.nickname) {
+                            document.getElementById('nickname-input').value = data.data.nickname;
+                        }
+                        // 更新头像
+                        if (data.data.avatar && data.data.avatar.length > 0) {
+                            document.getElementById('avatar-preview').src = data.data.avatar;
+                        }
+                        // 同步更新 localStorage
+                        userData.nickname = data.data.nickname || userData.nickname;
+                        userData.avatar = data.data.avatar || userData.avatar;
+                        localStorage.setItem('cultureflow_user', JSON.stringify(userData));
+                    }
+                })
+                .catch(err => {
+                    console.log('从本地加载用户资料');
+                });
+            }
+        }
+
+        function loadSettingsForm() {
+            const settings = JSON.parse(localStorage.getItem('cultureflow_settings') || '{}');
+            if (!settings || !settings.language) return;
+
+            const select = document.querySelector('#content-preferences select');
+            if (select) select.value = settings.language;
+
+            if (settings.theme) {
+                const radios = document.querySelectorAll('#content-preferences input[name="theme"]');
+                radios.forEach(r => {
+                    const text = r.parentElement.querySelector('span').textContent;
+                    if ((settings.theme === 'light' && text.includes('亮色模式')) || (settings.theme === 'dark' && text.includes('深色模式')) || (settings.theme === 'system' && text.includes('跟随系统'))) {
+                        r.checked = true;
+                    }
+                });
+            }
+
+            const culture = settings.culture || [];
+            const boxes = document.querySelectorAll('#content-preferences input[type="checkbox"]');
+            boxes.forEach(box => {
+                const label = box.nextElementSibling?.textContent.trim();
+                box.checked = culture.includes(label);
+            });
+        }
+
+document.addEventListener('DOMContentLoaded', () => {
+            loadUserProfile();
+            loadSettingsForm();
+            document.getElementById('save-settings').addEventListener('click', saveSettings);
+        });
+    </script>
+</body></html>

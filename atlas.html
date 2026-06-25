@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFE600",
+                        "secondary": "#6B00D7",
+                        "tertiary": "#FF6B35",
+                        "background": "#131313",
+                        "surface": "#1c1b1b",
+                        "outline": "#2a2a2a"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: { "none": "0", "DEFAULT": "0", "lg": "0", "xl": "0", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #353534; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFE600; }
+        .kinetic-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .kinetic-card.filtered-out { opacity: 0.15; pointer-events: none; }
+        .tab-content { transition: opacity 0.2s ease-in-out; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-white font-body selection:bg-primary selection:text-black">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-20 bg-[#131313] border-b-4 border-primary">
+<div class="flex items-center gap-4">
+<span class="text-3xl font-black text-primary italic tracking-tighter font-headline">CULTUREFLOW</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="font-headline font-bold tracking-tighter uppercase text-white/60 hover:bg-secondary hover:text-white transition-colors duration-200 h-full flex items-center px-2" href="index.html">首页 / HOME</a>
+<a class="font-headline font-bold tracking-tighter uppercase text-primary border-b-2 border-primary h-full flex items-center px-2" href="atlas.html">&nbsp;</a>
+<a class="font-headline font-bold tracking-tighter uppercase text-white/60 hover:bg-secondary hover:text-white transition-colors duration-200 h-full flex items-center px-2" href="trend.html">趋势 / TRENDS</a>
+<a class="font-headline font-bold tracking-tighter uppercase text-white/60 hover:bg-secondary hover:text-white transition-colors duration-200 h-full flex items-center px-2" href="map.html">地图 / MAP</a>
+<a class="font-headline font-bold tracking-tighter uppercase text-white/60 hover:bg-secondary hover:text-white transition-colors duration-200 h-full flex items-center px-2" href="timeline.html">时间轴 / TIMELINE</a>
+<a class="font-headline font-bold tracking-tighter uppercase text-white/60 hover:bg-secondary hover:text-white transition-colors duration-200 h-full flex items-center px-2" href="community.html">社区 / COMMUNITY</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">search</span>
+<span class="material-symbols-outlined text-primary cursor-pointer" onclick="window.location.href='profile.html'">account_circle</span>
+</div>
+</header>
+<aside class="fixed left-0 top-0 h-full w-80 z-40 pt-24 bg-[#131313] border-r-4 border-secondary hidden lg:block">
+<div class="px-6 py-4">
+<h2 class="font-headline font-bold uppercase text-primary text-xs tracking-[0.2em] mb-8">ATLAS FILTERS</h2>
+<ul class="space-y-1" id="side-nav">
+<li>
+<button class="w-full flex items-center gap-4 p-4 bg-primary text-black font-black font-headline uppercase side-tab-btn active" data-tab="hall-of-fame">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span>Hall of Fame</span>
+</button>
+</li>
+<li>
+<button class="w-full flex items-center gap-4 p-4 text-white hover:bg-surface hover:pl-6 transition-all duration-300 font-headline uppercase side-tab-btn" data-tab="labels">
+<span class="material-symbols-outlined">sell</span>
+<span>Labels</span>
+</button>
+</li>
+<li>
+<button class="w-full flex items-center gap-4 p-4 text-white hover:bg-surface hover:pl-6 transition-all duration-300 font-headline uppercase side-tab-btn" data-tab="brands">
+<span class="material-symbols-outlined">auto_stories</span>
+<span>Brand Stories</span>
+</button>
+</li>
+</ul>
+</div>
+</aside>
+<main class="lg:pl-80 pt-28 pb-32 px-6 max-w-[1600px] mx-auto">
+<header class="mb-12 border-l-8 border-primary pl-6">
+<h1 class="font-headline font-black italic text-4xl md:text-5xl leading-none text-white uppercase">街头规格</h1>
+<p class="font-headline font-bold text-[12px] tracking-[0.3em] text-primary mt-1">STREET ATLAS</p>
+</header>
+<section class="mb-12">
+<div class="relative w-full max-w-4xl">
+<input class="w-full bg-surface border-2 border-outline py-6 px-12 text-white placeholder:text-white/20 focus:outline-none focus:border-primary transition-colors font-headline text-lg uppercase" id="search-input" placeholder="搜索艺人、厂牌、品牌..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/40">search</span>
+</div>
+</section>
+<nav class="flex border-b border-outline mb-8 overflow-x-auto whitespace-nowrap scrollbar-hide">
+<button class="tab-btn px-8 py-4 font-headline font-bold uppercase text-primary border-b-4 border-primary" data-tab="hall-of-fame">名人堂</button>
+<button class="tab-btn px-8 py-4 font-headline font-bold uppercase text-white/40 hover:text-white transition-colors border-b-4 border-transparent" data-tab="labels">厂牌</button>
+<button class="tab-btn px-8 py-4 font-headline font-bold uppercase text-white/40 hover:text-white transition-colors border-b-4 border-transparent" data-tab="brands">品牌故事</button>
+</nav>
+<div class="flex flex-wrap gap-4 mb-12" id="culture-filters">
+<button class="filter-btn flex items-center gap-2 px-6 py-2 bg-primary text-black font-headline font-bold uppercase text-xs active" data-type="all">全部</button>
+<button class="filter-btn flex items-center gap-2 px-6 py-2 bg-surface border border-outline text-white font-headline font-bold uppercase text-xs hover:border-secondary transition-all" data-type="hip-hop">
+<span class="material-symbols-outlined text-[16px]">mic_external_on</span> Hip-Hop
+        </button>
+<button class="filter-btn flex items-center gap-2 px-6 py-2 bg-surface border border-outline text-white font-headline font-bold uppercase text-xs hover:border-secondary transition-all" data-type="skate">
+<span class="material-symbols-outlined text-[16px]">skateboarding</span> 滑板
+        </button>
+<button class="filter-btn flex items-center gap-2 px-6 py-2 bg-surface border border-outline text-white font-headline font-bold uppercase text-xs hover:border-secondary transition-all" data-type="graffiti">
+<span class="material-symbols-outlined text-[16px]">format_paint</span> 涂鸦
+        </button>
+</div>
+<div class="tab-content grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 opacity-100" id="cards-grid">
+<!-- JS injects cards here -->
+</div>
+<div class="mt-16 flex justify-center">
+<button class="bg-primary text-black font-headline font-black px-12 py-4 uppercase hover:bg-white transition-colors">Load More Content</button>
+</div>
+</main>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-18 bg-[#1c1b1b]/90 backdrop-blur-xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<a href="index.html" class="flex flex-col items-center justify-center text-white/40 p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<a href="atlas.html" class="flex flex-col items-center justify-center text-primary bg-[#353534] p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-white transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Atlas</span>
+</a>
+<a href="trend.html" class="flex flex-col items-center justify-center text-white/40 p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+<span>Trends</span>
+</a>
+<a href="map.html" class="flex flex-col items-center justify-center text-white/40 p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined">map</span>
+<span>Map</span>
+</a>
+<a href="timeline.html" class="flex flex-col items-center justify-center text-white/40 p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+<span>Timeline</span>
+</a>
+<a href="community.html" class="flex flex-col items-center justify-center text-white/40 p-2 font-headline text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span>Community</span>
+</a>
+</nav>
+<div class="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-6 hidden backdrop-blur-sm" id="detail-modal">
+<div class="bg-surface w-full max-w-4xl max-h-[90vh] overflow-y-auto border-4 border-secondary p-8 relative scrollbar-hide">
+<button class="absolute top-4 right-4 text-white hover:text-primary text-3xl font-black z-10" id="close-modal">✕</button>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12" id="modal-content">
+<!-- Dynamic Content -->
+</div>
+</div>
+</div>
+<script>
+    const ATLAS_DATA = {
+        'hall-of-fame': [
+            { id: 1, name: 'Jay-Z', type: 'hip-hop', label: 'Legends', desc: "Brooklyn's finest. The blueprint of hip-hop business and cultural dominance.", origin: "Brooklyn, NY", active: "1986", tags: ["Roc-A-Fella", "Def Jam"], img: "https://picsum.photos/seed/atlas1/800/400" },
+            { id: 2, name: 'Tony Hawk', type: 'skate', label: 'Icon', desc: "The Birdman. Revolutionized vert skating and brought street culture to the world.", origin: "San Diego, CA", active: "1982", tags: ["Birdhouse", "Powell-Peralta"], img: "https://picsum.photos/seed/atlas2/800/400" },
+            { id: 3, name: 'Banksy', type: 'graffiti', label: 'Shadows', desc: "Anonymous brilliance. Redefining public space and political commentary through stencils.", origin: "Bristol, UK", active: "1990s", tags: ["Street Art", "Social Justice"], img: "https://picsum.photos/seed/atlas3/800/400" },
+            { id: 4, name: 'Wu-Tang Clan', type: 'hip-hop', label: 'Dynasty', desc: "Protect Ya Neck. The ultimate hip-hop collective that merged shaolin style with raw beats.", origin: "Staten Island, NY", active: "1992", tags: ["Loud Records", "Hip-Hop Empire"], img: "https://picsum.photos/seed/atlas8/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 5, name: 'Rodney Mullen', type: 'skate', label: 'Godfather', desc: "The inventor of the flatground ollie and almost every modern street flip trick.", origin: "Gainesville, FL", active: "1980", tags: ["Almost", "Plan B"], img: "https://picsum.photos/seed/atlas9/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 6, name: 'Shepard Fairey', type: 'graffiti', label: 'Propaganda', desc: "The mind behind OBEY and the Hope poster. Bridging the gap between street and fine art.", origin: "Charleston, SC", active: "1989", tags: ["Obey Giant", "Visual Art"], img: "https://picsum.photos/seed/atlas10/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 7, name: 'Nas', type: 'hip-hop', label: 'Poet', desc: "The street disciple. Illmatic set the gold standard for lyricism in the mid-90s.", origin: "Queens, NY", active: "1991", tags: ["Mass Appeal", "Columbia"], img: "https://picsum.photos/seed/atlas11/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 8, name: 'Nyjah Huston', type: 'skate', label: 'Prodigy', desc: "Winningest contest skater in history. Redefining high-impact street skating.", origin: "Davis, CA", active: "2005", tags: ["Disorder", "Nike SB"], img: "https://picsum.photos/seed/atlas12/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 9, name: 'Dondi White', type: 'graffiti', label: 'Pioneer', desc: "The Style Master General. A central figure in the 70s-80s NYC subway art scene.", origin: "Brooklyn, NY", active: "1970s", tags: ["Subway Art", "CIA"], img: "https://picsum.photos/seed/atlas13/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 10, name: 'Dr. Dre', type: 'hip-hop', label: 'Architect', desc: "The sound of the West Coast. From N.W.A to Aftermath and Beats by Dre.", origin: "Compton, CA", active: "1984", tags: ["Death Row", "Aftermath"], img: "https://picsum.photos/seed/atlas14/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 11, name: 'Eric Koston', type: 'skate', label: 'Legend', desc: "Consistent style and technical innovation for over three decades.", origin: "Bangkok, Thailand", active: "1991", tags: ["Numbers", "Girl"], img: "https://picsum.photos/seed/atlas15/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 12, name: 'Futura 2000', type: 'graffiti', label: 'Abstract', desc: "Introducing abstract expressionism to graffiti. A legend of style and futurism.", origin: "New York, NY", active: "1970s", tags: ["Futura Labs", "Pointman"], img: "https://picsum.photos/seed/atlas16/800/400?q=80&w=1000&auto=format&fit=crop" }
+        ],
+        'labels': [
+            { id: 13, name: 'Roc-A-Fella', type: 'hip-hop', label: 'Label', desc: "The diamond in the dirt. Built an empire that defined the 2000s rap game.", origin: "New York, NY", active: "1995", tags: ["Jay-Z", "Dame Dash"], img: "https://picsum.photos/seed/atlas17/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 14, name: 'Death Row', type: 'hip-hop', label: 'Label', desc: "West Coast dominance. Suge Knight's label housed Snoop, Dre, and Pac.", origin: "Los Angeles, CA", active: "1991", tags: ["G-Funk", "Snoop Dogg"], img: "https://picsum.photos/seed/atlas18/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 15, name: '808 Mafia', type: 'hip-hop', label: 'Collective', desc: "The sonic architects of the modern trap era. Lex Luger and Southside.", origin: "Atlanta, GA", active: "2010", tags: ["Trap", "Production"], img: "https://picsum.photos/seed/atlas4/800/400" },
+            { id: 16, name: 'Top Dawg Ent.', type: 'hip-hop', label: 'Label', desc: "Home of Kendrick Lamar and the TDE roster. Integrity and excellence.", origin: "Carson, CA", active: "2004", tags: ["Kendrick Lamar", "SZA"], img: "https://picsum.photos/seed/atlas19/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 17, name: 'Stones Throw', type: 'hip-hop', label: 'Label', desc: "The indie gold standard. Madlib, J Dilla, and MF DOOM's spiritual home.", origin: "Los Angeles, CA", active: "1996", tags: ["Alternative", "Peanut Butter Wolf"], img: "https://picsum.photos/seed/atlas20/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 18, name: 'Def Jam', type: 'hip-hop', label: 'Label', desc: "The historic powerhouse. Founded by Rick Rubin and Russell Simmons.", origin: "Queens, NY", active: "1984", tags: ["Public Enemy", "LL Cool J"], img: "https://picsum.photos/seed/atlas21/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 19, name: 'OVO Sound', type: 'hip-hop', label: 'Label', desc: "Drake's October's Very Own. Defining the melodic rap sound of the 2010s.", origin: "Toronto, Canada", active: "2012", tags: ["Drake", "PartyNextDoor"], img: "https://picsum.photos/seed/atlas22/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 20, name: 'Dreamville', type: 'hip-hop', label: 'Label', desc: "J. Cole's collective focused on storytelling and artistic growth.", origin: "Fayetteville, NC", active: "2007", tags: ["J. Cole", "Bas"], img: "https://picsum.photos/seed/atlas23/800/400?q=80&w=1000&auto=format&fit=crop" }
+        ],
+        'brands': [
+            { id: 21, name: 'Supreme', type: 'skate', label: 'Story', desc: "From a Lafayette skate shop to a global cultural phenomenon.", origin: "New York, NY", active: "1994", tags: ["James Jebbia", "Hypebeast"], img: "https://picsum.photos/seed/atlas5/800/400" },
+            { id: 22, name: 'Palace', type: 'skate', label: 'Skate', desc: "London's irreverent skate kings. Triferg or nothing.", origin: "London, UK", active: "2009", tags: ["Lev Tanju", "Tri-Ferg"], img: "https://picsum.photos/seed/atlas6/800/400" },
+            { id: 23, name: 'OBEY', type: 'graffiti', label: 'Story', desc: "Shepard Fairey's manifesto. Manufacturing dissent since 1989.", origin: "Los Angeles, CA", active: "1989", tags: ["Dissent", "Streetwear"], img: "https://picsum.photos/seed/atlas7/800/400" },
+            { id: 24, name: 'Stüssy', type: 'skate', label: 'Story', desc: "The original California streetwear. Bridging surf, skate, and hip-hop culture.", origin: "Laguna Beach, CA", active: "1980", tags: ["Shawn Stüssy", "Tribe"], img: "https://picsum.photos/seed/atlas24/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 25, name: 'Carhartt WIP', type: 'hip-hop', label: 'Heritage', desc: "Workwear transformed for the street. A staple in NYC hip-hop culture.", origin: "Detroit / Europe", active: "1994", tags: ["Workwear", "Utility"], img: "https://picsum.photos/seed/atlas25/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 26, name: 'A Bathing Ape', type: 'hip-hop', label: 'Ura-Hara', desc: "Nigo's Tokyo masterpiece. Camo prints and Shark hoodies.", origin: "Tokyo, Japan", active: "1993", tags: ["BAPE", "Streetwear Icon"], img: "https://picsum.photos/seed/atlas26/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 27, name: 'Off-White', type: 'graffiti', label: 'Virgil', desc: "Virgil Abloh's redefining of luxury through a street lens.", origin: "Milan, Italy", active: "2012", tags: ["Virgil Abloh", "High Street"], img: "https://picsum.photos/seed/atlas27/800/400?q=80&w=1000&auto=format&fit=crop" },
+            { id: 28, name: 'HUF', type: 'skate', label: 'Skate', desc: "Keith Hufnagel's homage to skateboarding and classic streetwear.", origin: "San Francisco, CA", active: "2002", tags: ["Hufnagel", "SF Skate"], img: "https://picsum.photos/seed/atlas28/800/400?q=80&w=1000&auto=format&fit=crop" }
+        ]
+    };
+
+    const COLORS = {
+        'hip-hop': '#FFE600',
+        'skate': '#6B00D7',
+        'graffiti': '#FF6B35'
+    };
+
+    let currentTab = 'hall-of-fame';
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    const cardsGrid = document.getElementById('cards-grid');
+    const searchInput = document.getElementById('search-input');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sideTabBtns = document.querySelectorAll('.side-tab-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const detailModal = document.getElementById('detail-modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeModal = document.getElementById('close-modal');
+
+    function renderCards() {
+        cardsGrid.style.opacity = '0';
+        
+        setTimeout(() => {
+            const data = ATLAS_DATA[currentTab];
+            cardsGrid.innerHTML = '';
+
+            data.forEach(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery) || 
+                                     item.desc.toLowerCase().includes(searchQuery);
+                const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
+                
+                const isVisible = matchesSearch;
+                const isGrayed = !matchesFilter;
+
+                if (isVisible) {
+                    const card = document.createElement('article');
+                    card.className = `kinetic-card group bg-surface border border-outline cursor-pointer relative ${isGrayed ? 'filtered-out' : ''}`;
+                    card.innerHTML = `
+                        <div class="aspect-square w-full overflow-hidden bg-outline">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0" src="${item.img}" alt="${item.name}">
+                            <div class="absolute top-4 right-4 px-3 py-1 font-headline font-black text-[10px] uppercase text-white" style="background-color: ${COLORS[item.type]}">
+                                ${item.type}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[10px] font-headline font-bold tracking-widest uppercase mb-2 block" style="color: ${COLORS[item.type]}">${item.label}</span>
+                            <h3 class="font-headline font-black text-2xl uppercase text-white group-hover:text-primary transition-colors leading-tight">${item.name}</h3>
+                            <p class="mt-2 text-white/40 text-xs font-body leading-relaxed line-clamp-2">${item.desc}</p>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(item);
+                    cardsGrid.appendChild(card);
+                }
+            });
+            
+            cardsGrid.style.opacity = '1';
+        }, 200);
+    }
+
+    function openModal(item) {
+        modalContent.innerHTML = `
+            <div class="aspect-square bg-outline overflow-hidden">
+                <img class="w-full h-full object-cover" src="${item.img}" alt="${item.name}">
+            </div>
+            <div>
+                <h2 class="font-headline font-black text-5xl uppercase text-white mb-4">${item.name}</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-4 py-1 font-headline font-bold text-xs uppercase text-white" style="background-color: ${COLORS[item.type]}">${item.type}</span>
+                    <span class="bg-surface border border-outline text-white px-4 py-1 font-headline font-bold text-xs uppercase">${item.label}</span>
+                </div>
+                <p class="text-white/70 font-body leading-relaxed mb-8">
+                    ${item.desc}
+                </p>
+                <div class="space-y-4">
+                    <div class="flex justify-between border-b border-outline pb-2">
+                        <span class="font-headline font-bold text-primary uppercase text-xs">Origin</span>
+                        <span class="text-white text-xs">${item.origin}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-outline pb-2">
+                        <span class="font-headline font-bold text-primary uppercase text-xs">Active Since</span>
+                        <span class="text-white text-xs">${item.active}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-outline pb-2">
+                        <span class="font-headline font-bold text-primary uppercase text-xs">Affiliations</span>
+                        <span class="text-white text-xs">${item.tags.join(', ')}</span>
+                    </div>
+                </div>
+                <button class="w-full mt-6 px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm hover:bg-white transition-colors" onclick="atlasToggleFavorite('${item.id}', this)">
+                    <span class="material-symbols-outlined text-sm mr-2 align-middle">favorite</span>
+                    <span class="favorite-btn-text">收藏</span>
+                </button>
+            </div>
+        `;
+        detailModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+        detailModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Tab Logic
+    function handleTabChange(tab) {
+        currentTab = tab;
+        
+        // Update Mobile/Desktop Top Tabs
+        tabBtns.forEach(btn => {
+            if (btn.dataset.tab === tab) {
+                btn.classList.add('text-primary', 'border-primary');
+                btn.classList.remove('text-white/40', 'border-transparent');
+            } else {
+                btn.classList.remove('text-primary', 'border-primary');
+                btn.classList.add('text-white/40', 'border-transparent');
+            }
+        });
+
+        // Update Side Nav Tabs
+        sideTabBtns.forEach(btn => {
+            if (btn.dataset.tab === tab) {
+                btn.classList.add('bg-primary', 'text-black', 'font-black');
+                btn.classList.remove('text-white', 'hover:bg-surface');
+            } else {
+                btn.classList.remove('bg-primary', 'text-black', 'font-black');
+                btn.classList.add('text-white', 'hover:bg-surface');
+            }
+        });
+
+        renderCards();
+    }
+
+    tabBtns.forEach(btn => btn.onclick = () => handleTabChange(btn.dataset.tab));
+    sideTabBtns.forEach(btn => btn.onclick = () => handleTabChange(btn.dataset.tab));
+
+    // Filter Logic
+    filterBtns.forEach(btn => {
+        btn.onclick = () => {
+            filterBtns.forEach(b => {
+                b.classList.remove('active', 'bg-primary', 'text-black');
+                b.classList.add('bg-surface', 'text-white');
+            });
+            btn.classList.add('active', 'bg-primary', 'text-black');
+            btn.classList.remove('bg-surface', 'text-white');
+            currentFilter = btn.dataset.type;
+            renderCards();
+        };
+    });
+
+    // Search Logic
+    searchInput.oninput = (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        renderCards();
+    };
+
+    // Modal Events
+    closeModal.onclick = closeDetailModal;
+    detailModal.onclick = (e) => { if (e.target === detailModal) closeDetailModal(); };
+    window.onkeydown = (e) => { if (e.key === 'Escape') closeDetailModal(); };
+
+    // Atlas Favorite Function
+    async function atlasToggleFavorite(itemId, button) {
+        const savedUser = localStorage.getItem('cultureflow_user');
+        if (!savedUser) {
+            alert('请先登录');
+            return;
+        }
+
+        const userData = JSON.parse(savedUser);
+        const textSpan = button.querySelector('.favorite-btn-text');
+
+        try {
+            // Check if already favorited
+            const checkResponse = await fetch(`http://localhost:5000/api/favorites?user_id=${userData.user_id}`);
+            const checkData = await checkResponse.json();
+
+            if (checkData.success) {
+                const existing = checkData.data.find(f => f.city_id === itemId);
+
+                if (existing) {
+                    // Remove favorite
+                    const deleteResponse = await fetch(`http://localhost:5000/api/favorites?user_id=${userData.user_id}&city_id=${itemId}`, {
+                        method: 'DELETE'
+                    });
+                    const deleteData = await deleteResponse.json();
+                    if (deleteData.success) {
+                        textSpan.textContent = '收藏';
+                        button.classList.remove('bg-primary', 'text-black');
+                        button.classList.add('bg-surface', 'text-white');
+                    }
+                } else {
+                    // Add favorite
+                    const addResponse = await fetch('http://localhost:5000/api/favorites', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user_id: userData.user_id, city_id: itemId })
+                    });
+                    const addData = await addResponse.json();
+                    if (addData.success) {
+                        textSpan.textContent = '已收藏';
+                        button.classList.add('bg-primary', 'text-black');
+                        button.classList.remove('bg-surface', 'text-white');
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('收藏操作失败:', error);
+            alert('操作失败，请确保后端服务已启动');
+        }
+    }
+
+    // Initial Render
+    renderCards();
+</script>
+</body></html>

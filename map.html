@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>文化地图 | KINETIC_ARCHIVE</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Be+Vietnam+Pro:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://unpkg.com/topojson@3"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        
+        .map-container {
+            height: calc(100vh - 64px - 48px);
+            background: radial-gradient(circle at center, #201f1f 0%, #131313 100%);
+            position: relative;
+            cursor: grab;
+        }
+        .map-container:active { cursor: grabbing; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #131313; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #FFE600; }
+
+        .detail-panel {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+        .detail-panel.active {
+            transform: translateX(0);
+        }
+
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        #tooltip {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+            background: #0e0e0e;
+            border: 2px solid #FFE600;
+            padding: 8px 12px;
+            display: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            color: #e5e2e1;
+        }
+
+        .marker-group {
+            transition: opacity 0.2s ease;
+        }
+
+        /* AI Chat Panel Styles */
+        .chat-panel {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+        .chat-panel.active {
+            transform: translateX(0);
+        }
+        .chat-messages {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .chat-message {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .typing-indicator span {
+            animation: bounce 1.4s infinite ease-in-out;
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #FFE600;
+            margin: 0 2px;
+            border-radius: 50%;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#FFE600",
+                "surface": "#131313",
+                "surface-container-low": "#1c1b1b",
+                "surface-container-high": "#2a2a2a",
+                "outline": "#2a2a2a",
+                "on-surface": "#e5e2e1",
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Be Vietnam Pro"]
+              },
+              borderRadius: {"DEFAULT": "0", "none": "0", "lg": "0", "xl": "0", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface select-none">
+<div id="tooltip"></div>
+<header class="fixed top-0 w-full flex justify-between items-center px-6 h-16 bg-[#131313] z-50 border-b-4 border-[#FFE600]">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-black italic text-[#FFE600] tracking-[-0.05em] font-headline uppercase">Kinetic_Archive</h1>
+<nav class="hidden md:flex gap-1">
+<a href="index.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-white/60 hover:text-white transition-all uppercase">首页 / HOME</a>
+<a href="index.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-white/60 hover:text-white transition-all uppercase">&nbsp;</a>
+<a href="trend.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-white/60 hover:text-white transition-all uppercase">趋势 / TRENDS</a>
+<a href="map.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-[#FFE600] border-b-2 border-[#FFE600] uppercase">地图 / MAP</a>
+<a href="timeline.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-white/60 hover:text-white transition-all uppercase">时间轴 / TIMELINE</a>
+<a href="community.html" class="px-4 py-1 text-xs font-bold font-headline tracking-widest text-white/60 hover:text-white transition-all uppercase">社区 / COMMUNITY</a>
+</nav>
+</div>
+<!-- Category Filtering -->
+<div class="hidden lg:flex items-center gap-2" id="filter-group">
+<button class="filter-btn active px-4 py-1 text-[10px] font-bold font-headline tracking-widest border border-[#FFE600] bg-[#FFE600] text-black transition-all" onclick="filterType('all')">全部</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-bold font-headline tracking-widest border border-white text-white hover:bg-white/10 transition-all" onclick="filterType('hiphop')">嘻哈</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-bold font-headline tracking-widest border border-white text-white hover:bg-white/10 transition-all" onclick="filterType('skateboard')">滑板</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-bold font-headline tracking-widest border border-white text-white hover:bg-white/10 transition-all" onclick="filterType('graffiti')">涂鸦</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-bold font-headline tracking-widest border border-white text-white hover:bg-white/10 transition-all" onclick="filterType('breaking')">霹雳舞</button>
+</div>
+<div class="flex items-center gap-4">
+<!-- AI Chat Button -->
+<button class="p-2 text-white/60 hover:text-[#FFE600] transition-colors" onclick="toggleChatPanel()" title="AI 助手">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+<button class="p-2 text-white/60 hover:text-[#FFE600] transition-colors"><span class="material-symbols-outlined">layers</span></button>
+<button class="p-2 text-white/60 hover:text-[#FFE600] transition-colors"><span class="material-symbols-outlined">fullscreen</span></button>
+<div class="w-8 h-8 bg-surface-container-high border border-outline flex items-center justify-center overflow-hidden" onclick="openAuthModal()" style="cursor: pointer;">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeaJQ520Qmu7jRU92GWn-MUjX-vICZHey7ibj8Aczk_FxaJtm7mDdDjaP8_wvAWPKGct-z2U_CAjrgGQjjyjAetnQ16QK8Xr7tvP0l15GkhhxmvCITU-gT7KHB1MOriOXr_owr64QdSwj92p652s0IdFOFSQWFjDQk6xC3wn0QZ_BtCXw4lgMnGa4zoQ7uRn3Cd6v6hpX7E8isv-DLrBOLEdnDMlhYmITHppBIQ7rww5RzdYhzg57P1XUY7QChunqDvzW_2Sz1XtHM"/>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<div class="map-container overflow-hidden" id="map-canvas">
+<!-- Status Overlay -->
+<div class="absolute top-8 left-8 z-10 pointer-events-none">
+<div class="bg-surface-container-low/80 backdrop-blur-xl p-6 border-l-4 border-[#FFE600]">
+<p class="text-[10px] tracking-[0.3em] font-headline text-[#FFE600] mb-1 uppercase">实时状态 // OPERATIONAL_STATUS</p>
+<h2 class="text-4xl font-black font-headline tracking-tighter uppercase leading-none">全球枢纽<br/>ARCHIVE.MAP</h2>
+<div class="mt-4 flex items-center gap-3">
+<div class="flex gap-1">
+<div class="w-1 h-3 bg-[#FFE600]"></div>
+<div class="w-1 h-3 bg-[#FFE600]/40"></div>
+<div class="w-1 h-3 bg-[#FFE600]/20"></div>
+</div>
+<span class="text-[10px] font-mono text-white/40" id="coords-display">LAT: 00.0000 // LONG: 00.0000</span>
+</div>
+</div>
+</div>
+<!-- Detail Panel -->
+<aside class="detail-panel fixed top-16 right-0 bottom-12 w-[380px] bg-surface-container-low border-l-2 border-[#2a2a2a] z-40 overflow-y-auto custom-scrollbar shadow-[-20px_0_50px_rgba(0,0,0,0.5)]" id="detail-panel">
+<div class="relative h-56 w-full">
+<img class="w-full h-full object-cover grayscale brightness-[0.3]" id="city-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTQ3j3fGNEMUyvDzHFelrkMClDJQx--Lg9-0x9ProvVoS0T9m0ktDQvh1r8Pc7oqnt8tgj4NtZdUDfel4eyrbRQRoVsw9TQdv7p7dBkwiU_jOPRlw_X1NrA-zoKzpkfOyzAraVuXIG5vp_feLRiwk5XCK91qyHcOpEHMBeGUfVNzd7RwShELmoLFCWir7XlXBobgOzVNUPNW_SsaJIzZsaNZR8CTKnLCZwYmuAudvRViRaZrX0qXYCL67pTGP0vrg1ivpus6ThL0JN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 bg-surface/80 p-2 hover:bg-[#FFE600] hover:text-black transition-colors" onclick="togglePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="absolute bottom-6 left-8">
+<div class="flex gap-2 mb-3" id="detail-type-tags"></div>
+<h3 class="text-5xl font-black font-headline italic tracking-tighter leading-none mb-1" id="detail-city-name">纽约</h3>
+<p class="text-[11px] font-headline tracking-[0.2em] text-[#FFE600] uppercase" id="detail-country">UNITED STATES</p>
+</div>
+</div>
+<div class="p-8 space-y-10">
+<section>
+<div class="flex justify-between items-end mb-3">
+<label class="text-[10px] font-headline tracking-widest text-white/40 uppercase">文化活力指数 // VITALITY_INDEX</label>
+<span class="text-2xl font-black font-headline text-white" id="detail-score">00</span>
+</div>
+<div class="h-1.5 bg-surface-container-high w-full">
+<div class="h-full bg-[#FFE600] transition-all duration-1000" id="detail-progress" style="width: 0%"></div>
+</div>
+</section>
+<section>
+<h4 class="text-[10px] font-headline tracking-[0.3em] text-white/30 mb-5 border-b border-outline pb-2 uppercase">城市地图 // CITY MAP</h4>
+<div id="detail-map" class="w-full h-48 rounded border border-outline overflow-hidden"></div>
+</section>
+<section id="landmark-section">
+<h4 class="text-[10px] font-headline tracking-[0.3em] text-white/30 mb-5 border-b border-outline pb-2 uppercase">关键地标 // LANDMARKS</h4>
+<ul class="space-y-4" id="landmark-list"></ul>
+</section>
+<section id="artist-section">
+<h4 class="text-[10px] font-headline tracking-[0.3em] text-white/30 mb-5 border-b border-outline pb-2 uppercase">代表艺术家 // ARTISTS</h4>
+<div class="grid grid-cols-4 gap-3" id="artist-grid"></div>
+</section>
+<section id="event-section">
+<h4 class="text-[10px] font-headline tracking-[0.3em] text-white/30 mb-5 border-b border-outline pb-2 uppercase">实时动态 // EVENTS</h4>
+<div class="space-y-4" id="event-list"></div>
+</section>
+<div class="flex gap-3">
+                <button class="flex-1 bg-white text-black py-4 font-headline font-black tracking-widest text-xs hover:bg-[#FFE600] transition-all uppercase" id="favorite-btn" onclick="toggleFavorite()">
+                    <span id="favorite-text">收藏城市</span>
+                </button>
+                <button class="flex-1 bg-[#2a2a2a] text-white py-4 font-headline font-black tracking-widest text-xs hover:bg-white hover:text-black transition-all uppercase" onclick="viewFullArchive()">
+                    查看档案
+                </button>
+            </div>
+</div>
+</aside>
+<!-- AI Chat Panel -->
+<aside class="chat-panel fixed top-16 right-0 bottom-12 w-[400px] bg-surface-container-low border-l-2 border-[#FFE600] z-40 overflow-hidden flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.5)]" id="chat-panel">
+<div class="p-4 bg-[#FFE600] text-black flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">smart_toy</span>
+<h3 class="font-headline font-black text-sm tracking-wider uppercase">AI 街头文化助手</h3>
+</div>
+<button class="p-1 hover:bg-black/10 transition-colors" onclick="toggleChatPanel()">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="flex-1 p-4 overflow-y-auto custom-scrollbar" id="chat-messages">
+<div class="chat-message bg-surface-container-high p-4 mb-4 border-l-4 border-[#FFE600]">
+<p class="text-sm">👋 你好！我是 CultureFlow 的 AI 助手，可以帮你了解全球街头文化城市的相关信息。试试问我：</p>
+<ul class="text-xs text-white/60 mt-2 space-y-1">
+<li>• 介绍一下纽约的嘻哈文化</li>
+<li>• 东京有哪些滑板圣地</li>
+<li>• 柏林涂鸦文化的历史</li>
+<li>• 推荐一些霹雳舞城市</li>
+</ul>
+</div>
+</div>
+<div class="p-4 border-t border-outline bg-surface">
+<div class="flex gap-2">
+<input type="text" id="chat-input" class="flex-1 bg-surface-container-high border border-outline px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#FFE600] focus:outline-none" placeholder="输入你的问题..." onkeypress="if(event.key==='Enter')sendMessage()"/>
+<button class="bg-[#FFE600] text-black px-4 py-3 font-headline font-bold text-sm hover:bg-[#FFD000] transition-colors" onclick="sendMessage()">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="fixed bottom-0 w-full h-12 bg-surface-container-low flex items-center px-6 justify-between z-50 border-t border-outline">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-[#FFE600]"></span>
+<span class="text-[10px] font-headline tracking-widest text-white/60">嘻哈 / HIPHOP</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-[#6B00D7]"></span>
+<span class="text-[10px] font-headline tracking-widest text-white/60">滑板 / SKATE</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-[#FF6B35]"></span>
+<span class="text-[10px] font-headline tracking-widest text-white/60">涂鸦 / GRAFFITI</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-[#00B1D8]"></span>
+<span class="text-[10px] font-headline tracking-widest text-white/60">霹雳舞 / BREAKING</span>
+</div>
+</div>
+<div class="flex items-center gap-8 h-full">
+<div class="hidden lg:flex items-center gap-6 h-full" id="footer-top-cities">
+<span class="text-[10px] font-headline tracking-widest text-white/20 uppercase">核心城市指数:</span>
+<!-- Dynamically filled -->
+</div>
+<div class="h-full px-6 flex items-center bg-[#FFE600] text-black font-headline font-black text-xs tracking-tighter italic">
+            实时数据流 // LIVE_DATA_STREAM // ACTIVE
+        </div>
+</div>
+</footer>
+<script>
+    // Cities will be loaded from data/cities.json (crawled by scripts/crawl_cities.py)
+    let detailMap = null; // Leaflet map instance for detail panel
+
+    const typeColors = {
+        "hiphop": "#FFE600",
+        "skateboard": "#6B00D7",
+        "graffiti": "#FF6B35",
+        "breaking": "#00B1D8"
+    };
+
+    const typeLabels = {
+        "hiphop": "嘻哈",
+        "skateboard": "滑板",
+        "graffiti": "涂鸦",
+        "breaking": "霹雳舞"
+    };
+
+    // Initialize Map
+    const width = window.innerWidth;
+    const height = window.innerHeight - 112;
+    const svg = d3.select("#map-canvas").append("svg")
+        .attr("width", "100%").attr("height", "100%")
+        .attr("viewBox", `0 0 ${width} ${height}`)
+        .attr("preserveAspectRatio", "xMidYMid slice");
+
+    const g = svg.append("g");
+    const projection = d3.geoNaturalEarth1().scale(width / 5.5).translate([width / 2, height / 2]);
+    const path = d3.geoPath().projection(projection);
+
+    // Zoom
+    const zoom = d3.zoom().scaleExtent([1, 8]).on("zoom", (e) => {
+        g.attr("transform", e.transform);
+        g.selectAll(".marker-group circle").attr("r", 4 / e.transform.k);
+        g.selectAll(".pulse-ring").attr("stroke-width", 1 / e.transform.k);
+        g.selectAll(".marker-text").style("font-size", (8 / e.transform.k) + "px").attr("y", 12 / e.transform.k);
+    });
+    svg.call(zoom);
+
+    // Load world topojson & crawled cities data, then render
+    const API_BASE = 'http://localhost:5000';
+    const dataBase = (window.location.protocol === 'file:') ? API_BASE : '';
+
+    Promise.all([
+        d3.json(dataBase + "/data/world-atlas.json"),
+        d3.json(dataBase + "/data/cities.json")
+    ]).then(([worldData, rawCities]) => {
+        console.log('Map data loaded:', Object.keys(worldData), 'Cities:', rawCities?.length);
+        const countriesData = topojson.feature(worldData, worldData.objects.countries);
+        console.log('Countries rendered:', countriesData.features.length);
+
+        g.selectAll(".country")
+            .data(countriesData.features).enter().append("path")
+            .attr("class", "country")
+            .attr("d", path)
+            .attr("fill", "#1c1b1b").attr("stroke", "#2a2a2a").attr("stroke-width", 0.5)
+            .on("mouseover", function() {
+                d3.select(this).attr("fill", "#2a2a2a");
+            })
+            .on("mouseout", function() {
+                d3.select(this).attr("fill", "#1c1c1b");
+            });
+
+        // Normalize raw city data into the structure used below
+        cities = (rawCities || []).map((c, idx) => ({
+            id: c.id || `HUB_${idx + 1}`.padStart(7, "0"),
+            name: typeof c.name === "string" ? c.name : (c.name?.zh || c.name?.en || ""),
+            nameEn: c.nameEn || (typeof c.name === "string" ? c.name : (c.name?.en || "")),
+            country: c.country || "",
+            coords: c.coords,
+            types: c.types || [],
+            score: c.score ?? 0,
+            landmarks: c.landmarks || [],
+            artists: c.artists || [],
+            events: c.events || []
+        })).filter(c => Array.isArray(c.coords) && c.coords.length === 2);
+
+        renderMarkers();
+        updateFooterMiniBar();
+    }).catch(err => {
+        console.error('Map load failed:', err);
+        document.getElementById('map-canvas').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#FFE600;font-size:18px;font-family:sans-serif;">地图数据加载失败，请确保后端服务已启动</div>';
+    });
+
+    function renderMarkers() {
+        const markers = g.selectAll(".marker-group")
+            .data(cities).enter().append("g")
+            .attr("class", "marker-group")
+            .attr("data-types", d => d.types.join(" "))
+            .attr("transform", d => `translate(${projection(d.coords)})`)
+            .style("cursor", "pointer")
+            .on("click", (e, d) => showDetail(d))
+            .on("mouseenter", (e, d) => {
+                document.getElementById("coords-display").innerText = `LAT: ${d.coords[1].toFixed(4)} // LONG: ${d.coords[0].toFixed(4)}`;
+                showTooltip(e, d);
+            })
+            .on("mousemove", (e) => moveTooltip(e))
+            .on("mouseleave", hideTooltip);
+
+        // Pulse Ring for score > 90
+        markers.filter(d => d.score > 90)
+            .append("circle")
+            .attr("r", 4).attr("fill", "none")
+            .attr("stroke", d => typeColors[d.types[0]])
+            .attr("class", "pulse-ring");
+
+        markers.append("circle")
+            .attr("r", 4)
+            .attr("fill", d => typeColors[d.types[0]]);
+
+        markers.append("text")
+            .attr("class", "marker-text font-headline font-bold uppercase tracking-tighter")
+            .attr("y", 12).attr("text-anchor", "middle")
+            .attr("fill", "rgba(255,255,255,0.4)")
+            .style("font-size", "8px")
+            .text(d => d.name);
+    }
+
+    // Tooltip Logic
+    const tooltip = document.getElementById("tooltip");
+    function showTooltip(e, d) {
+        tooltip.style.display = "block";
+        const typesStr = d.types.map(t => `<span style="color:${typeColors[t]}">◆ ${t.toUpperCase()}</span>`).join(" ");
+        tooltip.innerHTML = `
+            <div class="mb-1 opacity-60">${typesStr}</div>
+            <div class="text-sm font-black italic tracking-tight">${d.name}</div>
+            <div class="text-[9px] opacity-40 uppercase tracking-widest">${d.country}</div>
+        `;
+        moveTooltip(e);
+    }
+    function moveTooltip(e) {
+        tooltip.style.left = (e.pageX + 15) + "px";
+        tooltip.style.top = (e.pageY + 15) + "px";
+    }
+    function hideTooltip() { tooltip.style.display = "none"; }
+
+    // Filtering Logic
+    function filterType(type) {
+        // Update Buttons
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("bg-[#FFE600]", "text-black", "active");
+            btn.classList.add("text-white", "bg-transparent");
+            if (btn.innerText.toLowerCase() === typeLabels[type] || (type === 'all' && btn.innerText === '全部')) {
+                btn.classList.add("bg-[#FFE600]", "text-black", "active");
+                btn.classList.remove("text-white", "bg-transparent");
+            }
+        });
+
+        // Update Markers
+        g.selectAll(".marker-group")
+            .transition().duration(200)
+            .style("opacity", d => (type === 'all' || d.types.includes(type)) ? 1 : 0.15);
+    }
+
+    // Detail Panel Logic
+    function showDetail(city) {
+        const panel = document.getElementById("detail-panel");
+        const mainType = city.types[0];
+        const color = typeColors[mainType];
+
+        // Use city image_url if available, otherwise fallback
+        const cityImageUrl = city.image_url || `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random()*999999999)}?auto=format&fit=crop&q=80&w=800`;
+        document.getElementById("city-image").src = cityImageUrl;
+        document.getElementById("detail-city-name").innerText = city.name;
+        document.getElementById("detail-country").innerText = city.country;
+        document.getElementById("detail-score").innerText = city.score;
+        document.getElementById("detail-score").style.color = color;
+
+        // Initialize or update Leaflet map in detail panel
+        updateDetailMap(city.coords, city.name);
+        
+        const progress = document.getElementById("detail-progress");
+        progress.style.width = "0%";
+        progress.style.backgroundColor = color;
+        setTimeout(() => progress.style.width = city.score + "%", 50);
+
+        // Tags
+        const tagsBox = document.getElementById("detail-type-tags");
+        tagsBox.innerHTML = city.types.map(t => `<span class="px-2 py-0.5 text-[9px] font-headline font-bold border border-white/20 uppercase" style="color:${typeColors[t]}">${t}</span>`).join("");
+
+        // Landmarks
+        const landmarkList = document.getElementById("landmark-list");
+        landmarkList.innerHTML = city.landmarks.map(l => `
+            <li class="flex items-center gap-3">
+                <span class="w-1 h-4" style="background-color:${color}"></span>
+                <span class="text-sm font-medium opacity-80">${l}</span>
+            </li>
+        `).join("");
+
+        // Artists — 支持字符串数组和对象数组，优先用真实图片 → picsum 占位 → SVG 首字母
+        const artistGrid = document.getElementById("artist-grid");
+        artistGrid.innerHTML = city.artists.map(a => {
+            const name = typeof a === 'string' ? a : (a.n || '');
+            const initial = name.charAt(0).toUpperCase() || '?';
+            // 判断图片来源：真实图片 > picsum > SVG
+            let primarySrc;
+            if (typeof a === 'object' && a.a) {
+                primarySrc = a.a;  // 真实本地图片
+            } else {
+                const picSeed = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+                primarySrc = `https://picsum.photos/seed/${picSeed}/100/100`;
+            }
+            // SVG 终极降级
+            const colors = ['#FFE600','#FF006B','#00D7FF','#6B00D7','#FF6B35','#D7FF00','#00FF88','#FF8800'];
+            const cIdx = name.split('').reduce((s,ch) => s + ch.charCodeAt(0), 0) % colors.length;
+            const bgColor = colors[cIdx];
+            const svgFallback = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='${bgColor}'/%3E%3Ctext x='50' y='56' text-anchor='middle' font-size='42' font-family='Space Grotesk,sans-serif' font-weight='900' fill='%23000'%3E${initial}%3C/text%3E%3C/svg%3E`;
+            return `
+            <div class="aspect-square bg-surface-container-high border border-outline relative group cursor-crosshair">
+                <img src="${primarySrc}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                     loading="lazy" onerror="this.src='${svgFallback}'"/>
+                <div class="absolute bottom-0 left-0 right-0 p-1 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                    <p class="text-[8px] font-headline font-bold truncate">${name}</p>
+                </div>
+            </div>`;
+        }).join("");
+
+        // Events
+        const eventList = document.getElementById("event-list");
+        eventList.innerHTML = city.events.map(ev => `
+            <div class="bg-surface-container-high p-4 border-l-2 hover:bg-[#323232] transition-colors" style="border-color:${color}">
+                <p class="text-[9px] font-headline mb-1" style="color:${color}">${ev.t} // LIVE</p>
+                <h5 class="text-sm font-bold">${ev.d}</h5>
+            </div>
+        `).join("");
+
+        panel.classList.add("active");
+
+        // Scroll to top of detail panel
+        panel.scrollTop = 0;
+        
+        // Check if this city is favorited
+        checkFavoriteStatus(city.id);
+
+        // 记录用户浏览行为
+        recordBehavior('view', city.id, 'city');
+    }
+
+    // API_BASE 已在顶部定义
+
+    let currentFavoriteCity = null;
+
+    async function checkFavoriteStatus(cityId) {
+        currentFavoriteCity = cityId;
+        const savedUser = localStorage.getItem('cultureflow_user');
+        if (!savedUser) {
+            document.getElementById('favorite-btn').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('favorite-text').innerText = '请先登录';
+            return;
+        }
+
+        try {
+            const userData = JSON.parse(savedUser);
+            const response = await fetch(`${API_BASE}/api/favorites?user_id=${userData.user_id}`);
+            const data = await response.json();
+            
+            if (data.success) {
+                const isFavorited = data.data.some(f => f.city_id === cityId);
+                updateFavoriteButton(isFavorited);
+            }
+        } catch (error) {
+            console.log('检查收藏状态失败:', error);
+        }
+    }
+
+    function updateFavoriteButton(isFavorited) {
+        const btn = document.getElementById('favorite-btn');
+        const text = document.getElementById('favorite-text');
+        
+        if (isFavorited) {
+            btn.classList.add('bg-[#FFE600]', 'text-black');
+            btn.classList.remove('bg-white');
+            text.innerText = '✓ 已收藏';
+        } else {
+            btn.classList.remove('bg-[#FFE600]', 'text-black');
+            btn.classList.add('bg-white');
+            text.innerText = '收藏城市';
+        }
+    }
+
+async function toggleFavorite() {
+        const savedUser = localStorage.getItem('cultureflow_user');
+        if (!savedUser) {
+            alert('请先登录 / Please login first');
+            openAuthModal();
+            return;
+        }
+
+        const userData = JSON.parse(savedUser);
+
+        try {
+            // Get current favorites to check status
+            const response = await fetch(`${API_BASE}/api/favorites?user_id=${userData.user_id}`);
+            const data = await response.json();
+            
+            if (data.success) {
+                const existing = data.data.find(f => f.city_id === currentFavoriteCity);
+                
+                if (existing) {
+                    // Already favorited - DELETE it
+                    const deleteResponse = await fetch(`${API_BASE}/api/favorites?user_id=${userData.user_id}&city_id=${currentFavoriteCity}`, {
+                        method: 'DELETE'
+                    });
+                    const deleteData = await deleteResponse.json();
+                    if (deleteData.success) {
+                        updateFavoriteButton(false);
+                    } else {
+                        alert('取消收藏失败');
+                    }
+                } else {
+                    // Not favorited - add new
+                    const addResponse = await fetch(`${API_BASE}/api/favorites`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: userData.user_id,
+                            city_id: currentFavoriteCity
+                        })
+                    });
+                    
+                    const addData = await addResponse.json();
+                    if (addData.success) {
+                        updateFavoriteButton(true);
+                        alert('收藏成功！/ Added to favorites!');
+                    } else {
+                        alert('收藏失败: ' + (addData.error || '未知错误'));
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('收藏操作失败:', error);
+            alert('连接服务器失败 / Server connection failed');
+        }
+    }
+
+    function viewFullArchive() {
+        alert('完整档案功能开发中... / Full archive coming soon...');
+    }
+
+    // ==================== 行为记录工具 ====================
+    function recordBehavior(actionType, targetId, targetType) {
+        const userStr = localStorage.getItem('cultureflow_user');
+        if (!userStr) return;
+        try {
+            const user = JSON.parse(userStr);
+            if (!user.user_id) return;
+            fetch(API_BASE + '/api/behaviors', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: user.user_id,
+                    action_type: actionType,
+                    target_id: String(targetId),
+                    target_type: targetType
+                })
+            }).catch(() => {});
+        } catch(e) {}
+    }
+
+    // Leaflet Map for Detail Panel
+    function updateDetailMap(coords, cityName) {
+        const mapContainer = document.getElementById('detail-map');
+
+        // Destroy existing map if any
+        if (detailMap) {
+            detailMap.remove();
+            detailMap = null;
+        }
+
+        // Initialize new Leaflet map
+        detailMap = L.map('detail-map', {
+            center: [coords[1], coords[0]], // [lat, lng]
+            zoom: 10,
+            zoomControl: true,
+            attributionControl: false
+        });
+
+        // Use dark tile layer
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19
+        }).addTo(detailMap);
+
+        // Add marker with custom icon
+        const markerIcon = L.divIcon({
+            className: 'custom-marker',
+            html: `<div style="background:#FFE600;width:16px;height:16px;border-radius:50%;border:3px solid #131313;box-shadow:0 0 10px rgba(255,230,0,0.5);"></div>`,
+            iconSize: [16, 16],
+            iconAnchor: [8, 8]
+        });
+
+        const marker = L.marker([coords[1], coords[0]], { icon: markerIcon }).addTo(detailMap);
+        marker.bindPopup(`<b style="font-family:Space Grotesk,sans-serif">${cityName}</b>`).openPopup();
+
+        // Add attribution
+        L.control.attribution({ prefix: false, position: 'bottomright' }).addTo(detailMap);
+    }
+
+    function updateFooterMiniBar() {
+        const topCities = [...cities].sort((a,b) => b.score - a.score).slice(0, 5);
+        const barContainer = document.getElementById("footer-top-cities");
+        
+        topCities.forEach(c => {
+            const div = document.createElement("div");
+            div.className = "flex items-center gap-2";
+            div.innerHTML = `
+                <span class="text-[9px] font-bold font-headline">${c.nameEn.substring(0,3)}</span>
+                <div class="w-12 h-1 bg-surface-container-high">
+                    <div class="h-full" style="width:${c.score}%; background-color:${typeColors[c.types[0]]}"></div>
+                </div>
+                <span class="text-[9px] font-headline opacity-40">${c.score}</span>
+            `;
+            barContainer.appendChild(div);
+        });
+    }
+
+window.addEventListener('resize', () => {
+        const newWidth = window.innerWidth;
+        const newHeight = window.innerHeight - 112;
+        svg.attr("viewBox", `0 0 ${newWidth} ${newHeight}`);
+        projection.translate([newWidth / 2, newHeight / 2]).scale(newWidth / 5.5);
+        g.selectAll("path").attr("d", path);
+        g.selectAll(".marker-group").attr("transform", d => `translate(${projection(d.coords)})`);
+    });
+
+    // ========== AI Chat Functions ==========
+    let chatHistory = [];
+
+    window.toggleChatPanel = function() {
+        const panel = document.getElementById('chat-panel');
+        panel.classList.toggle('active');
+    }
+
+    // 防抖发送消息
+    let isSending = false;
+    
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        if (!message || isSending) return;
+
+        isSending = true;
+        const messagesContainer = document.getElementById('chat-messages');
+        
+        // Add user message
+        const userMsg = document.createElement('div');
+        userMsg.className = 'chat-message bg-[#2a2a2a] p-4 mb-4 text-right border-r-4 border-white/20';
+        userMsg.innerHTML = `<p class="text-sm text-white">${message}</p>`;
+        messagesContainer.appendChild(userMsg);
+
+        chatHistory.push({ role: 'user', content: message });
+        input.value = '';
+        input.disabled = true;
+
+        // Show typing indicator
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'chat-message bg-surface-container-high p-4 mb-4 border-l-4 border-[#FFE600]';
+        typingDiv.innerHTML = '<div class="flex items-center gap-2"><div class="typing-indicator"><span></span><span></span><span></span></div><span class="text-xs text-white/50">AI 思考中...</span></div>';
+        messagesContainer.appendChild(typingDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 25000);
+            
+            const response = await fetch('http://localhost:5000/api/ai/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message }),
+                signal: controller.signal
+            });
+            
+            clearTimeout(timeoutId);
+            const data = await response.json();
+            typingDiv.remove();
+
+            if (data.success && data.data) {
+                chatHistory.push({ role: 'assistant', content: data.data.reply || data.data });
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-message bg-surface-container-high p-4 mb-4 border-l-4 border-[#FFE600]';
+                aiMsg.innerHTML = `<p class="text-sm text-white/90 whitespace-pre-wrap">${data.data.reply || data.data}</p>`;
+                messagesContainer.appendChild(aiMsg);
+            } else {
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'chat-message bg-red-900/30 p-4 mb-4 border-l-4 border-red-500';
+                const errorText = data.error || 'AI 服务暂时不可用';
+                errorMsg.innerHTML = `<p class="text-sm text-red-300">⚠️ ${errorText}</p>`;
+                messagesContainer.appendChild(errorMsg);
+            }
+        } catch (error) {
+            typingDiv.remove();
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'chat-message bg-red-900/30 p-4 mb-4 border-l-4 border-red-500';
+            const errorText = error.name === 'AbortError' ? 'AI 响应超时，请稍后重试' : '连接失败，请检查网络';
+            errorMsg.innerHTML = `<p class="text-sm text-red-300">⚠️ ${errorText}</p>`;
+            messagesContainer.appendChild(errorMsg);
+        } finally {
+            input.disabled = false;
+            isSending = false;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    }
+</script>
+</body></html>
+<!-- Auth Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl hidden" id="auth-modal">
+    <!-- Close Action -->
+    <button class="absolute top-8 right-8 text-on-surface hover:text-primary-fixed transition-colors" onclick="closeAuthModal()">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+
+    <div class="w-full max-w-[500px] bg-surface-container-low shadow-2xl relative overflow-hidden">
+        <!-- Modal Header / Logo -->
+        <div class="pt-12 pb-8 flex flex-col items-center">
+            <div class="text-3xl font-headline font-black text-primary-fixed tracking-tighter italic uppercase mb-8">
+                CULTUREFLOW
+            </div>
+            <!-- Tabs -->
+            <div class="flex w-full border-b border-outline-variant/30">
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-primary-fixed border-b-4 border-primary-fixed" id="tab-login" onclick="toggleAuthTab('login')">
+                    登录 / LOGIN
+                </button>
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-white opacity-40 hover:opacity-100 transition-opacity" id="tab-register" onclick="toggleAuthTab('register')">
+                    注册 / REGISTER
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="px-10 pb-12 space-y-6" id="form-login">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="login-email"/>
+            </div>
+            <div class="space-y-1 relative">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="login-password"/>
+                <button class="absolute right-0 bottom-4 text-outline-variant hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <div class="flex justify-end">
+                <a class="font-label text-[10px] text-outline-variant hover:text-primary-fixed uppercase tracking-wider transition-colors" href="#">忘记密码? / FORGOT PASSWORD?</a>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleLogin()">
+                登录 / LOGIN
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或使用 / OR CONTINUE WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgfplvcM_McanZAEuTJv8MPIabDRwuZSg8QeI1PIEU73Y3w7AuMar5_Ka-JFCkGRZu4pFqhLhD_DDtSdxpIZRI3CeBDlctnceP0BIQSCuY72Mt5EwwxlIAY_ueAH3exf6Rzg2ouqgrn-F6ELd5A-xtdeGAoPUNZWe_930KVOv5ldUygs4TbC-knWx7F9_fAYbbj5Ml39x1CUKAgM7SCsV5b-xZ1XtV_Un9yt9LBB7qiQD77Hdb3p5F2cmq-PxNNj8WnPybhRBcJYLD"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Register Form (Hidden Initially) -->
+        <div class="px-10 pb-12 space-y-6 hidden" id="form-register">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">昵称 / NICKNAME</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="URBAN_FLOW" type="text" id="register-nickname"/>
+            </div>
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="register-email"/>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-password"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">确认密码 / CONFIRM</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-confirm"/>
+                </div>
+            </div>
+            <div class="py-2">
+                <p class="font-body text-[10px] text-outline-variant leading-relaxed">创建账户即表示您同意 Kinetic Archive 服务条款和隐私协议。</p>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleRegister()">
+                创建账户 / CREATE ACCOUNT
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或注册使用 / OR REGISTER WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYJv8sdejKOie5NqbOL6fecA3U9XK8zekEa5T1vaCLtA6SVk_H_u2NSoMZLuDKrNKRNzk62MzJEDnuYZpeWS2DO8ZZQkQCgo8jAcm45IxnoJ9vqDwgY-xVOiiNP9qRq3V99EvF6G-UnFq6QHTu2OtWArqKbkyXUtqBwwFwKoFM4krKcYBMYX8M-deMJxONGjb6AaVQNn9aM7kHBtfO3kRblQvmAOaJLB9x2xj-6RHOchgkveQCtQHRCPRjyPctlgjcyugc7ROG1bsi"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tonal Accent -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed"></div>
+    </div>
+</div>
+
+<script>
+    function openAuthModal() {
+        document.getElementById('auth-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function toggleAuthTab(tab) {
+        const loginForm = document.getElementById('form-login');
+        const registerForm = document.getElementById('form-register');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (tab === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            loginTab.classList.remove('opacity-40');
+            registerTab.classList.add('opacity-40');
+            registerTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            registerTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            registerTab.classList.remove('opacity-40');
+            loginTab.classList.add('opacity-40');
+            loginTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        }
+    }
+
+    async function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+            alert('请输入邮箱和密码 / Please enter email and password');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/api/user/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                localStorage.setItem('cultureflow_user', JSON.stringify(data.data));
+                alert('登录成功！欢迎来到 CultureFlow / Login successful! Welcome to CultureFlow');
+                closeAuthModal();
+                updateUserUI(data.data);
+            } else {
+                alert('登录失败: ' + (data.error || '未知错误'));
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            alert('连接服务器失败，请确保后端服务已启动 / Server connection failed');
+        }
+    }
+
+    async function handleRegister() {
+        const nickname = document.getElementById('register-nickname').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        const confirm = document.getElementById('register-confirm').value;
+
+        if (!nickname || !email || !password || !confirm) {
+            alert('请填写所有字段 / Please fill in all fields');
+            return;
+        }
+
+        if (password !== confirm) {
+            alert('密码不匹配 / Passwords do not match');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/api/user/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, nickname })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                localStorage.setItem('cultureflow_user', JSON.stringify(data.data));
+                alert('注册成功！欢迎加入 CultureFlow / Registration successful! Welcome to CultureFlow');
+                closeAuthModal();
+                updateUserUI(data.data);
+            } else {
+                alert('注册失败: ' + (data.error || '未知错误'));
+            }
+        } catch (error) {
+            console.error('Register error:', error);
+            alert('连接服务器失败，请确保后端服务已启动 / Server connection failed');
+        }
+    }
+
+    function updateUserUI(userData) {
+        const avatarImg = document.querySelector('header img[alt="User"]');
+        if (avatarImg) {
+            avatarImg.src = 'https://api.dicebear.com/7.x/initials/svg?seed=' + (userData.nickname || userData.email);
+        }
+    }
+
+    function checkLoginStatus() {
+        const savedUser = localStorage.getItem('cultureflow_user');
+        if (savedUser) {
+            try {
+                const userData = JSON.parse(savedUser);
+                updateUserUI(userData);
+            } catch (e) {
+                console.log('Invalid user data');
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', checkLoginStatus);
+</script>

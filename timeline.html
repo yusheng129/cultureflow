@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>CULTUREFLOW | 文化编年史</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "hiphop": "#FFE600",
+              "skate": "#6B00D7",
+              "graffiti": "#FF6B35",
+              "background": "#131313",
+              "surface": "#131313",
+              "surface-container": "#201f1f",
+              "on-surface": "#e5e2e1",
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background-color: #131313; color: #e5e2e1; font-family: 'Be Vietnam Pro', sans-serif; overflow-x: hidden; }
+        .kinetic-grid {
+            background-image: linear-gradient(to right, rgba(255, 230, 0, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 230, 0, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .timeline-axis {
+            background: linear-gradient(to bottom, #FFE600, #6B00D7, #FF6B35, #FFE600);
+            width: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-axis { left: 24px; transform: none; }
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .event-card { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease-out; }
+        .event-card:hover { transform: translateY(-8px); }
+        .fade-in-section { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .fade-in-section.visible { opacity: 1; transform: translateY(0); }
+        .filter-inactive { opacity: 0.1; pointer-events: none; }
+        /* Lazy load styles */
+        .lazy-img { opacity: 0; transition: opacity 0.5s ease-out; }
+        .lazy-img.loaded { opacity: 1; }
+        .lazy-placeholder {
+            background: linear-gradient(90deg, #201f1f 25%, #2a2a2a 50%, #201f1f 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-6 py-4 bg-[#131313]/80 backdrop-blur-xl z-[60] border-b border-white/5">
+<div class="flex items-center gap-6">
+<h1 class="font-headline font-black tracking-tighter uppercase text-2xl text-hiphop">CULTUREFLOW</h1>
+<nav class="hidden md:flex gap-1 font-['Space_Grotesk']">
+<a href="index.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">首页 / HOME</a>
+<a href="index.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">&nbsp;</a>
+<a href="trend.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">趋势 / TRENDS</a>
+<a href="map.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">地图 / MAP</a>
+<a href="timeline.html" class="px-4 py-1 text-xs font-bold tracking-widest text-[#FFE600] border-b-2 border-[#FFE600] uppercase transition-all">时间轴 / TIMELINE</a>
+<a href="community.html" class="px-4 py-1 text-xs font-bold tracking-widest text-white/60 hover:text-white uppercase transition-all">社区 / COMMUNITY</a>
+</nav>
+</div>
+<div class="w-10 h-10 bg-surface-container rounded-full overflow-hidden border-2 border-hiphop" onclick="goProfile()" style="cursor: pointer;">
+<img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQBUsQMpN9gXjmq1oZpiQQs0q3XDChsrr7KhoEPv28UcEx0Et5RcStqZ1zC4T0Xzaxh-rU9lub5s_EV_Ll4nqxX9IWso-hQg3wX3Q4nRiVR0gXRD73gEa_aOeqKC7gGomya7Ypu_V4ZcKGPdthoe433TTE5n8P_tUfIx68YxuNHLNAIU3_6v7RR2uFGWprz17N1vGAxgTKS68vvP8Y35rbbXdlzLeSgPFutp_OSnGQUKsDS4BODncGtvhLitZDXBVqdc3M6EXDrjnA"/>
+</div>
+</header>
+<main class="pt-20 pb-32">
+<!-- Hero Section -->
+<section class="px-6 py-12 relative overflow-hidden kinetic-grid border-b border-hiphop/20">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-headline font-black italic text-6xl md:text-8xl leading-none tracking-tighter uppercase mb-4">文化编年史</h2>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<span class="font-headline font-bold text-hiphop text-sm tracking-widest">STREET CULTURE CHRONICLES / 1970 — 2026</span>
+<!-- Filter Group -->
+<div class="flex flex-wrap gap-2" id="filter-group">
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-white bg-white text-black" data-filter="all">全部</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-hiphop text-hiphop" data-filter="hiphop">嘻哈</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-skate text-skate" data-filter="skate">滑板</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-graffiti text-graffiti" data-filter="graffiti">涂鸦</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-[#D7FF00] text-[#D7FF00]" data-filter="breaking">霹雳舞</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-[#00D7FF] text-[#00D7FF]" data-filter="fashion">时尚</button>
+<button class="filter-btn px-4 py-1 text-[10px] font-black uppercase border border-[#FF006B] text-[#FF006B]" data-filter="street">街头</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Year Scroll Nav -->
+<nav class="sticky top-[72px] bg-black/90 backdrop-blur-md z-40 border-y border-white/10 shadow-2xl">
+<div class="max-w-screen-xl mx-auto flex overflow-x-auto hide-scrollbar py-4 px-6 gap-8 items-center" id="year-nav">
+<!-- Years injected by JS -->
+</div>
+</nav>
+<!-- Timeline Body -->
+<div class="relative max-w-6xl mx-auto px-6 py-20">
+<div class="absolute timeline-axis h-full top-0"></div>
+<div class="space-y-32" id="timeline-content">
+<!-- Content injected by JS -->
+</div>
+</div>
+</main>
+<!-- Bottom Decade Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 bg-[#1c1b1b] border-t-4 border-hiphop z-50">
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('1970')">
+<span class="material-symbols-outlined text-sm">radio</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">70S</span>
+</button>
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('1980')">
+<span class="material-symbols-outlined text-sm">cable</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">80S</span>
+</button>
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('1990')">
+<span class="material-symbols-outlined text-sm">album</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">90S</span>
+</button>
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('2000')">
+<span class="material-symbols-outlined text-sm">devices</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">00S</span>
+</button>
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('2010')">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">10S</span>
+</button>
+<button class="decade-btn flex flex-col items-center justify-center text-white/50 p-2 flex-1 hover:text-hiphop transition-colors" onclick="scrollToDecade('2020')">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span class="font-headline font-bold text-[10px] tracking-widest">20S</span>
+</button>
+</nav>
+<!-- Modal Detail -->
+<div class="fixed inset-0 bg-black/95 z-[100] hidden flex-col opacity-0 transition-opacity duration-300" id="detail-modal">
+<button class="absolute top-6 right-6 w-12 h-12 bg-hiphop flex items-center justify-center text-black z-[110]" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+<div class="w-full md:w-1/2 h-64 md:h-full overflow-hidden">
+<img class="w-full h-full object-cover" id="modal-img" src=""/>
+</div>
+<div class="w-full md:w-1/2 p-8 md:p-16 overflow-y-auto bg-surface-container">
+<span class="font-headline font-bold text-hiphop tracking-widest uppercase text-sm mb-4 block" id="modal-tag"></span>
+<h2 class="font-headline font-black text-4xl md:text-6xl mb-8 tracking-tight leading-none uppercase" id="modal-title"></h2>
+<p class="font-body text-white/80 leading-relaxed text-lg mb-12" id="modal-desc"></p>
+<div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-8">
+<div>
+<span class="block text-white/40 text-[10px] font-headline uppercase mb-1">Year</span>
+<span class="text-white font-bold text-2xl" id="modal-year"></span>
+</div>
+<div>
+<span class="block text-white/40 text-[10px] font-headline uppercase mb-1">Impact</span>
+<span class="text-white font-bold text-2xl" id="modal-impact">High</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    const API_BASE = (window.location.protocol === 'file:') ? 'http://localhost:5000' : '';
+    let eventData = [];
+
+    // ==================== 行为记录工具 ====================
+    function recordBehavior(actionType, targetId, targetType) {
+        const userStr = localStorage.getItem('cultureflow_user');
+        if (!userStr) return;
+        try {
+            const user = JSON.parse(userStr);
+            if (!user.user_id) return;
+            fetch(API_BASE + '/api/behaviors', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: user.user_id,
+                    action_type: actionType,
+                    target_id: String(targetId),
+                    target_type: targetType
+                })
+            }).catch(() => {});
+        } catch(e) {}
+    }
+
+    const typeColors = {
+        'hiphop': '#FFE600',
+        'skate': '#6B00D7',
+        'graffiti': '#FF6B35',
+        'breaking': '#D7FF00',
+        'fashion': '#00D7FF',
+        'street': '#FF006B',
+        'music': '#A78BFA'
+    };
+
+    const decadeLabels = {
+        '1970': '1970S 嘻哈诞生的十年',
+        '1980': '1980S 黄金时代的黎明',
+        '1990': '1990S 街头文化的爆发',
+        '2000': '2000S 全球化的浪潮',
+        '2010': '2010S 数字时代的革命',
+        '2020': '2020S 未来的跨界融合'
+    };
+
+    // ===== 模拟数据（API 失败时 fallback）=====
+    const fallbackEvents = [
+        { id: 1, year: 1973, type: 'hiphop', decade: '1970', title: 'SEDGWICK AVENUE PARTY', description: 'DJ Kool Herc 在布朗克斯区的派对上首次使用了"The Break"技术，标志着嘻哈音乐的诞生。', image_url: 'https://picsum.photos/seed/hiphop1973/800/450', category_zh: '嘻哈' },
+        { id: 2, year: 1976, type: 'skate', decade: '1970', title: 'DOGTOWN ERA', description: 'Zephyr 团队在加州干旱期间利用废弃泳池滑板，彻底改变了滑板运动的形式。', image_url: 'https://picsum.photos/seed/dogtown1976/800/450', category_zh: '滑板' },
+        { id: 5, year: 1984, type: 'hiphop', decade: '1980', title: 'RUN-DMC & ADIDAS', description: 'Run-DMC 发布《My Adidas》，正式确立了运动服饰、说唱音乐与街头时尚的联系。', image_url: 'https://picsum.photos/seed/rundmc1984/800/450', category_zh: '嘻哈' },
+        { id: 9, year: 1994, type: 'skate', decade: '1990', title: 'SUPREME NYC OPENING', description: 'James Jebbia 在拉斐特街开设首店，重新定义了"生活方式品牌"的概念。', image_url: 'https://picsum.photos/seed/supreme1994/800/450', category_zh: '滑板' },
+        { id: 18, year: 2023, type: 'hiphop', decade: '2020', title: 'HIPHOP 50', description: '全球庆祝嘻哈文化诞生50周年，向这一改变世界的运动致敬。', image_url: 'https://picsum.photos/seed/hiphop50/800/450', category_zh: '嘻哈' },
+    ];
+
+    // Lazy load image observer
+    function setupLazyLoad() {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const src = img.dataset.src;
+                    if (src) {
+                        img.src = src;
+                        img.onload = () => img.classList.add('loaded');
+                        img.onerror = () => {
+                            img.src = 'https://picsum.photos/seed/placeholder/800/450';
+                            img.classList.add('loaded');
+                        };
+                    }
+                    observer.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '100px 0px',
+            threshold: 0.01
+        });
+        document.querySelectorAll('img.lazy-img').forEach(img => imageObserver.observe(img));
+    }
+
+    function renderTimeline() {
+        const container = document.getElementById('timeline-content');
+        const yearNav = document.getElementById('year-nav');
+        container.innerHTML = '';
+        yearNav.innerHTML = '';
+        let currentDecade = '';
+
+        eventData.forEach((event, index) => {
+            // Decade Header
+            if (event.decade !== currentDecade) {
+                currentDecade = event.decade;
+                const label = decadeLabels[event.decade] || event.decade + 'S';
+                const decadeEl = document.createElement('div');
+                decadeEl.id = `decade-${event.decade}`;
+                decadeEl.className = 'w-full py-4 bg-[#2a2a2a] border-l-8 border-hiphop px-6 mb-16 fade-in-section';
+                decadeEl.innerHTML = `<h4 class="font-headline font-black text-xl tracking-widest uppercase text-white">${label}</h4>`;
+                container.appendChild(decadeEl);
+            }
+
+            // Year Nav Item
+            const yearBtn = document.createElement('button');
+            yearBtn.className = 'flex-none font-headline font-bold text-xs text-white/40 hover:text-hiphop transition-all year-link';
+            yearBtn.dataset.year = event.year;
+            yearBtn.textContent = event.year;
+            yearBtn.onclick = () => scrollToYear(event.year);
+            yearNav.appendChild(yearBtn);
+
+            // Event Card
+            const isEven = index % 2 === 0;
+            const cardWrapper = document.createElement('div');
+            cardWrapper.id = `event-${event.year}-${index}`;
+            cardWrapper.className = `event-container flex flex-col md:flex-row items-center w-full fade-in-section ${isEven ? 'md:flex-row-reverse' : ''}`;
+            cardWrapper.dataset.type = event.type;
+            cardWrapper.dataset.year = event.year;
+
+            // Compute tag from category_zh
+            const tag = (event.category_zh || event.type || '').toUpperCase() + ' MILESTONE';
+            const color = typeColors[event.type] || '#fff';
+            const pulse = event.importance >= 9 ? '<div class="absolute inset-0 bg-hiphop/20 animate-pulse pointer-events-none"></div>' : '';
+
+            const cardHtml = `
+                <div class="w-full md:w-[45%] group cursor-pointer" onclick="openModal('${event.id}')">
+                    <div class="bg-surface-container p-6 border-l-4 event-card" style="border-color: ${color}">
+                        <div class="relative overflow-hidden mb-4 aspect-video">
+                            <div class="lazy-placeholder w-full h-full absolute inset-0"></div>
+                            <img data-src="${event.image_url || 'https://picsum.photos/seed/timeline' + event.id + '/800/450'}" class="lazy-img w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700" alt="${event.title}"/>
+                            ${pulse}
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <p class="font-headline font-bold text-xs tracking-widest uppercase" style="color: ${color}">${tag}</p>
+                            <span class="font-headline font-black text-4xl text-white/5 group-hover:text-white/20 transition-colors">${event.year}</span>
+                        </div>
+                        <h3 class="font-headline font-black text-xl mb-3 tracking-tight group-hover:text-hiphop transition-colors uppercase">${event.title}</h3>
+                        <p class="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2">${event.description}</p>
+                        <div class="flex gap-2">
+                            <span class="text-[9px] border border-white/20 px-2 py-1 font-black">#${(event.type || 'culture').toUpperCase()}</span>
+                            <span class="text-[9px] border border-white/20 px-2 py-1 font-black">#ARCHIVE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex w-[10%] justify-center relative">
+                    <div class="w-4 h-4 z-10" style="background: ${color}"></div>
+                    ${event.importance >= 9 ? '<div class="absolute w-8 h-8 rounded-full bg-hiphop/30 animate-ping"></div>' : ''}
+                </div>
+                <div class="hidden md:block w-[45%]"></div>
+            `;
+            cardWrapper.innerHTML = cardHtml;
+            container.appendChild(cardWrapper);
+        });
+
+        setupAnimations();
+        setupFilters();
+        setupScrollSpy();
+        setupLazyLoad();
+    }
+
+    function setupAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    }
+
+    function setupFilters() {
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => {
+            btn.onclick = () => {
+                const type = btn.dataset.filter;
+                btns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black');
+                    b.style.backgroundColor = '';
+                    b.style.color = '';
+                });
+                btn.style.backgroundColor = 'white';
+                btn.style.color = 'black';
+
+                document.querySelectorAll('.event-container').forEach(card => {
+                    if (type === 'all' || card.dataset.type === type) {
+                        card.classList.remove('filter-inactive');
+                    } else {
+                        card.classList.add('filter-inactive');
+                    }
+                });
+            };
+        });
+    }
+
+    function setupScrollSpy() {
+        const yearLinks = document.querySelectorAll('.year-link');
+        const sections = document.querySelectorAll('.event-container');
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.dataset.year || section.getAttribute("id").replace('event-', '');
+                }
+            });
+            yearLinks.forEach((li) => {
+                li.classList.remove("text-hiphop", "scale-125");
+                if (li.dataset.year === current) {
+                    li.classList.add("text-hiphop", "scale-125");
+                }
+            });
+        });
+    }
+
+    function scrollToYear(year) {
+        const el = document.querySelector(`.event-container[data-year="${year}"]`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function scrollToDecade(decade) {
+        const el = document.getElementById(`decade-${decade}`);
+        if (el) {
+            window.scrollTo({
+                top: el.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    let modalData = {};
+    function openModal(idStr) {
+        const data = eventData.find(e => String(e.id) === String(idStr));
+        if (!data) { alert('事件详情加载失败'); return; }
+        // 记录浏览行为
+        recordBehavior('view', idStr, 'timeline_event');
+        const modal = document.getElementById('detail-modal');
+        const modalImg = document.getElementById('modal-img');
+        modalImg.src = data.image_url || 'https://picsum.photos/seed/timeline' + data.id + '/800/450';
+        modalImg.onerror = () => { modalImg.src = 'https://picsum.photos/seed/placeholder/800/450'; };
+        document.getElementById('modal-title').textContent = data.title || data.title;
+        document.getElementById('modal-tag').textContent = (data.category_zh || data.type || '').toUpperCase() + ' EVENT';
+        document.getElementById('modal-tag').style.color = typeColors[data.type] || '#fff';
+        document.getElementById('modal-desc').textContent = data.description;
+        document.getElementById('modal-year').textContent = data.year;
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.add('opacity-100', 'flex'), 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('detail-modal');
+        modal.classList.remove('opacity-100');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }
+
+    async function initTimeline() {
+        try {
+            const resp = await fetch(API_BASE + '/api/timeline/events?limit=57');
+            const result = await resp.json();
+            if (result && result.success && result.data && result.data.length > 0) {
+                eventData = result.data;
+                // Merge decade labels from API
+                if (result.decade_labels) {
+                    Object.assign(decadeLabels, result.decade_labels);
+                }
+            } else {
+                throw new Error('No data');
+            }
+        } catch (e) {
+            console.warn('Timeline API 失败，使用静态 fallback:', e);
+            eventData = fallbackEvents;
+        }
+        renderTimeline();
+    }
+
+    window.onload = initTimeline;
+</script>
+</body></html>
+<!-- Auth Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl hidden" id="auth-modal">
+    <button class="absolute top-8 right-8 text-on-surface hover:text-primary-fixed transition-colors" onclick="closeAuthModal()">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+
+    <div class="w-full max-w-[500px] bg-surface-container-low shadow-2xl relative overflow-hidden">
+        <div class="pt-12 pb-8 flex flex-col items-center">
+            <div class="text-3xl font-headline font-black text-primary-fixed tracking-tighter italic uppercase mb-8">
+                CULTUREFLOW
+            </div>
+            <div class="flex w-full border-b border-outline-variant/30">
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-primary-fixed border-b-4 border-primary-fixed" id="tab-login" onclick="toggleAuthTab('login')">
+                    登录 / LOGIN
+                </button>
+                <button class="flex-1 py-4 font-headline font-bold text-sm tracking-widest text-white opacity-40 hover:opacity-100 transition-opacity" id="tab-register" onclick="toggleAuthTab('register')">
+                    注册 / REGISTER
+                </button>
+            </div>
+        </div>
+
+        <div class="px-10 pb-12 space-y-6" id="form-login">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="login-email"/>
+            </div>
+            <div class="space-y-1 relative">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="login-password"/>
+                <button class="absolute right-0 bottom-4 text-outline-variant hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <div class="flex justify-end">
+                <a class="font-label text-[10px] text-outline-variant hover:text-primary-fixed uppercase tracking-wider transition-colors" href="#">忘记密码? / FORGOT PASSWORD?</a>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleLogin()">
+                登录 / LOGIN
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或使用 / OR CONTINUE WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgfplvcM_McanZAEuTJv8MPIabDRwuZSg8QeI1PIEU73Y3w7AuMar5_Ka-JFCkGRZu4pFqhLhD_DDtSdxpIZRI3CeBDlctnceP0BIQSCuY72Mt5EwwxlIAY_ueAH3exf6Rzg2ouqgrn-F6ELd5A-xtdeGAoPUNZWe_930KVOv5ldUygs4TbC-knWx7F9_fAYbbj5Ml39x1CUKAgM7SCsV5b-xZ1XtV_Un9yt9LBB7qiQD77Hdb3p5F2cmq-PxNNj8WnPybhRBcJYLD"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="px-10 pb-12 space-y-6 hidden" id="form-register">
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">昵称 / NICKNAME</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="URBAN_FLOW" type="text" id="register-nickname"/>
+            </div>
+            <div class="space-y-1">
+                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">邮箱地址 / EMAIL ADDRESS</label>
+                <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="archive@cultureflow.io" type="email" id="register-email"/>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">密码 / PASSWORD</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-password"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">确认密码 / CONFIRM</label>
+                    <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary-fixed focus:ring-0 text-white font-body py-4 px-0 placeholder:text-outline/50" placeholder="••••••••" type="password" id="register-confirm"/>
+                </div>
+            </div>
+            <div class="py-2">
+                <p class="font-body text-[10px] text-outline-variant leading-relaxed">创建账户即表示您同意 Kinetic Archive 服务条款和隐私协议。</p>
+            </div>
+            <button class="w-full bg-primary-fixed text-on-primary-fixed font-headline font-bold py-5 uppercase tracking-widest hover:bg-secondary-container hover:text-white transition-all active:translate-y-1" onclick="handleRegister()">
+                创建账户 / CREATE ACCOUNT
+            </button>
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label text-[10px] text-outline-variant uppercase">或注册使用 / OR REGISTER WITH</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <img alt="Google" class="w-5 h-5 grayscale contrast-200 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYJv8sdejKOie5NqbOL6fecA3U9XK8zekEa5T1vaCLtA6SVk_H_u2NSoMZLuDKrNKRNzk62MzJEDnuYZpeWS2DO8ZZQkQCgo8jAcm45IxnoJ9vqDwgY-xVOiiNP9qRq3V99EvF6G-UnFq6QHTu2OtWArqKbkyXUtqBwwFwKoFM4krKcYBMYX8M-deMJxONGjb6AaVQNn9aM7kHBtfO3kRblQvmAOaJLB9x2xj-6RHOchgkveQCtQHRCPRjyPctlgjcyugc7ROG1bsi"/>
+                </button>
+                <button class="flex items-center justify-center py-4 border-2 border-outline-variant hover:border-white transition-colors">
+                    <span class="material-symbols-outlined text-2xl text-white" style="font-variation-settings: 'FILL' 1;">ios</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed"></div>
+    </div>
+</div>
+
+<script>
+    function goProfile() {
+        const token = localStorage.getItem('cultureflow_token');
+        if (token) {
+            window.location.href = 'profile.html';
+        } else {
+            openAuthModal();
+        }
+    }
+
+    function openAuthModal() {
+        document.getElementById('auth-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function toggleAuthTab(tab) {
+        const loginForm = document.getElementById('form-login');
+        const registerForm = document.getElementById('form-register');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (tab === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            loginTab.classList.remove('opacity-40');
+            registerTab.classList.add('opacity-40');
+            registerTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            registerTab.classList.add('text-primary-fixed', 'border-primary-fixed');
+            registerTab.classList.remove('opacity-40');
+            loginTab.classList.add('opacity-40');
+            loginTab.classList.remove('text-primary-fixed', 'border-primary-fixed');
+        }
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+            alert('请输入邮箱和密码 / Please enter email and password');
+            return;
+        }
+
+        alert('登录成功！欢迎来到 CultureFlow / Login successful! Welcome to CultureFlow');
+        closeAuthModal();
+    }
+
+    function handleRegister() {
+        const nickname = document.getElementById('register-nickname').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        const confirm = document.getElementById('register-confirm').value;
+
+        if (!nickname || !email || !password || !confirm) {
+            alert('请填写所有字段 / Please fill in all fields');
+            return;
+        }
+
+        if (password !== confirm) {
+            alert('密码不匹配 / Passwords do not match');
+            return;
+        }
+
+        alert('注册成功！欢迎加入 CultureFlow / Registration successful! Welcome to CultureFlow');
+        closeAuthModal();
+    }
+</script>

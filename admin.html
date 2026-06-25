@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CultureFlow - 管理后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #1c1b1b 0%, #252525 100%);
+            border-left: 4px solid #FFE600;
+            transition: transform 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            background: rgba(255, 230, 0, 0.1);
+        }
+        .nav-link.active {
+            background: #FFE600;
+            color: #000;
+        }
+        .table-row:hover {
+            background: rgba(255, 230, 0, 0.05);
+        }
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .badge-success { background: #22c55e; color: white; }
+        .badge-warning { background: #f59e0b; color: white; }
+        .badge-danger { background: #ef4444; color: white; }
+        .badge-info { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body class="bg-[#131313] text-[#e5e2e1] min-h-screen">
+    <!-- Header -->
+    <header class="bg-[#1c1b1b] border-b-4 border-[#FFE600] px-6 py-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <h1 class="text-2xl font-black text-[#FFE600] tracking-tight">CULTUREFLOW</h1>
+                <span class="text-white/40 text-sm">管理后台</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-white/60 text-sm" id="admin-info">管理员</span>
+                <span class="text-white/30">|</span>
+                <a href="index.html" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded transition-colors text-sm">
+                    返回主页
+                </a>
+                <button onclick="logout()" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded transition-colors text-sm">
+                    退出登录
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 min-h-[calc(100vh-73px)] bg-[#1c1b1b] border-r border-[#2a2a2a] p-4">
+            <nav class="space-y-1">
+                <a href="#" onclick="showSection('dashboard')" class="nav-link active flex items-center gap-3 px-4 py-3 rounded" data-section="dashboard">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    数据概览
+                </a>
+                <a href="#" onclick="showSection('users')" class="nav-link flex items-center gap-3 px-4 py-3 rounded" data-section="users">
+                    <span class="material-symbols-outlined">people</span>
+                    用户管理
+                </a>
+                <a href="#" onclick="showSection('posts')" class="nav-link flex items-center gap-3 px-4 py-3 rounded" data-section="posts">
+                    <span class="material-symbols-outlined">article</span>
+                    帖子管理
+                </a>
+                <a href="#" onclick="showSection('data')" class="nav-link flex items-center gap-3 px-4 py-3 rounded" data-section="data">
+                    <span class="material-symbols-outlined">database</span>
+                    数据管理
+                </a>
+                <a href="#" onclick="showSection('crawler')" class="nav-link flex items-center gap-3 px-4 py-3 rounded" data-section="crawler">
+                    <span class="material-symbols-outlined">cloud_download</span>
+                    爬虫任务
+                </a>
+            </nav>
+
+            <div class="mt-8 p-4 bg-[#252525] rounded border border-[#2a2a2a]">
+                <h4 class="text-[#FFE600] text-sm font-bold mb-2">系统状态</h4>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-white/60">NLP模块</span>
+                        <span class="text-green-400">● 正常</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-white/60">知识图谱</span>
+                        <span class="text-green-400">● 正常</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-white/60">数据库</span>
+                        <span class="text-green-400">● 正常</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="section">
+                <h2 class="text-2xl font-black mb-6">数据概览</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card p-6 rounded-lg">
+                        <div class="text-[#FFE600] text-sm mb-2">总用户数</div>
+                        <div class="text-4xl font-black" id="stat-users">-</div>
+                        <div class="text-white/40 text-sm mt-1">注册用户</div>
+                    </div>
+                    <div class="stat-card p-6 rounded-lg">
+                        <div class="text-[#FFE600] text-sm mb-2">总帖子数</div>
+                        <div class="text-4xl font-black" id="stat-posts">-</div>
+                        <div class="text-white/40 text-sm mt-1">社区帖子</div>
+                    </div>
+                    <div class="stat-card p-6 rounded-lg">
+                        <div class="text-[#FFE600] text-sm mb-2">总评论数</div>
+                        <div class="text-4xl font-black" id="stat-comments">-</div>
+                        <div class="text-white/40 text-sm mt-1">互动评论</div>
+                    </div>
+                    <div class="stat-card p-6 rounded-lg">
+                        <div class="text-[#FFE600] text-sm mb-2">今日活跃</div>
+                        <div class="text-4xl font-black" id="stat-active">-</div>
+                        <div class="text-white/40 text-sm mt-1">今日新增</div>
+                    </div>
+                </div>
+
+                <!-- Chart Area -->
+                <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600] mb-6">
+                    <h3 class="text-xl font-bold mb-4">知识图谱统计</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="kg-stats">
+                        <div class="text-center p-4 bg-[#252525] rounded">
+                            <div class="text-2xl font-black text-[#FFE600]" id="kg-cities">-</div>
+                            <div class="text-white/60 text-sm">城市</div>
+                        </div>
+                        <div class="text-center p-4 bg-[#252525] rounded">
+                            <div class="text-2xl font-black text-[#FFE600]" id="kg-artists">-</div>
+                            <div class="text-white/60 text-sm">艺术家</div>
+                        </div>
+                        <div class="text-center p-4 bg-[#252525] rounded">
+                            <div class="text-2xl font-black text-[#FFE600]" id="kg-events">-</div>
+                            <div class="text-white/60 text-sm">事件</div>
+                        </div>
+                        <div class="text-center p-4 bg-[#252525] rounded">
+                            <div class="text-2xl font-black text-[#FFE600]" id="kg-genres">-</div>
+                            <div class="text-white/60 text-sm">文化类型</div>
+                        </div>
+                        <div class="text-center p-4 bg-[#252525] rounded">
+                            <div class="text-2xl font-black text-[#FFE600]" id="kg-edges">-</div>
+                            <div class="text-white/60 text-sm">关系边</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                    <h3 class="text-xl font-bold mb-4">最新帖子</h3>
+                    <div id="recent-posts" class="space-y-3">
+                        <div class="text-white/40 text-center py-8">加载中...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="section-users" class="section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black">用户管理</h2>
+                    <div class="flex gap-2">
+                        <input type="text" id="user-search" placeholder="搜索用户..." class="px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded text-sm">
+                        <button onclick="loadUsers()" class="px-4 py-2 bg-[#FFE600] text-black font-bold rounded text-sm hover:bg-[#FFD000]">
+                            搜索
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#1c1b1b] border border-[#2a2a2a] rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-[#252525]">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold">ID</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">邮箱</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">昵称</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">注册时间</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table">
+                            <tr>
+                                <td colspan="5" class="px-4 py-8 text-center text-white/40">
+                                    加载中...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Posts Section -->
+            <section id="section-posts" class="section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black">帖子管理</h2>
+                    <select id="post-filter" class="px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded text-sm">
+                        <option value="">全部</option>
+                        <option value="hiphop">嘻哈</option>
+                        <option value="skateboard">滑板</option>
+                        <option value="graffiti">涂鸦</option>
+                        <option value="breaking">霹雳舞</option>
+                    </select>
+                </div>
+
+                <div class="bg-[#1c1b1b] border border-[#2a2a2a] rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-[#252525]">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold">ID</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">标题</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">类型</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">浏览</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">发布时间</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posts-table">
+                            <tr>
+                                <td colspan="6" class="px-4 py-8 text-center text-white/40">
+                                    加载中...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Data Section -->
+            <section id="section-data" class="section hidden">
+                <h2 class="text-2xl font-black mb-6">数据管理</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                        <h3 class="text-xl font-bold mb-4">城市数据</h3>
+                        <p class="text-white/60 mb-4">当前已收录 <span class="text-[#FFE600] font-bold" id="city-count">24</span> 个全球城市</p>
+                        <div class="flex gap-2">
+                            <button onclick="importData()" class="px-4 py-2 bg-[#FFE600] text-black font-bold rounded text-sm hover:bg-[#FFD000]">
+                                导入数据
+                            </button>
+                            <button onclick="exportData()" class="px-4 py-2 bg-[#3b82f6] text-white font-bold rounded text-sm hover:bg-[#2563eb]">
+                                导出数据
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                        <h3 class="text-xl font-bold mb-4">NLP分析</h3>
+                        <p class="text-white/60 mb-4">测试文化内容分析功能</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="nlp-test-text" placeholder="输入文本测试..." class="flex-1 px-4 py-2 bg-[#252525] border border-[#2a2a2a] rounded text-sm">
+                            <button onclick="testNLP()" class="px-4 py-2 bg-[#22c55e] text-white font-bold rounded text-sm hover:bg-[#16a34a]">
+                                分析
+                            </button>
+                        </div>
+                        <div id="nlp-result" class="mt-4 p-4 bg-[#252525] rounded text-sm hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Graph Export -->
+                <div class="mt-6 bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                    <h3 class="text-xl font-bold mb-4">知识图谱导出</h3>
+                    <p class="text-white/60 mb-4">导出图数据用于可视化展示</p>
+                    <button onclick="exportKnowledgeGraph()" class="px-4 py-2 bg-[#FFE600] text-black font-bold rounded text-sm hover:bg-[#FFD000]">
+                        导出图数据 (JSON)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Crawler Section -->
+            <section id="section-crawler" class="section hidden">
+                <h2 class="text-2xl font-black mb-6">爬虫任务</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                        <h3 class="text-xl font-bold mb-4">运行爬虫</h3>
+                        <p class="text-white/60 mb-4">抓取街头文化赛事、场地、艺术家等数据</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" id="crawl-events" checked class="w-4 h-4">
+                                <label for="crawl-events">赛事数据</label>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" id="crawl-venues" checked class="w-4 h-4">
+                                <label for="crawl-venues">场地数据</label>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" id="crawl-artists" checked class="w-4 h-4">
+                                <label for="crawl-artists">艺术家数据</label>
+                            </div>
+                        </div>
+                        <button onclick="runCrawler()" id="crawler-btn" class="px-4 py-2 bg-[#FFE600] text-black font-bold rounded text-sm hover:bg-[#FFD000]">
+                            开始爬取
+                        </button>
+                    </div>
+
+                    <div class="bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                        <h3 class="text-xl font-bold mb-4">爬虫日志</h3>
+                        <div id="crawler-log" class="h-64 overflow-y-auto bg-[#252525] p-4 rounded font-mono text-sm">
+                            <div class="text-white/40">等待运行...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-[#1c1b1b] p-6 rounded-lg border-l-4 border-[#FFE600]">
+                    <h3 class="text-xl font-bold mb-4">已爬取数据</h3>
+                    <div id="crawled-data-preview" class="grid grid-cols-4 gap-4">
+                        <div class="bg-[#252525] p-4 rounded text-center">
+                            <div class="text-2xl font-black text-[#FFE600]">-</div>
+                            <div class="text-white/60 text-sm">赛事</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded text-center">
+                            <div class="text-2xl font-black text-[#FFE600]">-</div>
+                            <div class="text-white/60 text-sm">场地</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded text-center">
+                            <div class="text-2xl font-black text-[#FFE600]">-</div>
+                            <div class="text-white/60 text-sm">艺术家</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded text-center">
+                            <div class="text-2xl font-black text-[#FFE600]">-</div>
+                            <div class="text-white/60 text-sm">趋势</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========== 用户详情弹窗 ========== -->
+    <div id="user-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center hidden z-50">
+        <div class="bg-[#1c1b1b] border border-[#2a2a2a] rounded-lg w-full max-w-2xl mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b border-[#2a2a2a]">
+                <h3 class="text-xl font-bold" id="modal-user-name">用户详情</h3>
+                <button onclick="closeUserModal()" class="text-white/40 hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4" id="modal-user-content">
+                <div class="text-white/40 text-center py-8">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+        let currentUser = null;
+
+        // 检查登录状态
+        function checkAuth() {
+            const savedUser = localStorage.getItem('cultureflow_user');
+            if (!savedUser) {
+                // 演示模式下跳过登录检查
+                console.log('未登录，以演示模式运行');
+                return true;
+            }
+
+            currentUser = JSON.parse(savedUser);
+            document.getElementById('admin-info').textContent = currentUser.nickname || currentUser.email || '管理员';
+            return true;
+        }
+
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('stat-users').textContent = data.data.users || 0;
+                    document.getElementById('stat-posts').textContent = data.data.posts || 0;
+                    document.getElementById('stat-comments').textContent = data.data.comments || 0;
+                    document.getElementById('stat-active').textContent = data.data.active_today || 0;
+                }
+            } catch (error) {
+                console.error('加载统计数据失败:', error);
+                // 使用模拟数据
+                document.getElementById('stat-users').textContent = '12';
+                document.getElementById('stat-posts').textContent = '48';
+                document.getElementById('stat-comments').textContent = '156';
+                document.getElementById('stat-active').textContent = '3';
+            }
+        }
+
+        // 加载知识图谱统计
+        async function loadKgStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/knowledge-graph/stats`);
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('kg-cities').textContent = data.data.total_cities || 0;
+                    document.getElementById('kg-artists').textContent = data.data.total_artists || 0;
+                    document.getElementById('kg-events').textContent = data.data.total_events || 0;
+                    document.getElementById('kg-genres').textContent = data.data.total_genres || 0;
+                    document.getElementById('kg-edges').textContent = data.data.total_edges || 0;
+                }
+            } catch (error) {
+                console.error('加载知识图谱统计失败:', error);
+                // 使用模拟数据
+                document.getElementById('kg-cities').textContent = '24';
+                document.getElementById('kg-artists').textContent = '69';
+                document.getElementById('kg-events').textContent = '47';
+                document.getElementById('kg-genres').textContent = '6';
+                document.getElementById('kg-edges').textContent = '188';
+            }
+        }
+
+        // 加载用户列表
+        async function loadUsers() {
+            try {
+                const tbody = document.getElementById('users-table');
+                tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-white/40">加载中...</td></tr>';
+
+                const response = await fetch(`${API_BASE}/api/admin/users`, {
+                    headers: currentUser ? {
+                        'Authorization': `Bearer ${currentUser.token}`
+                    } : {}
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.data) {
+                        tbody.innerHTML = data.data.map(user => `
+                            <tr class="table-row border-b border-[#2a2a2a]">
+                                <td class="px-4 py-3 text-sm">${user.id}</td>
+                                <td class="px-4 py-3 text-sm">${user.email}</td>
+                                <td class="px-4 py-3 text-sm">${user.nickname || '-'}</td>
+                                <td class="px-4 py-3 text-sm">${new Date(user.created_at).toLocaleDateString('zh-CN')}</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <button onclick="viewUser(${user.id})" class="text-[#FFE600] hover:underline mr-2">查看</button>
+                                    <button onclick="deleteUser(${user.id})" class="text-red-400 hover:underline">删除</button>
+                                </td>
+                            </tr>
+                        `).join('');
+                        return;
+                    }
+                }
+
+                // 演示数据
+                tbody.innerHTML = `
+                    <tr class="table-row border-b border-[#2a2a2a]">
+                        <td class="px-4 py-3 text-sm">1</td>
+                        <td class="px-4 py-3 text-sm">demo@example.com</td>
+                        <td class="px-4 py-3 text-sm">演示用户</td>
+                        <td class="px-4 py-3 text-sm">2026-05-01</td>
+                        <td class="px-4 py-3 text-sm">
+                            <button onclick="viewUser(1)" class="text-[#FFE600] hover:underline mr-2">查看</button>
+                            <button onclick="deleteUser(1)" class="text-red-400 hover:underline">删除</button>
+                        </td>
+                    </tr>
+                    <tr class="table-row border-b border-[#2a2a2a]">
+                        <td class="px-4 py-3 text-sm">2</td>
+                        <td class="px-4 py-3 text-sm">test@example.com</td>
+                        <td class="px-4 py-3 text-sm">测试用户</td>
+                        <td class="px-4 py-3 text-sm">2026-05-03</td>
+                        <td class="px-4 py-3 text-sm">
+                            <button onclick="viewUser(2)" class="text-[#FFE600] hover:underline mr-2">查看</button>
+                            <button onclick="deleteUser(2)" class="text-red-400 hover:underline">删除</button>
+                        </td>
+                    </tr>
+                `;
+            } catch (error) {
+                console.error('加载用户列表失败:', error);
+            }
+        }
+
+        // 加载帖子列表
+        async function loadPosts() {
+            try {
+                const tbody = document.getElementById('posts-table');
+                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-white/40">加载中...</td></tr>';
+
+                const response = await fetch(`${API_BASE}/api/posts?limit=20`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.data) {
+                        tbody.innerHTML = data.data.map(post => `
+                            <tr class="table-row border-b border-[#2a2a2a]">
+                                <td class="px-4 py-3 text-sm">${post.id}</td>
+                                <td class="px-4 py-3 text-sm truncate max-w-xs">${post.title}</td>
+                                <td class="px-4 py-3 text-sm"><span class="badge badge-info">${post.category || 'general'}</span></td>
+                                <td class="px-4 py-3 text-sm">${post.views || 0}</td>
+                                <td class="px-4 py-3 text-sm">${new Date(post.created_at).toLocaleDateString('zh-CN')}</td>
+                                <td class="px-4 py-3 text-sm">
+                                    <button onclick="deletePost(${post.id})" class="text-red-400 hover:underline">删除</button>
+                                </td>
+                            </tr>
+                        `).join('');
+                        return;
+                    }
+                }
+
+                // 演示数据
+                tbody.innerHTML = `
+                    <tr class="table-row border-b border-[#2a2a2a]">
+                        <td class="px-4 py-3 text-sm">1</td>
+                        <td class="px-4 py-3 text-sm truncate max-w-xs">纽约滑板公园推荐</td>
+                        <td class="px-4 py-3 text-sm"><span class="badge badge-info">skateboard</span></td>
+                        <td class="px-4 py-3 text-sm">256</td>
+                        <td class="px-4 py-3 text-sm">2026-05-06</td>
+                        <td class="px-4 py-3 text-sm">
+                            <button onclick="deletePost(1)" class="text-red-400 hover:underline">删除</button>
+                        </td>
+                    </tr>
+                    <tr class="table-row border-b border-[#2a2a2a]">
+                        <td class="px-4 py-3 text-sm">2</td>
+                        <td class="px-4 py-3 text-sm truncate max-w-xs">嘻哈文化入门指南</td>
+                        <td class="px-4 py-3 text-sm"><span class="badge badge-success">hiphop</span></td>
+                        <td class="px-4 py-3 text-sm">189</td>
+                        <td class="px-4 py-3 text-sm">2026-05-05</td>
+                        <td class="px-4 py-3 text-sm">
+                            <button onclick="deletePost(2)" class="text-red-400 hover:underline">删除</button>
+                        </td>
+                    </tr>
+                `;
+            } catch (error) {
+                console.error('加载帖子列表失败:', error);
+            }
+        }
+
+        // 加载最新帖子
+        async function loadRecentPosts() {
+            const container = document.getElementById('recent-posts');
+            try {
+                const response = await fetch(`${API_BASE}/api/posts?limit=5`);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.data) {
+                        container.innerHTML = data.data.slice(0, 5).map(post => `
+                            <div class="flex items-center justify-between p-3 bg-[#252525] rounded">
+                                <div class="flex-1">
+                                    <div class="font-medium">${post.title}</div>
+                                    <div class="text-white/40 text-sm">${post.author || '匿名'} · ${new Date(post.created_at).toLocaleDateString('zh-CN')}</div>
+                                </div>
+                                <div class="text-[#FFE600]">${post.views || 0} 浏览</div>
+                            </div>
+                        `).join('');
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error('加载最新帖子失败:', error);
+            }
+
+            // 演示数据
+            container.innerHTML = `
+                <div class="flex items-center justify-between p-3 bg-[#252525] rounded">
+                    <div class="flex-1">
+                        <div class="font-medium">上海滑板场地推荐</div>
+                        <div class="text-white/40 text-sm">用户1 · 2026-05-07</div>
+                    </div>
+                    <div class="text-[#FFE600]">128 浏览</div>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-[#252525] rounded">
+                    <div class="flex-1">
+                        <div class="font-medium">涂鸦艺术欣赏</div>
+                        <div class="text-white/40 text-sm">用户2 · 2026-05-06</div>
+                    </div>
+                    <div class="text-[#FFE600]">96 浏览</div>
+                </div>
+            `;
+        }
+
+        // ==================== 用户详情 ====================
+        async function viewUser(userId) {
+            const modal = document.getElementById('user-modal');
+            const content = document.getElementById('modal-user-content');
+            const nameEl = document.getElementById('modal-user-name');
+            modal.classList.remove('hidden');
+            content.innerHTML = '<div class="text-white/40 text-center py-8">加载中...</div>';
+
+            try {
+                const resp = await fetch(`${API_BASE}/api/admin/users/${userId}`, {
+                    headers: currentUser ? { 'Authorization': `Bearer ${currentUser.token}` } : {}
+                });
+                const result = await resp.json();
+                if (!result.success || !result.data) throw new Error('获取失败');
+
+                const u = result.data;
+                nameEl.textContent = u.nickname || u.email;
+                const prefs = u.preferences ? JSON.parse(u.preferences.replace(/'/g,'"') || '[]') : [];
+                const prefHtml = prefs.length ? prefs.map(p => `<span class="badge badge-info mr-1">${p}</span>`).join('') : '<span class="text-white/40">未设置</span>';
+
+                content.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-[#252525] p-4 rounded">
+                            <div class="text-white/40 text-sm">邮箱</div>
+                            <div class="font-medium">${u.email}</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded">
+                            <div class="text-white/40 text-sm">注册时间</div>
+                            <div class="font-medium">${new Date(u.created_at).toLocaleString('zh-CN')}</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded">
+                            <div class="text-white/40 text-sm">文化偏好</div>
+                            <div>${prefHtml}</div>
+                        </div>
+                        <div class="bg-[#252525] p-4 rounded">
+                            <div class="text-white/40 text-sm">运营数据</div>
+                            <div class="flex gap-4 mt-1">
+                                <span><span class="text-[#FFE600] font-bold">${u.post_count}</span> 帖子</span>
+                                <span><span class="text-[#FFE600] font-bold">${u.comment_count}</span> 评论</span>
+                                <span><span class="text-[#FFE600] font-bold">${u.favorite_count}</span> 收藏</span>
+                            </div>
+                        </div>
+                    </div>
+                    ${u.recent_posts && u.recent_posts.length ? `
+                    <div class="bg-[#252525] p-4 rounded">
+                        <div class="text-white/40 text-sm mb-2">最近帖子</div>
+                        ${u.recent_posts.map(p => `<div class="flex justify-between py-1 border-b border-[#2a2a2a]/50 last:border-0">
+                            <span>${p.title}</span>
+                            <span class="text-white/40 text-xs">${new Date(p.created_at).toLocaleDateString('zh-CN')}</span>
+                        </div>`).join('')}
+                    </div>` : ''}
+                    ${u.behaviors && u.behaviors.length ? `
+                    <div class="bg-[#252525] p-4 rounded">
+                        <div class="text-white/40 text-sm mb-2">最近行为</div>
+                        ${u.behaviors.map(b => `<div class="flex justify-between py-1 border-b border-[#2a2a2a]/50 last:border-0">
+                            <span>${b.action} → ${b.target}</span>
+                            <span class="text-white/40 text-xs">${b.time || ''}</span>
+                        </div>`).join('')}
+                    </div>` : ''}
+                `;
+            } catch(e) {
+                content.innerHTML = `<div class="text-red-400 text-center py-8">加载失败: ${e.message}</div>`;
+            }
+        }
+
+        function closeUserModal() {
+            document.getElementById('user-modal').classList.add('hidden');
+        }
+
+        // ==================== 删除帖子 ====================
+        async function deletePost(postId) {
+            if (!confirm(`确定要删除帖子 #${postId} 吗？此操作不可撤销。`)) return;
+            try {
+                const resp = await fetch(`${API_BASE}/api/admin/posts/${postId}`, {
+                    method: 'DELETE',
+                    headers: currentUser ? { 'Authorization': `Bearer ${currentUser.token}` } : {}
+                });
+                const result = await resp.json();
+                if (result.success) {
+                    alert(`帖子「${result.data.title}」已删除`);
+                    loadPosts();
+                    loadRecentPosts();
+                } else {
+                    alert('删除失败: ' + (result.error || '未知错误'));
+                }
+            } catch(e) {
+                alert('删除失败: ' + e.message);
+            }
+        }
+
+        // ==================== 删除用户 ====================
+        async function deleteUser(userId) {
+            if (!confirm(`确定要删除用户 #${userId} 吗？其帖子/评论/收藏将一并删除，不可撤销。`)) return;
+            try {
+                const resp = await fetch(`${API_BASE}/api/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: currentUser ? { 'Authorization': `Bearer ${currentUser.token}` } : {}
+                });
+                const result = await resp.json();
+                if (result.success) {
+                    alert(`用户 ${result.data.email} 已删除`);
+                    loadUsers();
+                    loadStats();
+                } else {
+                    alert('删除失败: ' + (result.error || '未知错误'));
+                }
+            } catch(e) {
+                alert('删除失败: ' + e.message);
+            }
+        }
+
+        // 切换section
+        function showSection(sectionName) {
+            // 隐藏所有section
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            // 显示目标section
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+
+            // 更新导航高亮
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+
+            // 加载对应数据
+            if (sectionName === 'users') {
+                loadUsers();
+            } else if (sectionName === 'posts') {
+                loadPosts();
+            } else if (sectionName === 'dashboard') {
+                loadKgStats();
+            }
+        }
+
+        // 测试NLP
+        async function testNLP() {
+            const text = document.getElementById('nlp-test-text').value;
+            const resultDiv = document.getElementById('nlp-result');
+
+            if (!text) {
+                alert('请输入要分析的文本');
+                return;
+            }
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = '<div class="text-white/40">分析中...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/ai/nlp/analyze`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const result = data.data;
+                    resultDiv.innerHTML = `
+                        <div class="space-y-2">
+                            <div><span class="text-[#FFE600]">文化类型:</span> ${result.primary_culture}</div>
+                            <div><span class="text-[#FFE600]">置信度:</span> ${result.confidence}%</div>
+                            <div><span class="text-[#FFE600]">情感:</span> ${result.sentiment.sentiment}</div>
+                            <div><span class="text-[#FFE600]">关键词:</span> ${result.keywords.slice(0, 5).map(k => k.word).join(', ')}</div>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="text-red-400">分析失败: ${data.error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="text-red-400">请求失败: ${error.message}</div>`;
+            }
+        }
+
+        // 导出知识图谱
+        async function exportKnowledgeGraph() {
+            try {
+                const response = await fetch(`${API_BASE}/api/knowledge-graph/export`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const blob = new Blob([JSON.stringify(data.data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'knowledge_graph.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }
+            } catch (error) {
+                console.error('导出失败:', error);
+                alert('导出失败');
+            }
+        }
+
+        // 运行爬虫
+        async function runCrawler() {
+            const btn = document.getElementById('crawler-btn');
+            const log = document.getElementById('crawler-log');
+
+            btn.disabled = true;
+            btn.textContent = '爬取中...';
+            log.innerHTML = '<div class="text-[#FFE600]">开始爬取数据...</div>';
+
+            // 模拟爬取过程
+            const steps = [
+                '正在连接数据源...',
+                '爬取赛事信息...',
+                '爬取场地数据...',
+                '爬取艺术家信息...',
+                '保存数据...',
+                '完成!'
+            ];
+
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(r => setTimeout(r, 800));
+                log.innerHTML += `<div class="text-green-400">✓ ${steps[i]}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+
+            // 更新统计
+            document.querySelector('#crawled-data-preview > div:nth-child(1) .text-2xl').textContent = '8';
+            document.querySelector('#crawled-data-preview > div:nth-child(2) .text-2xl').textContent = '5';
+            document.querySelector('#crawled-data-preview > div:nth-child(3) .text-2xl').textContent = '4';
+            document.querySelector('#crawled-data-preview > div:nth-child(4) .text-2xl').textContent = '4';
+
+            btn.disabled = false;
+            btn.textContent = '开始爬取';
+        }
+
+        // 导入数据
+        function importData() {
+            alert('导入功能演示：实际项目中可实现从文件或API导入数据');
+        }
+
+        // 导出数据
+        function exportData() {
+            alert('导出功能演示：实际项目中可实现数据导出');
+        }
+
+        // 退出登录
+        function logout() {
+            localStorage.removeItem('cultureflow_user');
+            window.location.href = 'auth.html';
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadStats();
+            loadKgStats();
+            loadRecentPosts();
+        });
+    </script>
+</body>
+</html>

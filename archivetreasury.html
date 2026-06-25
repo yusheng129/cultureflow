@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>文化宝库 | CULTURE VAULT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#ffffff",
+                        "surface-tint": "#dec800",
+                        "primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-fixed": "#fde400",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "outline-variant": "#4b4732",
+                        "on-primary": "#373100",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary": "#d6baff",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed": "#410001",
+                        "surface": "#131313",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#690003",
+                        "on-secondary": "#42008a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#5f00c0",
+                        "surface-container-highest": "#353534",
+                        "error": "#ffb4ab",
+                        "outline": "#979177",
+                        "on-primary-container": "#716500",
+                        "secondary-fixed-dim": "#d6baff",
+                        "on-tertiary-fixed-variant": "#930006",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed": "#270057",
+                        "on-primary-fixed": "#201c00",
+                        "tertiary-container": "#ffdad5",
+                        "primary-fixed-dim": "#dec800",
+                        "on-secondary-container": "#d2b5ff",
+                        "primary-container": "#fde400",
+                        "on-error": "#690005",
+                        "inverse-primary": "#6a5f00",
+                        "secondary-fixed": "#ecdcff",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#6b00d7",
+                        "on-background": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "background": "#131313",
+                        "on-surface-variant": "#cdc7ab",
+                        "on-primary-fixed-variant": "#504700",
+                        "surface-dim": "#131313",
+                        "on-tertiary-container": "#c2241d",
+                        "on-surface": "#e5e2e1",
+                        "on-error-container": "#ffdad6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #131313; font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .shelf-edge { background: #3d2f1e; height: 4px; width: 100%; position: absolute; bottom: -4px; left: 0; }
+        ::-webkit-scrollbar { display: none; }
+        .custom-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface select-none">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#131313] border-b-4 border-[#fde400]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#fde400]" data-icon="menu">menu</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-[-0.05em] uppercase text-2xl font-black text-[#fde400] tracking-tighter">CULTURE VAULT</h1>
+</div>
+<div class="flex items-center gap-4">
+<button onclick="window.location.href='index.html'" class="px-3 py-1 bg-[#fde400] text-black font-bold uppercase tracking-widest text-[11px] rounded-sm hover:bg-[#ddc100] transition-colors">返回主页</button>
+<span class="material-symbols-outlined text-[#fde400] cursor-pointer" onclick="goProfile()" data-icon="account_circle">account_circle</span>
+<span class="material-symbols-outlined text-[#fde400]" data-icon="search">search</span>
+</div>
+</header>
+<main class="pb-32 px-4 pt-6">
+<!-- Search Section -->
+ <div class="flex flex-wrap gap-2 mb-6" id="culture-filter">
+  <button class="filter-btn px-4 py-2 bg-primary-fixed text-black font-bold text-xs active" data-type="all">全部</button>
+  <button class="filter-btn px-4 py-2 bg-surface-container-high text-white/60 font-bold text-xs border border-outline hover:border-primary-fixed" data-type="hiphop">🎤 Hip-Hop</button>
+  <button class="filter-btn px-4 py-2 bg-surface-container-high text-white/60 font-bold text-xs border border-outline hover:border-primary-fixed" data-type="skate">🛹 滑板</button>
+  <button class="filter-btn px-4 py-2 bg-surface-container-high text-white/60 font-bold text-xs border border-outline hover:border-primary-fixed" data-type="graffiti">🎨 涂鸦</button>
+</div>
+<section class="mb-8">
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none border-b-2 border-primary-fixed p-4 font-label text-sm tracking-widest text-on-surface focus:ring-0 placeholder-on-surface-variant/50" id="search-input" placeholder="SEARCH THE ARCHIVE..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary-fixed" data-icon="manage_search">manage_search</span>
+</div>
+</section>
+<!-- Category Nav -->
+<nav class="flex overflow-x-auto gap-2 mb-10 pb-2 no-scrollbar">
+<button class="bg-primary-fixed text-on-primary-fixed font-label px-6 py-2 text-xs font-bold whitespace-nowrap active:scale-95 transition-transform">全部</button>
+<button class="bg-surface-container-high text-on-surface font-label px-6 py-2 text-xs font-bold whitespace-nowrap hover:bg-secondary-container transition-colors">📀 音乐</button>
+<button class="bg-surface-container-high text-on-surface font-label px-6 py-2 text-xs font-bold whitespace-nowrap hover:bg-secondary-container transition-colors">📹 视频</button>
+<button class="bg-surface-container-high text-on-surface font-label px-6 py-2 text-xs font-bold whitespace-nowrap hover:bg-secondary-container transition-colors">🖼️ 图片</button>
+<button class="bg-surface-container-high text-on-surface font-label px-6 py-2 text-xs font-bold whitespace-nowrap hover:bg-secondary-container transition-colors">📄 文档</button>
+</nav>
+<!-- 音乐 Shelf - 动态渲染 -->
+<section class="mb-12 relative pb-2" id="shelf-music">
+  <div class="flex justify-between items-end mb-4 border-l-4 border-primary-fixed pl-3">
+    <h2 class="font-headline text-xl font-bold tracking-tight">📀 HIP-HOP 音乐</h2>
+    <span class="font-label text-[10px] text-primary-fixed-dim uppercase tracking-widest">View All</span>
+  </div>
+  <div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar" id="music-container">
+    <div class="text-white/40 text-xs p-4">加载中...</div>
+  </div>
+  <div class="shelf-edge shadow-[0_4px_10px_rgba(0,0,0,0.8)]"></div>
+</section>
+<!-- 视频库 Shelf - 动态渲染 -->
+<section class="mb-12 relative pb-2" id="shelf-video">
+  <div class="flex justify-between items-end mb-4 border-l-4 border-primary-fixed pl-3">
+    <h2 class="font-headline text-xl font-bold tracking-tight">📹 视频库</h2>
+  </div>
+  <div class="grid grid-cols-2 gap-4" id="video-container">
+    <div class="text-white/40 text-xs p-4">加载中...</div>
+  </div>
+  <div class="shelf-edge shadow-[0_4px_10px_rgba(0,0,0,0.8)]"></div>
+</section>
+<!-- 图集库 Shelf - 动态渲染 -->
+<section class="mb-12 relative pb-2" id="shelf-gallery">
+  <div class="flex justify-between items-end mb-4 border-l-4 border-primary-fixed pl-3">
+    <h2 class="font-headline text-xl font-bold tracking-tight">🖼️ 图集库</h2>
+  </div>
+  <div class="flex gap-3 overflow-x-auto no-scrollbar" id="gallery-container">
+    <div class="text-white/40 text-xs p-4">加载中...</div>
+  </div>
+  <div class="shelf-edge shadow-[0_4px_10px_rgba(0,0,0,0.8)]"></div>
+</section>
+<!-- Shelf: Documents -->
+<section class="mb-12 relative pb-2">
+<div class="flex justify-between items-end mb-4 border-l-4 border-primary-fixed pl-3">
+<h2 class="font-headline text-xl font-bold tracking-tight">📄 文献库</h2>
+</div>
+<div class="flex overflow-x-auto gap-6 pb-2 no-scrollbar">
+<!-- Magazine Style -->
+<div class="min-w-[150px] flex flex-col group cursor-pointer">
+<div class="h-52 w-36 bg-[#e5e2e1] relative shadow-lg group-hover:-translate-y-2 transition-transform border-l-8 border-black/20">
+<div class="p-4 h-full flex flex-col justify-between text-[#131313]">
+<div class="border-b-2 border-black pb-2">
+<span class="font-headline font-black text-2xl leading-none">ARCH</span>
+<span class="font-headline text-xs block -mt-1 uppercase">Digest</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body text-[8px] font-bold uppercase tracking-tighter">Issue #42</span>
+<span class="font-label text-[10px] font-black uppercase tracking-tight mt-1">Urbanism Now</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black text-white px-1 text-[8px] font-bold">PDF</div>
+</div>
+<h3 class="font-headline font-bold text-xs uppercase mt-3">ARCH DIGEST VOL 42</h3>
+<p class="font-body text-[10px] text-on-surface-variant uppercase">RESEARCH • 2023</p>
+</div>
+<div class="min-w-[150px] flex flex-col group cursor-pointer">
+<div class="h-52 w-36 bg-[#6b00d7] relative shadow-lg group-hover:-translate-y-2 transition-transform border-l-8 border-black/20">
+<div class="p-4 h-full flex flex-col justify-between text-white">
+<div class="border-b-2 border-white/50 pb-2">
+<span class="font-headline font-black text-2xl leading-none">BEAT</span>
+<span class="font-headline text-xs block -mt-1 uppercase">Journal</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body text-[8px] font-bold uppercase tracking-tighter">Volume I</span>
+<span class="font-label text-[10px] font-black uppercase tracking-tight mt-1">Techno Theory</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-white text-black px-1 text-[8px] font-bold">DOCX</div>
+</div>
+<h3 class="font-headline font-bold text-xs uppercase mt-3">BEAT JOURNAL VOL I</h3>
+<p class="font-body text-[10px] text-on-surface-variant uppercase">THESIS • 2021</p>
+</div>
+</div>
+<div class="shelf-edge shadow-[0_4px_10px_rgba(0,0,0,0.8)]"></div>
+</section>
+</main>
+
+<!-- Detail Modal (Hidden by default, used for interaction demonstration) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/90 pointer-events-none opacity-0 group-[.modal-open]:opacity-100 group-[.modal-open]:pointer-events-auto transition-opacity">
+<div class="bg-surface-container-low w-full max-w-sm border-t-8 border-primary-fixed p-6 shadow-2xl relative">
+<button class="absolute -top-12 right-0 text-white flex items-center gap-2">
+<span class="font-label text-xs uppercase">Close Archive</span>
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="flex gap-4 mb-6">
+<div class="w-32 h-32 bg-surface-container-highest shadow-xl">
+<img class="w-full h-full object-cover grayscale" data-alt="Close up of a classic hip-hop album cover" src="https://picsum.photos/seed/archive13/800/400"/>
+</div>
+<div class="flex flex-col justify-end">
+<h2 class="font-headline font-black text-2xl leading-none uppercase tracking-tighter">The Blueprint</h2>
+<p class="font-body font-bold text-primary-fixed mt-1">JAY-Z</p>
+<p class="font-label text-[10px] text-on-surface-variant uppercase mt-1">2001 • HIP-HOP/RAP</p>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4 border-b border-surface-container-highest pb-2 group/track cursor-pointer">
+<span class="font-label text-[10px] text-on-surface-variant w-4">01</span>
+<span class="font-body text-xs font-bold uppercase flex-1 group-hover/track:text-primary-fixed">The Ruler's Back</span>
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</div>
+<div class="flex items-center gap-4 border-b border-surface-container-highest pb-2 group/track cursor-pointer bg-primary-fixed/10 -mx-2 px-2">
+<span class="font-label text-[10px] text-primary-fixed w-4">02</span>
+<span class="font-body text-xs font-bold uppercase flex-1 text-primary-fixed">Takeover</span>
+<span class="material-symbols-outlined text-sm text-primary-fixed" data-icon="pause">pause</span>
+</div>
+<div class="flex items-center gap-4 border-b border-surface-container-highest pb-2 group/track cursor-pointer">
+<span class="font-label text-[10px] text-on-surface-variant w-4">03</span>
+<span class="font-body text-xs font-bold uppercase flex-1 group-hover/track:text-primary-fixed">Izzo (H.O.V.A.)</span>
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</div>
+</div>
+<div class="bg-surface-container-highest p-4 -mx-6 -mb-6 flex items-center justify-between">
+<div class="flex gap-4">
+<span class="material-symbols-outlined" data-icon="skip_previous">skip_previous</span>
+<span class="material-symbols-outlined" data-icon="play_circle" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="material-symbols-outlined" data-icon="skip_next">skip_next</span>
+</div>
+<div class="flex-1 h-1 bg-surface-container px-4 mx-4 relative overflow-hidden">
+<div class="bg-primary-fixed h-full w-1/3"></div>
+</div>
+<span class="font-label text-[10px] uppercase">01:42</span>
+</div>
+</div>
+</div>
+<script>
+// ========== 配置 ==========
+const API_BASE = (window.location.protocol === 'file:') ? 'http://localhost:5000' : '';
+
+// ==================== 行为记录工具 ====================
+function recordBehavior(actionType, targetId, targetType) {
+    const userStr = localStorage.getItem('cultureflow_user');
+    if (!userStr) return;
+    try {
+        const user = JSON.parse(userStr);
+        if (!user.user_id) return;
+        fetch(API_BASE + '/api/behaviors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.user_id,
+                action_type: actionType,
+                target_id: String(targetId),
+                target_type: targetType
+            })
+        }).catch(() => {});
+    } catch(e) {}
+}
+
+function goProfile() {
+    const token = localStorage.getItem('cultureflow_token');
+    if (token) {
+        window.location.href = 'profile.html';
+    } else {
+        window.location.href = 'auth.html?redirect=archivetreasury.html';
+    }
+}
+
+let allItems = [];
+let currentCulture = 'all';   // hiphop/skate/graffiti/fashion/breaking/street
+let currentCategory = 'all';  // music/video/gallery
+let searchQuery = '';
+
+const categoryMap = {
+  'all': { zh: '全部', btn: '全部' },
+  'music': { zh: '音乐', btn: '📀 音乐' },
+  'video': { zh: '视频', btn: '📹 视频' },
+  'gallery': { zh: '图集', btn: '🖼️ 图片' }
+};
+
+const cultureMap = {
+  'all': '全部',
+  'hiphop': '🎤 Hip-Hop',
+  'skate': '🛹 滑板',
+  'graffiti': '🎨 涂鸦',
+  'breaking': '💃 霹雳舞',
+  'fashion': '👔 时尚',
+  'street': '🏙️ 街头'
+};
+
+// ========== API 读取 ==========
+async function fetchArchive() {
+  const containerIds = ['music-container', 'video-container', 'gallery-container'];
+  containerIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="text-white/40 text-xs p-4">加载中...</div>';
+  });
+
+  try {
+    const resp = await fetch(API_BASE + '/api/archive/items?limit=50');
+    const result = await resp.json();
+    if (result && result.success && result.data) {
+      allItems = result.data;
+      renderAll();
+      return;
+    }
+  } catch(e) {
+    console.warn('Archive API 失败:', e);
+  }
+  // Fallback
+  allItems = getFallbackItems();
+  renderAll();
+}
+
+// ========== Fallback ==========
+function getFallbackItems() {
+  return [
+    { id: -1, title: 'The Blueprint', type: 'music', category: 'hiphop', author: 'Jay-Z', year: 2001, description: 'Classic hip-hop album', cover_url: 'https://picsum.photos/seed/fallback1/400/400', tags: ['经典'], views: 5000, likes: 200 },
+    { id: -2, title: 'Illmatic', type: 'music', category: 'hiphop', author: 'Nas', year: 1994, description: 'Greatest hip-hop album ever', cover_url: 'https://picsum.photos/seed/fallback2/400/400', tags: ['经典'], views: 8000, likes: 300 },
+    { id: -3, title: 'DAMN.', type: 'music', category: 'hiphop', author: 'Kendrick Lamar', year: 2017, description: 'Pulitzer winning album', cover_url: 'https://picsum.photos/seed/fallback3/400/400', tags: ['普利策'], views: 9000, likes: 400 },
+    { id: -4, title: 'STYLE WARS', type: 'video', category: 'graffiti', author: 'Tony Silver', year: 1983, description: 'Graffiti documentary', cover_url: 'https://picsum.photos/seed/fallback4/600/340', tags: ['纪录片'], views: 12000, likes: 500 },
+    { id: -5, title: '5 POINTZ', type: 'gallery', category: 'graffiti', author: 'NYC Artists', year: 2002, description: 'Graffiti Mecca photo collection', cover_url: 'https://picsum.photos/seed/fallback5/400/400', tags: ['涂鸦圣地'], views: 3000, likes: 150 },
+    { id: -6, title: 'BANKSY WORKS', type: 'gallery', category: 'graffiti', author: 'Banksy', year: 2005, description: 'Banksy street art collection', cover_url: 'https://picsum.photos/seed/fallback6/400/400', tags: ['Banksy'], views: 15000, likes: 600 },
+  ];
+}
+
+// ========== 渲染 ==========
+function renderAll() {
+  renderMusic();
+  renderVideo();
+  renderGallery();
+  applyFilters();
+}
+
+function _v(n) { return n ? n.toLocaleString() : '0'; }
+
+function renderMusic() {
+  const container = document.getElementById('music-container');
+  if (!container) return;
+  const items = allItems.filter(i => i.type === 'music');
+  if (!items.length) { container.innerHTML = '<div class="text-white/40 text-xs p-4">暂无音乐藏品</div>'; return; }
+  container.innerHTML = items.map(item => `
+    <div class="min-w-[100px] max-w-[120px] group cursor-pointer item-card"
+         data-type="${item.category || 'hiphop'}" data-category="music"
+         data-title="${item.title}" onclick="openDetail('music', '${item.id}')">
+      <div class="aspect-square bg-surface-container-highest relative mb-2 shadow-2xl overflow-hidden">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+             src="${item.cover_url}" alt="${item.title}"
+             onerror="this.src='https://picsum.photos/seed/err/400/400'" />
+        <div class="absolute inset-0 bg-secondary-container/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-2">
+          <div class="w-full bg-primary-fixed h-1 mb-2"><div class="bg-white h-full w-${(item.likes || 0) % 100}%"></div></div>
+          <span class="material-symbols-outlined text-white self-center" data-icon="play_circle" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+        </div>
+      </div>
+      <h3 class="font-headline font-bold text-xs uppercase truncate">${item.title.replace(/[《》]/g,'')}</h3>
+      <p class="font-body text-[10px] text-on-surface-variant uppercase">${item.author || 'Unknown'} • ${item.year || ''}</p>
+    </div>
+  `).join('');
+}
+
+function renderVideo() {
+  const container = document.getElementById('video-container');
+  if (!container) return;
+  const items = allItems.filter(i => i.type === 'video');
+  if (!items.length) { container.innerHTML = '<div class="text-white/40 text-xs p-4 col-span-2">暂无视频</div>'; return; }
+  container.innerHTML = items.map(item => `
+    <div class="group item-card" data-type="${item.category || 'hiphop'}" data-category="video" data-title="${item.title}">
+      <div class="aspect-[16/9] bg-surface-container-highest relative overflow-hidden mb-2">
+        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+             src="${item.cover_url}" alt="${item.title}"
+             onerror="this.src='https://picsum.photos/seed/err/600/340'" />
+        <div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] px-1 font-label">${item.year || '--'}</div>
+        <div class="absolute inset-0 bg-primary-fixed/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+          <span class="material-symbols-outlined text-black text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+        </div>
+      </div>
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-headline font-bold text-sm leading-tight uppercase">${item.title}</h3>
+          <p class="font-body text-[10px] text-on-surface-variant uppercase mt-1">${item.author || 'CULTURE VAULT'} • ${_v(item.views)} VIEWS</p>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="more_vert">more_vert</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderGallery() {
+  const container = document.getElementById('gallery-container');
+  if (!container) return;
+  const items = allItems.filter(i => i.type === 'gallery');
+  if (!items.length) { container.innerHTML = '<div class="text-white/40 text-xs p-4">暂无图集</div>'; return; }
+  container.innerHTML = items.map(item => {
+    const seed = item.title.charCodeAt(0) || 99;
+    return `
+    <div class="min-w-[150px] border-2 border-surface-container-highest p-1 bg-surface-container-low group cursor-pointer item-card"
+         data-type="${item.category || 'hiphop'}" data-category="gallery" data-title="${item.title}">
+      <div class="grid grid-cols-2 gap-1 mb-3">
+        <div class="aspect-square bg-surface-container-highest overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://picsum.photos/seed/ga${seed}1/400/400" onerror="this.src='https://picsum.photos/seed/err/400/400'"/>
+        </div>
+        <div class="aspect-square bg-surface-container-highest overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://picsum.photos/seed/ga${seed}2/400/400" onerror="this.src='https://picsum.photos/seed/err/400/400'"/>
+        </div>
+        <div class="aspect-square bg-surface-container-highest overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://picsum.photos/seed/ga${seed}3/400/400" onerror="this.src='https://picsum.photos/seed/err/400/400'"/>
+        </div>
+        <div class="aspect-square bg-surface-container-highest overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://picsum.photos/seed/ga${seed}4/400/400" onerror="this.src='https://picsum.photos/seed/err/400/400'"/>
+        </div>
+      </div>
+      <div class="px-2 pb-2">
+        <h3 class="font-headline font-bold text-xs uppercase">${item.title}</h3>
+        <p class="font-label text-[9px] text-primary-fixed uppercase mt-1">${_v(item.views)} VIEWS</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ========== 筛选逻辑 ==========
+function applyFilters() {
+  document.querySelectorAll('.item-card').forEach(card => {
+    const type = card.dataset.type || 'all';
+    const cat = card.dataset.category || 'all';
+    const title = (card.dataset.title || '').toLowerCase();
+
+    const matchCulture = currentCulture === 'all' || type === currentCulture;
+    const matchCategory = currentCategory === 'all' || cat === currentCategory;
+    const matchSearch = !searchQuery || title.includes(searchQuery.toLowerCase());
+
+    card.style.display = (matchCulture && matchCategory && matchSearch) ? '' : 'none';
+  });
+
+  // 控制整个 shelf 的显示
+  ['shelf-music', 'shelf-video', 'shelf-gallery'].forEach(shelfId => {
+    const shelf = document.getElementById(shelfId);
+    if (!shelf) return;
+    const sectionCat = shelfId.replace('shelf-', '');
+    const visible = currentCategory === 'all' || sectionCat === currentCategory;
+    shelf.style.display = visible ? '' : 'none';
+  });
+}
+
+// ========== 搜索 ==========
+document.getElementById('search-input').addEventListener('input', function(e) {
+  searchQuery = e.target.value;
+  applyFilters();
+});
+
+// ========== 文化类型筛选 ==========
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    currentCulture = this.dataset.type || 'all';
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('bg-primary-fixed', 'text-black');
+      b.classList.add('bg-surface-container-high', 'text-white/60');
+    });
+    this.classList.remove('bg-surface-container-high', 'text-white/60');
+    this.classList.add('bg-primary-fixed', 'text-black');
+    applyFilters();
+  });
+});
+
+// ========== 分类切换 ==========
+document.querySelectorAll('.category-btn').forEach(btn => {
+  if (!btn.dataset.category) {
+    btn.dataset.category = 'all';
+  }
+  btn.addEventListener('click', function() {
+    currentCategory = this.dataset.category || 'all';
+    document.querySelectorAll('.category-btn').forEach(b => {
+      b.classList.remove('bg-primary-fixed', 'text-on-primary-fixed');
+      b.classList.add('bg-surface-container-high', 'text-on-surface');
+    });
+    this.classList.remove('bg-surface-container-high', 'text-on-surface');
+    this.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+    applyFilters();
+  });
+});
+
+// ========== 弹窗 ==========
+function openDetail(type, id) {
+  const item = allItems.find(i => String(i.id) === String(id));
+  if (!item) return;
+  recordBehavior('view', id, 'archive_' + type);
+  const modal = document.getElementById('detail-modal');
+  modal.classList.remove('hidden');
+  // 简单的弹窗展示
+}
+
+function closeDetail() {
+  document.getElementById('detail-modal').classList.add('hidden');
+}
+
+// ========== 启动 ==========
+window.onload = fetchArchive;
+</script>
+</body></html>

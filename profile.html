@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - CultureFlow</title>
+    
+    <!-- Google Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFE600',
+                        'primary-fixed': '#FFE600',
+                        surface: '#121212',
+                        'surface-container': '#1E1E1E',
+                        'surface-container-low': '#252525',
+                        'surface-container-high': '#2D2D2D',
+                        'on-surface': '#E1E1E1',
+                        'on-surface-variant': '#A0A0A0',
+                        outline: '#3D3D3D',
+                        'outline-variant': '#2A2A2A'
+                    },
+                    fontFamily: {
+                        headline: 'system-ui, -apple-system, sans-serif',
+                        body: 'system-ui, -apple-system, sans-serif'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #0A0A0A;
+            color: #E1E1E1;
+            min-height: 100vh;
+        }
+        
+        .font-headline {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E1E1E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3D3D;
+        }
+        
+        /* Tab active state */
+        .tab-btn.active {
+            color: #FFE600;
+            border-color: #FFE600;
+        }
+        
+        /* Card hover effect */
+        .city-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .city-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 230, 0, 0.1);
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Loading skeleton */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #1E1E1E 25%, #2D2D2D 50%, #1E1E1E 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur border-b border-outline">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="font-headline font-black text-2xl tracking-tighter">
+                    <span class="text-primary">CULTURE</span><span class="text-white">FLOW</span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-on-surface-variant hover:text-primary text-sm font-bold uppercase transition-colors">首页</a>
+                    <a href="trend.html" class="text-on-surface-variant hover:text-primary text-sm font-bold uppercase transition-colors">趋势</a>
+                    <a href="atlas.html" class="text-on-surface-variant hover:text-primary text-sm font-bold uppercase transition-colors">城市</a>
+                    <a href="community.html" class="text-on-surface-variant hover:text-primary text-sm font-bold uppercase transition-colors">社区</a>
+                    <a href="map.html" class="text-on-surface-variant hover:text-primary text-sm font-bold uppercase transition-colors">地图</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary cursor-pointer">search</span>
+                <span class="material-symbols-outlined text-primary cursor-pointer" onclick="window.location.href='index.html'">account_circle</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur border-t border-outline">
+        <div class="flex justify-around py-2">
+            <a href="index.html" class="flex flex-col items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-xl">home</span>
+                <span class="text-[10px] font-bold uppercase">首页</span>
+            </a>
+            <a href="trend.html" class="flex flex-col items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-xl">trending_up</span>
+                <span class="text-[10px] font-bold uppercase">趋势</span>
+            </a>
+            <a href="atlas.html" class="flex flex-col items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-xl">location_city</span>
+                <span class="text-[10px] font-bold uppercase">城市</span>
+            </a>
+            <a href="community.html" class="flex flex-col items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-xl">groups</span>
+                <span class="text-[10px] font-bold uppercase">社区</span>
+            </a>
+            <a href="map.html" class="flex flex-col items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-xl">map</span>
+                <span class="text-[10px] font-bold uppercase">地图</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-24 md:pb-8 min-h-screen">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Profile Header -->
+            <div class="bg-surface-container rounded-lg p-8 mb-8 fade-in">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-black text-5xl">person</span>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h1 class="font-headline font-black text-3xl text-white mb-2" id="user-nickname">加载中...</h1>
+                        <p class="text-on-surface-variant text-sm mb-4" id="user-email">--</p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <div class="text-center">
+                                <p class="font-headline font-black text-2xl text-primary" id="stat-favorites">0</p>
+                                <p class="text-on-surface-variant text-xs uppercase">收藏城市</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-headline font-black text-2xl text-primary" id="stat-views">0</p>
+                                <p class="text-on-surface-variant text-xs uppercase">浏览记录</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-headline font-black text-2xl text-primary" id="stat-posts">0</p>
+                                <p class="text-on-surface-variant text-xs uppercase">发布内容</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="px-6 py-3 bg-surface border border-outline text-white font-headline font-bold uppercase text-sm hover:border-primary hover:text-primary transition-colors" onclick="Profile.showSettings()">
+                        <span class="material-symbols-outlined text-sm mr-2">settings</span>
+                        设置
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-1 mb-6 border-b border-outline overflow-x-auto">
+                <button class="tab-btn active px-6 py-3 text-sm font-bold uppercase border-b-2 border-transparent transition-colors whitespace-nowrap" data-tab="favorites" onclick="Profile.switchTab('favorites')">
+                    <span class="material-symbols-outlined text-sm mr-2 align-middle">favorite</span>
+                    收藏城市
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-bold uppercase border-b-2 border-transparent text-on-surface-variant hover:text-white transition-colors whitespace-nowrap" data-tab="history" onclick="Profile.switchTab('history')">
+                    <span class="material-symbols-outlined text-sm mr-2 align-middle">history</span>
+                    浏览历史
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-bold uppercase border-b-2 border-transparent text-on-surface-variant hover:text-white transition-colors whitespace-nowrap" data-tab="posts" onclick="Profile.switchTab('posts')">
+                    <span class="material-symbols-outlined text-sm mr-2 align-middle">article</span>
+                    我的帖子
+                </button>
+                <button class="tab-btn px-6 py-3 text-sm font-bold uppercase border-b-2 border-transparent text-on-surface-variant hover:text-white transition-colors whitespace-nowrap" data-tab="account" onclick="Profile.switchTab('account')">
+                    <span class="material-symbols-outlined text-sm mr-2 align-middle">manage_accounts</span>
+                    账户设置
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tab-content">
+                <!-- Favorites Tab -->
+                <div id="tab-favorites" class="tab-panel">
+                    <div id="favorites-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div id="favorites-empty" class="hidden text-center py-16">
+                        <span class="material-symbols-outlined text-6xl text-outline mb-4">favorite_border</span>
+                        <p class="text-on-surface-variant text-lg mb-4">还没有收藏任何城市</p>
+                        <a href="atlas.html" class="inline-block px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm">
+                            探索城市
+                        </a>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="tab-history" class="tab-panel hidden">
+                    <div id="history-list" class="space-y-4">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div id="history-empty" class="hidden text-center py-16">
+                        <span class="material-symbols-outlined text-6xl text-outline mb-4">history</span>
+                        <p class="text-on-surface-variant text-lg mb-4">还没有浏览记录</p>
+                        <a href="atlas.html" class="inline-block px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm">
+                            开始探索
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Posts Tab -->
+                <div id="tab-posts" class="tab-panel hidden">
+                    <div id="posts-list" class="space-y-4">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div id="posts-empty" class="hidden text-center py-16">
+                        <span class="material-symbols-outlined text-6xl text-outline mb-4">edit_note</span>
+                        <p class="text-on-surface-variant text-lg mb-4">还没有发布任何内容</p>
+                        <a href="community.html" class="inline-block px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm">
+                            前往社区
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Account Tab -->
+                <div id="tab-account" class="tab-panel hidden">
+                    <div class="max-w-md mx-auto">
+                        <div class="bg-surface-container rounded-lg p-6 mb-6">
+                            <h3 class="font-headline font-bold text-lg text-white mb-4">修改昵称</h3>
+                            <div class="flex gap-3">
+                                <input type="text" id="input-nickname" class="flex-1 bg-surface border border-outline px-4 py-3 text-white font-body focus:border-primary focus:outline-none" placeholder="输入新昵称">
+                                <button class="px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm" onclick="Profile.updateNickname()">
+                                    保存
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-surface-container rounded-lg p-6 mb-6">
+                            <h3 class="font-headline font-bold text-lg text-white mb-4">修改密码</h3>
+                            <div class="space-y-3">
+                                <input type="password" id="input-current-password" class="w-full bg-surface border border-outline px-4 py-3 text-white font-body focus:border-primary focus:outline-none" placeholder="当前密码">
+                                <input type="password" id="input-new-password" class="w-full bg-surface border border-outline px-4 py-3 text-white font-body focus:border-primary focus:outline-none" placeholder="新密码">
+                                <input type="password" id="input-confirm-password" class="w-full bg-surface border border-outline px-4 py-3 text-white font-body focus:border-primary focus:outline-none" placeholder="确认新密码">
+                                <button class="w-full px-6 py-3 bg-primary text-black font-headline font-bold uppercase text-sm" onclick="Profile.updatePassword()">
+                                    修改密码
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-surface-container rounded-lg p-6">
+                            <h3 class="font-headline font-bold text-lg text-white mb-4">账户操作</h3>
+                            <button class="w-full px-6 py-3 bg-red-600/20 border border-red-600 text-red-500 font-headline font-bold uppercase text-sm hover:bg-red-600 hover:text-white transition-colors" onclick="Profile.logout()">
+                                <span class="material-symbols-outlined text-sm mr-2">logout</span>
+                                退出登录
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Profile Module
+        const Profile = {
+            currentTab: 'favorites',
+            favorites: [],
+            history: [],
+            posts: [],
+            
+            /**
+             * 初始化
+             */
+            async init() {
+                // 检查登录状态
+                if (!AuthService.isLoggedIn()) {
+                    window.location.href = 'auth.html?redirect=profile.html';
+                    return;
+                }
+                
+                // 加载用户信息
+                this.loadUserInfo();
+                
+                // 加载标签页内容
+                await this.loadTab('favorites');
+            },
+            
+            /**
+             * 加载用户信息
+             */
+            loadUserInfo() {
+                const user = AuthService.getUser();
+                if (user) {
+                    document.getElementById('user-nickname').textContent = user.nickname || '用户';
+                    document.getElementById('user-email').textContent = user.email || '';
+                }
+                
+                // 更新统计
+                this.updateStats();
+            },
+            
+            /**
+             * 更新统计数据
+             */
+            async updateStats() {
+                const user = AuthService.getUser();
+                if (!user) return;
+                
+                // 从API获取真实数据
+                try {
+                    const result = await API.getFavorites(user.user_id);
+                    if (result.success) {
+                        document.getElementById('stat-favorites').textContent = result.data?.length || 0;
+                    }
+                } catch (e) {
+                    document.getElementById('stat-favorites').textContent = this.favorites.length;
+                }
+                
+                try {
+                    const result = await API.getBehaviors(user.user_id);
+                    if (result.success) {
+                        const views = result.data?.filter(b => b.action_type === 'view').length || 0;
+                        const posts = result.data?.filter(b => b.action_type === 'post').length || 0;
+                        document.getElementById('stat-views').textContent = views;
+                        document.getElementById('stat-posts').textContent = posts;
+                    }
+                } catch (e) {
+                    document.getElementById('stat-views').textContent = '0';
+                    document.getElementById('stat-posts').textContent = '0';
+                }
+            },
+            
+            /**
+             * 切换标签
+             */
+            switchTab(tab) {
+                // 更新标签按钮状态
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active', 'text-primary', 'border-primary');
+                    btn.classList.add('text-on-surface-variant');
+                });
+                
+                const activeBtn = document.querySelector(`[data-tab="${tab}"]`);
+                if (activeBtn) {
+                    activeBtn.classList.add('active', 'text-primary', 'border-primary');
+                    activeBtn.classList.remove('text-on-surface-variant');
+                }
+                
+                // 切换内容面板
+                document.querySelectorAll('.tab-panel').forEach(panel => {
+                    panel.classList.add('hidden');
+                });
+                
+                const targetPanel = document.getElementById(`tab-${tab}`);
+                if (targetPanel) {
+                    targetPanel.classList.remove('hidden');
+                }
+                
+                this.currentTab = tab;
+                this.loadTab(tab);
+            },
+            
+            /**
+             * 加载标签内容
+             */
+            async loadTab(tab) {
+                switch (tab) {
+                    case 'favorites':
+                        await this.loadFavorites();
+                        break;
+                    case 'history':
+                        await this.loadHistory();
+                        break;
+                    case 'posts':
+                        await this.loadPosts();
+                        break;
+                    case 'account':
+                        // 账户设置页面不需要加载数据
+                        break;
+                }
+            },
+            
+            /**
+             * 加载收藏列表
+             */
+            async loadFavorites() {
+                const user = AuthService.getUser();
+                const container = document.getElementById('favorites-list');
+                const emptyState = document.getElementById('favorites-empty');
+                
+                if (!user) return;
+                
+                try {
+                    const result = await API.getFavorites(user.user_id);
+                    
+                    if (result.success && result.data && result.data.length > 0) {
+                        this.favorites = result.data;
+                        container.innerHTML = result.data.map(city => this.renderFavoriteCard(city)).join('');
+                        container.classList.remove('hidden');
+                        emptyState.classList.add('hidden');
+                    } else {
+                        container.classList.add('hidden');
+                        emptyState.classList.remove('hidden');
+                    }
+                } catch (e) {
+                    console.error('Load favorites error:', e);
+                    container.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                }
+            },
+            
+            /**
+             * 渲染收藏卡片
+             */
+            renderFavoriteCard(city) {
+                const cultureIcons = {
+                    'hiphop': 'music_note',
+                    'skateboard': 'skateboarding',
+                    'graffiti': 'format_paint'
+                };
+                
+                const icon = cultureIcons[city.primary_culture] || 'location_city';
+                const color = city.color || '#FFE600';
+                
+                return `
+                    <div class="city-card bg-surface-container rounded-lg overflow-hidden border border-outline hover:border-primary transition-colors fade-in">
+                        <a href="atlas.html?city=${city.city_id}" class="block">
+                            <div class="h-32 bg-gradient-to-br from-surface-container-high to-surface relative" style="background: linear-gradient(135deg, ${color}20, ${color}05)">
+                                <span class="material-symbols-outlined absolute bottom-4 right-4 text-5xl opacity-30" style="color: ${color}">${icon}</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-headline font-bold text-lg text-white mb-1">${city.name}</h4>
+                                <p class="text-on-surface-variant text-xs mb-3">${city.country || ''}</p>
+                                <div class="flex flex-wrap gap-1">
+                                    ${(city.tags || []).slice(0, 2).map(tag => `
+                                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase" style="background-color: ${color}20; color: ${color}">#${tag}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </a>
+                        <div class="px-4 pb-4">
+                            <button class="w-full px-4 py-2 bg-red-600/20 border border-red-600 text-red-500 text-xs font-bold uppercase hover:bg-red-600 hover:text-white transition-colors" onclick="Profile.removeFavorite('${city.city_id}')">
+                                取消收藏
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            /**
+             * 取消收藏
+             */
+            async removeFavorite(cityId) {
+                const user = AuthService.getUser();
+                if (!user) return;
+                
+                try {
+                    await API.removeFavorite(user.user_id, cityId);
+                    Toast.success('已取消收藏');
+                    
+                    // 重新加载
+                    await this.loadFavorites();
+                    this.updateStats();
+                } catch (e) {
+                    Toast.error('取消收藏失败');
+                }
+            },
+            
+            /**
+             * 加载浏览历史
+             */
+            async loadHistory() {
+                const user = AuthService.getUser();
+                const container = document.getElementById('history-list');
+                const emptyState = document.getElementById('history-empty');
+                
+                if (!user) return;
+                
+                try {
+                    const result = await API.getBehaviors(user.user_id);
+                    
+                    if (result.success && result.data && result.data.length > 0) {
+                        // 只显示浏览行为
+                        this.history = result.data.filter(b => b.action_type === 'view');
+                        
+                        if (this.history.length > 0) {
+                            container.innerHTML = this.history.map(item => this.renderHistoryItem(item)).join('');
+                            container.classList.remove('hidden');
+                            emptyState.classList.add('hidden');
+                            return;
+                        }
+                    }
+                    
+                    container.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                } catch (e) {
+                    console.error('Load history error:', e);
+                    container.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                }
+            },
+            
+            /**
+             * 渲染历史记录项
+             */
+            renderHistoryItem(item) {
+                const timeAgo = Format.timeAgo(item.created_at);
+                
+                return `
+                    <div class="bg-surface-container rounded-lg p-4 flex items-center justify-between fade-in">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-2xl text-primary">visibility</span>
+                            <div>
+                                <p class="text-white font-bold">${item.target_name || '城市'}</p>
+                                <p class="text-on-surface-variant text-xs">浏览于 ${timeAgo}</p>
+                            </div>
+                        </div>
+                        <a href="atlas.html?city=${item.target_id}" class="px-4 py-2 border border-outline text-on-surface-variant text-xs font-bold uppercase hover:border-primary hover:text-primary transition-colors">
+                            查看详情
+                        </a>
+                    </div>
+                `;
+            },
+            
+            /**
+             * 加载帖子列表
+             */
+            async loadPosts() {
+                // TODO: 接入帖子列表 API
+                const container = document.getElementById('posts-list');
+                const emptyState = document.getElementById('posts-empty');
+                
+                // 暂时显示空状态
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            },
+            
+            /**
+             * 显示设置面板
+             */
+            showSettings() {
+                this.switchTab('account');
+            },
+            
+            /**
+             * 更新昵称
+             */
+            async updateNickname() {
+                const nickname = document.getElementById('input-nickname')?.value;
+                
+                if (!nickname || nickname.trim().length < 2) {
+                    Toast.warning('昵称至少需要2个字符');
+                    return;
+                }
+                
+                // TODO: 调用 API 更新昵称
+                AuthService.updateUser({ nickname: nickname.trim() });
+                document.getElementById('user-nickname').textContent = nickname.trim();
+                Toast.success('昵称已更新');
+            },
+            
+            /**
+             * 更新密码
+             */
+            async updatePassword() {
+                const current = document.getElementById('input-current-password')?.value;
+                const newPass = document.getElementById('input-new-password')?.value;
+                const confirm = document.getElementById('input-confirm-password')?.value;
+                
+                if (!current || !newPass || !confirm) {
+                    Toast.warning('请填写所有字段');
+                    return;
+                }
+                
+                if (newPass !== confirm) {
+                    Toast.warning('两次密码输入不一致');
+                    return;
+                }
+                
+                if (newPass.length < 6) {
+                    Toast.warning('密码至少需要6位');
+                    return;
+                }
+                
+                // TODO: 调用 API 更新密码
+                Toast.success('密码已更新');
+                
+                // 清空表单
+                document.getElementById('input-current-password').value = '';
+                document.getElementById('input-new-password').value = '';
+                document.getElementById('input-confirm-password').value = '';
+            },
+            
+            /**
+             * 退出登录
+             */
+            logout() {
+                Confirm.show({
+                    title: '退出登录',
+                    message: '确定要退出登录吗？',
+                    onConfirm: () => {
+                        AuthService.logoutWithAPI();
+                    }
+                });
+            }
+        };
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            Profile.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CITY RADAR | CULTUREFLOW</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Be+Vietnam+Pro:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #131313; }
+    ::-webkit-scrollbar-thumb { background: #fde400; }
+</style>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "error":"#ffb4ab","surface":"#131313","surface-container-low":"#1c1b1b",
+                "secondary":"#d6baff","outline-variant":"#4b4732","outline":"#979177",
+                "on-primary":"#373100","primary-fixed-dim":"#dec800","on-surface-variant":"#cdc7ab",
+                "surface-container":"#201f1f","on-background":"#e5e2e1","surface-tint":"#dec800",
+                "surface-variant":"#353534","surface-container-lowest":"#0e0e0e",
+                "secondary-container":"#6b00d7","primary":"#ffffff","surface-container-high":"#2a2a2a",
+                "surface-container-highest":"#353534","background":"#131313","primary-container":"#fde400",
+                "on-primary-container":"#716500","on-surface":"#e5e2e1","primary-fixed":"#fde400",
+                "on-primary-fixed":"#201c00","surface-bright":"#3a3939"
+            },
+            fontFamily: { "headline": ["Space Grotesk"], "body": ["Be Vietnam Pro"], "label": ["Space Grotesk"] },
+        },
+    },
+}
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-[#131313] fixed top-0 z-50 border-b-4 border-[#fde400]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#fde400] cursor-pointer" onclick="window.location.href='index.html'">arrow_back</span>
+<h1 class="text-lg font-black italic text-[#fde400] tracking-tighter font-['Space_Grotesk'] uppercase">CITY RADAR</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-[10px] font-headline font-bold text-outline uppercase" id="active-count">选择城市进行对比</span>
+</div>
+</header>
+
+<!-- Main Layout -->
+<main class="pt-24 pb-20 px-6 min-h-screen">
+
+<!-- Hero -->
+<div class="mb-8">
+<h1 class="text-5xl md:text-7xl font-headline font-black italic tracking-tighter text-white uppercase leading-none">城市雷达</h1>
+<h2 class="text-xl font-headline font-bold text-primary-fixed tracking-[0.3em] mt-2 uppercase">CITY CULTURE RADAR</h2>
+<p class="text-outline text-sm font-body mt-3 max-w-2xl">从嘻哈、滑板、涂鸦、霹雳舞、时尚、街头六个维度对比全球街头文化重镇</p>
+</div>
+
+<!-- City Selector -->
+<div class="mb-8 overflow-x-auto no-scrollbar">
+<div class="flex flex-wrap gap-2" id="city-selector">
+<div class="text-white/40 text-xs font-headline p-2">加载城市列表...</div>
+</div>
+</div>
+
+<!-- Radar Chart Area -->
+<div class="flex flex-col lg:flex-row gap-8 mb-12">
+  <!-- Radar SVG -->
+  <div class="flex-1 bg-surface-container-lowest p-4 min-h-[450px] flex items-center justify-center">
+    <svg id="radar-chart" viewBox="0 0 420 400" class="w-full max-w-[420px] h-auto"></svg>
+  </div>
+  <!-- Legend + Scores -->
+  <div class="w-full lg:w-80 flex-shrink-0">
+    <div id="radar-legend" class="space-y-3 mb-6">
+      <p class="text-[10px] font-headline uppercase text-outline tracking-widest">选择城市>显示评分</p>
+    </div>
+    <div id="score-tip" class="text-outline text-xs p-3 bg-surface-container border border-outline-variant/30">
+      <span class="material-symbols-outlined text-sm align-middle mr-1" data-icon="info">info</span>
+      点击上方城市按钮添加对比
+    </div>
+  </div>
+</div>
+
+<!-- Score Table -->
+<div class="overflow-x-auto mb-8">
+<h3 class="font-headline font-bold text-sm uppercase text-white tracking-widest mb-4">评分明细</h3>
+<table class="w-full text-xs font-headline" id="score-table">
+<thead>
+<tr class="border-b border-outline-variant text-outline uppercase tracking-widest">
+<th class="text-left py-3 px-2 font-bold">城市</th>
+<th class="py-3 px-2">嘻哈</th>
+<th class="py-3 px-2">滑板</th>
+<th class="py-3 px-2">涂鸦</th>
+<th class="py-3 px-2">霹雳舞</th>
+<th class="py-3 px-2">时尚</th>
+<th class="py-3 px-2">街头</th>
+<th class="py-3 px-2">综合</th>
+</tr>
+</thead>
+<tbody id="score-table-body"></tbody>
+</table>
+</div>
+
+<!-- City Ranking -->
+<div>
+<h3 class="font-headline font-bold text-sm uppercase text-white tracking-widest mb-4">城市综合排名</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="city-ranking"></div>
+</div>
+
+</main>
+
+<script>
+const API_BASE = (window.location.protocol === 'file:') ? 'http://localhost:5000' : '';
+const AXES_ZH = ['嘻哈','滑板','涂鸦','霹雳舞','时尚','街头'];
+const COLORS = ['#FFE600','#FF006B','#00D7FF','#6B00D7','#FF6B35','#D7FF00','#FF9500','#A78BFA',
+                '#34D399','#F472B6','#38BDF8','#FB923C','#A3E635','#E879F9','#2DD4BF','#FBBF24'];
+
+let allCities = [];
+let selectedIds = [];
+
+// ===== 雷达图 =====
+const svg = d3.select('#radar-chart');
+const M = {t:30,r:30,b:30,l:30};
+const W = 420, H = 400;
+const CX = W/2, CY = H/2 + 10, R = 140;
+
+function drawGrid(axes) {
+    const group = svg.append('g').attr('class', 'grid-group');
+    const levels = 5;
+    for (let i = 1; i <= levels; i++) {
+        const r = R * i / levels;
+        const pts = axes.map((_, j) => {
+            const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+            return [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+        });
+        group.append('polygon')
+            .attr('points', pts.map(p => p.join(',')).join(' '))
+            .attr('fill', 'none')
+            .attr('stroke', i === levels ? '#fde400' : '#2a2a2a')
+            .attr('stroke-width', i === levels ? 1.5 : 0.5);
+    }
+    axes.forEach((_, j) => {
+        const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+        group.append('line')
+            .attr('x1', CX).attr('y1', CY)
+            .attr('x2', CX + R * Math.cos(a)).attr('y2', CY - R * Math.sin(a))
+            .attr('stroke', '#353534').attr('stroke-width', 0.5);
+    });
+    axes.forEach((label, j) => {
+        const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+        const off = 25;
+        const lx = CX + (R + off) * Math.cos(a);
+        const ly = CY - (R + off) * Math.sin(a);
+        group.append('text')
+            .attr('x', lx).attr('y', ly)
+            .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+            .attr('fill', '#979177').attr('font-size', '11')
+            .attr('font-family', 'Space Grotesk, sans-serif')
+            .text(label);
+    });
+}
+
+function drawCityRadar(city, color, axes) {
+    const g = svg.append('g').attr('class', `city-${city.id}`);
+    const pts = city.values.map((v, j) => {
+        const a = Math.PI / 2 - j * 2 * Math.PI / axes.length;
+        const r = R * v / 100;
+        return { x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), v };
+    });
+    g.append('polygon')
+        .attr('points', pts.map(p => `${p.x},${p.y}`).join(' '))
+        .attr('fill', color).attr('fill-opacity', 0.12)
+        .attr('stroke', color).attr('stroke-width', 2);
+    pts.forEach(p => {
+        g.append('circle')
+            .attr('cx', p.x).attr('cy', p.y).attr('r', 4)
+            .attr('fill', color).attr('stroke', '#131313').attr('stroke-width', 1);
+    });
+    // City name label near top-right of polygon
+    const topPts = [...pts].sort((a,b) => b.y - a.y);
+    const labelPt = topPts[0];
+    g.append('text')
+        .attr('x', labelPt.x + 8).attr('y', labelPt.y)
+        .attr('fill', color).attr('font-size', '9')
+        .attr('font-weight', 'bold')
+        .attr('font-family', 'Space Grotesk, sans-serif')
+        .text(city.name);
+}
+
+function updateRadar() {
+    svg.selectAll('*').remove();
+    const selected = allCities.filter(c => selectedIds.includes(c.id));
+    if (selected.length === 0) {
+        svg.append('text')
+            .attr('x', CX).attr('y', CY)
+            .attr('text-anchor', 'middle').attr('fill', '#353534')
+            .attr('font-size', '14').attr('font-family', 'Space Grotesk')
+            .text('选择城市开始对比');
+        return;
+    }
+    drawGrid(AXES_ZH);
+    selected.forEach((city, i) => {
+        drawCityRadar(city, COLORS[i % COLORS.length], AXES_ZH);
+    });
+    updateLegend();
+    updateScoreTable();
+    updateActiveCount();
+}
+
+// ===== 图例 =====
+function updateLegend() {
+    const leg = document.getElementById('radar-legend');
+    const selected = allCities.filter(c => selectedIds.includes(c.id));
+    if (selected.length === 0) {
+        leg.innerHTML = '<p class="text-[10px] font-headline uppercase text-outline tracking-widest">选择城市 > 显示评分</p>';
+        return;
+    }
+    leg.innerHTML = '<p class="text-[10px] font-headline uppercase text-outline tracking-widest mb-2">当前对比</p>';
+    selected.forEach((city, i) => {
+        const avg = Math.round(city.values.reduce((a,b)=>a+b,0) / city.values.length);
+        const maxIdx = city.values.indexOf(Math.max(...city.values));
+        const strong = AXES_ZH[maxIdx];
+        leg.innerHTML += `<div class="flex items-center gap-2 text-xs font-headline">
+            <span class="inline-block w-4 h-4" style="background:${COLORS[i % COLORS.length]}"></span>
+            <span class="text-white/80 font-bold">${city.name}</span>
+            <span class="text-outline">综合 ${avg}</span>
+            <span class="text-[9px] text-primary-fixed">#${strong}</span>
+        </div>`;
+    });
+    document.getElementById('score-tip').textContent = `共 ${selected.length} 个城市 · 六维对比`;
+}
+
+// ===== 评分表 =====
+function updateScoreTable() {
+    const tbody = document.getElementById('score-table-body');
+    const selected = allCities.filter(c => selectedIds.includes(c.id));
+    if (selected.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-outline text-center py-4">请选择城市进行对比</td></tr>';
+        return;
+    }
+    tbody.innerHTML = selected.map((city, i) => {
+        const avg = Math.round(city.values.reduce((a,b)=>a+b,0) / city.values.length);
+        const bar = '█'.repeat(Math.round(avg/10));
+        return `<tr class="border-b border-outline-variant/30 hover:bg-surface-container transition-colors">
+            <td class="py-3 px-2 font-bold"><span class="inline-block w-3 h-3 mr-2" style="background:${COLORS[i % COLORS.length]}"></span>${city.name}</td>
+            ${city.values.map(v => `<td class="text-center py-3 px-2 text-white/80">${v}</td>`).join('')}
+            <td class="text-center py-3 px-2 font-bold text-primary-fixed">${avg} ${bar}</td>
+        </tr>`;
+    }).join('');
+}
+
+// ===== 城市排名 =====
+function renderRanking(cities) {
+    const container = document.getElementById('city-ranking');
+    container.innerHTML = cities.map((city, i) => {
+        const avg = Math.round(city.values.reduce((a,b)=>a+b,0) / city.values.length);
+        const maxIdx = city.values.indexOf(Math.max(...city.values));
+        const medals = ['#FFD700','#C0C0C0','#CD7F32'];
+        const rankColor = i < 3 ? medals[i] : 'transparent';
+        const rankStyle = i < 3 ? `border-left:4px solid ${rankColor}` : '';
+        return `<div class="bg-surface-container-low p-4 cursor-pointer transition-all hover:bg-surface-container"
+                style="${rankStyle}"
+                onclick="toggleCity('${city.id}')"
+                title="点击${selectedIds.includes(city.id)?'移除':'添加'}对比">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-outline font-headline w-4">${i+1}</span>
+                    <span class="font-headline font-bold text-sm uppercase">${city.name}</span>
+                    ${selectedIds.includes(city.id) ? '<span class="material-symbols-outlined text-[#fde400] text-sm" data-icon="check_circle" style="font-variation-settings:\'FILL\' 1">check_circle</span>' : ''}
+                </div>
+                <span class="font-headline font-bold text-primary-fixed">${avg}</span>
+            </div>
+            <div class="flex gap-1 mt-1">
+                ${city.values.map((v, j) => {
+                    const h = Math.round(v/5);
+                    return `<div class="h-1 flex-1" style="background:${COLORS[j % COLORS.length]}; opacity:${Math.max(0.2, v/100)}; height:${Math.max(3, h)}px"></div>`;
+                }).join('')}
+            </div>
+            <p class="text-[9px] text-outline mt-1 font-headline">${AXES_ZH[maxIdx]} ${city.values[maxIdx]}分 · 最高</p>
+        </div>`;
+    }).join('');
+}
+
+function updateActiveCount() {
+    document.getElementById('active-count').textContent = selectedIds.length + ' 个城市已选';
+}
+
+// ===== 城市选择 =====
+function toggleCity(id) {
+    const idx = selectedIds.indexOf(id);
+    if (idx >= 0) {
+        selectedIds.splice(idx, 1);
+    } else {
+        if (selectedIds.length >= 6) {
+            alert('最多同时对比6个城市');
+            return;
+        }
+        selectedIds.push(id);
+    }
+    updateRadar();
+    updateCityButtons();
+    renderRanking(allCities);
+}
+
+function updateCityButtons() {
+    const container = document.getElementById('city-selector');
+    container.innerHTML = allCities.map(c => {
+        const sel = selectedIds.includes(c.id);
+        return `<button class="px-3 py-2 text-xs font-headline font-bold uppercase border transition-all
+            ${sel ? 'bg-primary-fixed text-black border-primary-fixed' : 'bg-surface-container-high text-white/60 border-surface-container-highest hover:border-outline'}"
+            onclick="toggleCity('${c.id}')">
+            ${c.name}${sel ? ' ✕' : ' +'}
+        </button>`;
+    }).join('');
+    updateActiveCount();
+}
+
+// ===== 初始化 =====
+async function init() {
+    try {
+        const resp = await fetch(API_BASE + '/api/trend/radar?limit=24');
+        const result = await resp.json();
+        if (result && result.success && result.data && result.data.cities) {
+            allCities = result.data.cities;
+        } else {
+            throw new Error('no data');
+        }
+    } catch(e) {
+        console.warn('Radar API 失败,使用 fallback:', e);
+        allCities = [
+            { id: 'HUB_001', name: '纽约', color: '#FFE600', values: [95,60,85,70,80,90] },
+            { id: 'HUB_006', name: '洛杉矶', color: '#FF006B', values: [80,95,75,60,90,70] },
+            { id: 'HUB_003', name: '东京', color: '#00D7FF', values: [70,85,75,90,95,65] },
+            { id: 'HUB_004', name: '柏林', color: '#6B00D7', values: [65,55,95,60,70,80] },
+            { id: 'HUB_002', name: '伦敦', color: '#D7FF00', values: [75,50,90,55,85,70] },
+            { id: 'HUB_005', name: '首尔', color: '#FF9500', values: [80,70,55,85,95,65] },
+            { id: 'HUB_008', name: '上海', color: '#A78BFA', values: [85,80,60,75,80,70] },
+        ];
+    }
+    updateCityButtons();
+    renderRanking(allCities);
+    // 默认选中 TOP3
+    allCities.slice(0, 3).forEach(c => {
+        if (!selectedIds.includes(c.id)) selectedIds.push(c.id);
+    });
+    updateRadar();
+    updateCityButtons();
+    renderRanking(allCities);
+}
+
+window.onload = init;
+</script>
+</body></html>
